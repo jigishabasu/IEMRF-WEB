@@ -13,77 +13,101 @@ html {
 
 @layer base {
   :root {
-    /* Cleaned theme for minimalism */
+    /* New Color Palette: White, Navy Blue, Charcoal Grey dominant; Teal accent */
     --background: 0 0% 100%; /* White */
-    --foreground: 224 71.4% 4.1%; /* Dark Blue-Gray */
-    --card: 0 0% 100%;
-    --card-foreground: 224 71.4% 4.1%;
-    --popover: 0 0% 100%;
-    --popover-foreground: 224 71.4% 4.1%;
-    --primary: 217 91.2% 59.8%; /* Standard Blue */
-    --primary-foreground: 0 0% 100%;
-    --secondary: 215 27.9% 94.0%; /* Very Light Gray-Blue */
-    --secondary-foreground: 224 71.4% 4.1%;
-    --muted: 215 20.2% 88.0%; /* Light Gray-Blue */
-    --muted-foreground: 215 16.3% 46.9%; /* Muted Gray */
-    --accent: 158 70% 45%; /* Teal/Green retained */
-    --accent-foreground: 0 0% 100%;
-    --destructive: 0 84.2% 60.2%; /* Standard Red */
-    --destructive-foreground: 0 0% 98%;
-    --border: 214.3 31.8% 91.4%; /* Lighter border */
-    --input: 214.3 31.8% 91.4%;
-    --ring: 217 91.2% 59.8%; /* Blue ring */
-    --chart-1: 217 91.2% 59.8%;
-    --chart-2: 158 70% 45%;
-    --chart-3: 40 80% 55%;
-    --chart-4: 300 70% 60%;
-    --chart-5: 20 80% 60%;
-    --radius: 0.5rem; /* Slightly smaller radius */
+    --foreground: 220 10% 20%; /* Charcoal Grey */
 
-    /* Sidebar retains separate theme vars if needed, based on globals but can diverge */
-    --sidebar-background: 215 27.9% 95.0%; /* Slightly darker than secondary */
-    --sidebar-foreground: 224 71.4% 4.1%;
-    --sidebar-primary: 217 91.2% 59.8%;
-    --sidebar-primary-foreground: 0 0% 100%;
-    --sidebar-accent: 158 70% 45%;
-    --sidebar-accent-foreground: 0 0% 100%;
-    --sidebar-border: 214.3 31.8% 88.4%; /* Slightly darker border */
-    --sidebar-ring: 217 91.2% 59.8%;
+    --card: 0 0% 100%; /* White */
+    --card-foreground: 220 10% 20%; /* Charcoal Grey */
+
+    --popover: 0 0% 100%; /* White */
+    --popover-foreground: 220 10% 20%; /* Charcoal Grey */
+
+    --primary: 210 40% 50%; /* Navy-ish Blue */
+    --primary-foreground: 0 0% 100%; /* White */
+
+    --secondary: 220 10% 95%; /* Very Light Grey */
+    --secondary-foreground: 220 10% 30%; /* Darker Grey */
+
+    --muted: 220 10% 88%; /* Light Grey */
+    --muted-foreground: 220 10% 45%; /* Medium Grey */
+
+    --accent: 160 70% 45%; /* Teal */
+    --accent-foreground: 0 0% 100%; /* White */
+
+    --destructive: 0 84% 60%; /* Standard Red */
+    --destructive-foreground: 0 0% 98%; /* Light Grey/White */
+
+    --border: 220 10% 85%; /* Slightly Darker Light Grey */
+    --input: 220 10% 85%; /* Matches border */
+    --ring: 210 40% 50%; /* Matches Primary */
+
+    --radius: 0.5rem; /* Keep existing radius */
+
+    /* Chart colors - Adjust to fit palette or keep diverse */
+    --chart-1: 210 40% 50%; /* Primary */
+    --chart-2: 160 70% 45%; /* Accent */
+    --chart-3: 40 80% 55%; /* Yellow/Orange */
+    --chart-4: 300 70% 60%; /* Pink/Purple */
+    --chart-5: 20 80% 60%; /* Orange/Red */
+
+    /* Sidebar variables - Adapt based on new palette */
+    --sidebar-background: 220 10% 97%; /* Slightly off-white/very light grey */
+    --sidebar-foreground: 220 10% 20%; /* Charcoal Grey */
+    --sidebar-primary: 210 40% 50%; /* Navy-ish Blue */
+    --sidebar-primary-foreground: 0 0% 100%; /* White */
+    --sidebar-accent: 160 70% 45%; /* Teal */
+    --sidebar-accent-foreground: 0 0% 100%; /* White */
+    --sidebar-border: 220 10% 80%; /* Darker border for sidebar */
+    --sidebar-ring: 210 40% 50%; /* Matches Primary */
   }
+
   .dark {
-    --background: 224 71.4% 4.1%; /* Dark Blue-Gray */
-    --foreground: 0 0% 98%;
-    --card: 224 71.4% 4.1%;
-    --card-foreground: 0 0% 98%;
-    --popover: 224 71.4% 4.1%;
-    --popover-foreground: 0 0% 98%;
-    --primary: 217 91.2% 59.8%;
-    --primary-foreground: 0 0% 100%;
-    --secondary: 215 27.9% 11%; /* Darker Secondary */
-    --secondary-foreground: 0 0% 98%;
-    --muted: 215 20.2% 16.1%; /* Darker Muted */
-    --muted-foreground: 215 16.3% 56.9%;
-    --accent: 158 65% 55%;
-    --accent-foreground: 224 71.4% 4.1%;
-    --destructive: 0 62.8% 50.6%;
-    --destructive-foreground: 0 0% 98%;
-    --border: 215 27.9% 16.9%; /* Darker Border */
-    --input: 215 27.9% 16.9%;
-    --ring: 217 91.2% 59.8%;
-    --chart-1: 217 91% 65%;
-    --chart-2: 158 65% 55%;
+    /* Dark Theme based on new palette */
+    --background: 220 10% 15%; /* Dark Charcoal/Near Black */
+    --foreground: 220 10% 95%; /* Very Light Grey/Off-White */
+
+    --card: 220 10% 20%; /* Slightly lighter Charcoal */
+    --card-foreground: 220 10% 95%; /* Very Light Grey/Off-White */
+
+    --popover: 220 10% 20%; /* Slightly lighter Charcoal */
+    --popover-foreground: 220 10% 95%; /* Very Light Grey/Off-White */
+
+    --primary: 210 50% 60%; /* Lighter Navy for dark mode */
+    --primary-foreground: 220 10% 10%; /* Very Dark Grey */
+
+    --secondary: 220 10% 25%; /* Dark Grey */
+    --secondary-foreground: 220 10% 90%; /* Lighter Grey */
+
+    --muted: 220 10% 30%; /* Darker Muted Grey */
+    --muted-foreground: 220 10% 60%; /* Medium Grey */
+
+    --accent: 160 60% 55%; /* Lighter Teal */
+    --accent-foreground: 220 10% 10%; /* Very Dark Grey */
+
+    --destructive: 0 70% 55%; /* Slightly less intense Red */
+    --destructive-foreground: 0 0% 98%; /* Light Grey/White */
+
+    --border: 220 10% 35%; /* Medium Dark Grey */
+    --input: 220 10% 35%; /* Matches border */
+    --ring: 210 50% 60%; /* Matches Dark Primary */
+
+    /* Chart colors - Dark mode variants */
+    --chart-1: 210 50% 60%; /* Primary */
+    --chart-2: 160 60% 55%; /* Accent */
     --chart-3: 40 70% 65%;
     --chart-4: 300 60% 70%;
     --chart-5: 20 70% 70%;
 
-    --sidebar-background: 224 71.4% 6.1%; /* Slightly darker than dark background */
-    --sidebar-foreground: 0 0% 98%;
-    --sidebar-primary: 217 91.2% 59.8%;
-    --sidebar-primary-foreground: 0 0% 100%;
-    --sidebar-accent: 158 65% 55%;
-    --sidebar-accent-foreground: 224 71.4% 4.1%;
-    --sidebar-border: 215 27.9% 20.9%; /* Darker border */
-    --sidebar-ring: 217 91.2% 59.8%;
+     /* Dark Sidebar variables - Adapt based on new dark palette */
+    --sidebar-background: 220 10% 18%; /* Slightly lighter than main dark background */
+    --sidebar-foreground: 220 10% 95%; /* Light foreground */
+    --sidebar-primary: 210 50% 60%; /* Lighter Navy */
+    --sidebar-primary-foreground: 220 10% 10%; /* Dark foreground for primary */
+    --sidebar-accent: 160 60% 55%; /* Lighter Teal */
+    --sidebar-accent-foreground: 220 10% 10%; /* Dark foreground for accent */
+    --sidebar-border: 220 10% 30%; /* Darker border */
+    --sidebar-ring: 210 50% 60%; /* Matches Dark Primary */
   }
 }
 
@@ -98,7 +122,7 @@ html {
   }
 }
 
-/* Refined fade-in animation for subtlety */
+/* Subtle fade-in animation */
 @keyframes fadeInSubtle {
   from { opacity: 0; transform: translateY(15px); }
   to { opacity: 1; transform: translateY(0); }
@@ -128,7 +152,13 @@ html {
   @apply transition-transform duration-300 ease-in-out hover:scale-[1.03];
 }
 
-/* Ensure sections take up height and add more padding for white space */
+/* Ensure sections take up height and add generous padding for white space */
 section {
-  @apply py-20 md:py-28 lg:py-32; /* Increased vertical padding */
+  @apply py-20 md:py-28 lg:py-32; /* Generous vertical padding */
+}
+
+/* Keyframes for carousel text animation */
+@keyframes fadeInUp {
+  from { opacity: 0; transform: translateY(20px); }
+  to { opacity: 1; transform: translateY(0); }
 }
