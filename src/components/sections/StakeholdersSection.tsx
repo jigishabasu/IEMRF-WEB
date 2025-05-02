@@ -1,54 +1,95 @@
+// src/components/sections/StakeholdersSection.tsx
+"use client"; // Required for Carousel component
+
+import * as React from 'react';
 import Image from 'next/image';
 import { Handshake } from 'lucide-react';
-import { cn } from '@/lib/utils'; // Import cn
+import Autoplay from "embla-carousel-autoplay";
+
+import {
+  Carousel,
+  CarouselContent,
+  CarouselItem,
+  CarouselNext,
+  CarouselPrevious,
+} from "@/components/ui/carousel";
+import { cn } from '@/lib/utils';
 
 // Using standard picsum for placeholders - more abstract
 const stakeholderLogos = [
-  { src: 'https://picsum.photos/seed/partnerA/200/100', alt: 'Partner A' },
-  { src: 'https://picsum.photos/seed/investB/200/100', alt: 'Investor B' },
-  { src: 'https://picsum.photos/seed/clientC/200/100', alt: 'Client C' },
-  { src: 'https://picsum.photos/seed/supplyD/200/100', alt: 'Supplier D' },
-  { src: 'https://picsum.photos/seed/commE/200/100', alt: 'Community E' },
-  { src: 'https://picsum.photos/seed/regF/200/100', alt: 'Regulator F' },
-  { src: 'https://picsum.photos/seed/assocG/200/100', alt: 'Association G' },
-  { src: 'https://picsum.photos/seed/techH/200/100', alt: 'Technology Partner H' },
+  { src: 'https://picsum.photos/seed/partnerA/200/100', alt: 'Partner A', dataAiHint: 'company logo brand partner abstract' },
+  { src: 'https://picsum.photos/seed/investB/200/100', alt: 'Investor B', dataAiHint: 'company logo brand partner abstract' },
+  { src: 'https://picsum.photos/seed/clientC/200/100', alt: 'Client C', dataAiHint: 'company logo brand partner abstract' },
+  { src: 'https://picsum.photos/seed/supplyD/200/100', alt: 'Supplier D', dataAiHint: 'company logo brand partner abstract' },
+  { src: 'https://picsum.photos/seed/commE/200/100', alt: 'Community E', dataAiHint: 'company logo brand partner abstract' },
+  { src: 'https://picsum.photos/seed/regF/200/100', alt: 'Regulator F', dataAiHint: 'company logo brand partner abstract' },
+  { src: 'https://picsum.photos/seed/assocG/200/100', alt: 'Association G', dataAiHint: 'company logo brand partner abstract' },
+  { src: 'https://picsum.photos/seed/techH/200/100', alt: 'Technology Partner H', dataAiHint: 'company logo brand partner abstract' },
+  { src: 'https://picsum.photos/seed/clientI/200/100', alt: 'Client I', dataAiHint: 'company logo brand partner abstract' },
+  { src: 'https://picsum.photos/seed/partnerJ/200/100', alt: 'Partner J', dataAiHint: 'company logo brand partner abstract' },
+  { src: 'https://picsum.photos/seed/investK/200/100', alt: 'Investor K', dataAiHint: 'company logo brand partner abstract' },
+  { src: 'https://picsum.photos/seed/supplyL/200/100', alt: 'Supplier L', dataAiHint: 'company logo brand partner abstract' },
 ];
 
 export function StakeholdersSection() {
+  const plugin = React.useRef(
+    Autoplay({ delay: 2500, stopOnInteraction: true, stopOnMouseEnter: true })
+  );
+
   return (
     <section
-      id="stakeholders" // Updated ID to match header links
-      className="fade-in-section bg-secondary/50" // Use secondary background variation
+      id="stakeholders"
+      className="fade-in-section bg-secondary/30 py-20 md:py-28 lg:py-32" // Adjusted background and padding
       aria-labelledby="stakeholders-title"
     >
-      <div className="text-center mb-16 md:mb-20 lg:mb-24">
-           <h2 id="stakeholders-title" className="section-title">
-             <Handshake className="inline-block h-8 w-8 text-primary mr-3 align-bottom" />
-             Our Valued Partners
-           </h2>
-           <p className="section-subtitle">
-             Building success together through strong, collaborative relationships with our key stakeholders.
-           </p>
-      </div>
-      {/* Logo grid with enhanced styling */}
-      <div className="grid grid-cols-2 sm:grid-cols-3 md:grid-cols-4 gap-x-10 gap-y-16 md:gap-x-16 lg:gap-x-20 items-center justify-items-center max-w-5xl mx-auto"> {/* Increased gaps, centered */}
-        {stakeholderLogos.map((logo, index) => (
-          <div
-            key={index}
-            className="grayscale opacity-75 hover:grayscale-0 hover:opacity-100 transition-all duration-300 ease-in-out transform hover:scale-110" // Slightly more scale on hover
-          >
-            <Image
-              src={logo.src}
-              alt={logo.alt}
-              data-ai-hint="company logo brand partner abstract" // Generic hint for placeholders
-              width={160} // Consistent width
-              height={80} // Consistent height
-              objectFit="contain" // Use contain to prevent distortion
-              className="max-h-14 w-auto" // Constrain height, auto width
-            />
+      <div className="container mx-auto max-w-7xl px-4 md:px-6"> {/* Ensure container for padding */}
+          <div className="text-center mb-16 md:mb-20 lg:mb-24">
+            <h2 id="stakeholders-title" className="section-title">
+                <Handshake className="inline-block h-10 w-10 text-primary mr-4 align-middle" /> {/* Adjusted size/margin */}
+                Our Valued Partners
+            </h2>
+            <p className="section-subtitle">
+                Building success together through strong, collaborative relationships.
+            </p>
           </div>
-        ))}
-      </div>
+
+          {/* Carousel for Logos */}
+          <div className="relative max-w-6xl mx-auto"> {/* Center carousel */}
+              <Carousel
+                plugins={[plugin.current]}
+                opts={{
+                  align: "start",
+                  loop: true,
+                }}
+                className="w-full"
+                // onMouseEnter={plugin.current.stop}
+                // onMouseLeave={plugin.current.reset}
+              >
+                <CarouselContent className="-ml-8"> {/* Adjust margin based on item padding */}
+                  {stakeholderLogos.map((logo, index) => (
+                    <CarouselItem key={index} className="pl-8 basis-1/2 sm:basis-1/3 md:basis-1/4 lg:basis-1/5 xl:basis-1/6 flex justify-center items-center h-24"> {/* Padding, basis, and alignment */}
+                       <div
+                          className="grayscale opacity-70 hover:grayscale-0 hover:opacity-100 transition-all duration-300 ease-in-out transform hover:scale-110 flex justify-center items-center h-full"
+                        >
+                            <Image
+                              src={logo.src}
+                              alt={logo.alt}
+                              data-ai-hint={logo.dataAiHint}
+                              width={140} // Adjusted width
+                              height={70} // Adjusted height
+                              objectFit="contain"
+                              className="max-h-12 w-auto" // Constrain height
+                            />
+                       </div>
+                    </CarouselItem>
+                  ))}
+                </CarouselContent>
+                 {/* Optional Navigation - can be hidden if autoplay is sufficient */}
+                 <CarouselPrevious className="absolute left-[-50px] top-1/2 -translate-y-1/2 fill-current text-foreground/50 hover:text-foreground hidden md:flex" />
+                 <CarouselNext className="absolute right-[-50px] top-1/2 -translate-y-1/2 fill-current text-foreground/50 hover:text-foreground hidden md:flex" />
+              </Carousel>
+          </div>
+       </div>
     </section>
   );
 }
