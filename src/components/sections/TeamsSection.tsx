@@ -12,8 +12,11 @@ const teamMembers = [
 
 export function TeamsSection() {
   return (
-    // Add scroll-mt-16 (or adjust based on header height) if the ID is directly on the section
-    <section id="teams-content" className="py-16 md:py-24 bg-background fade-in-section">
+    // Add min-h-screen and flex properties for vertical centering
+    <section
+      id="teams-content"
+      className="py-16 md:py-24 bg-background fade-in-section min-h-screen flex flex-col justify-center"
+    >
       <div className="container max-w-5xl mx-auto"> {/* Constrain width and center */}
          <div className="flex items-center justify-center mb-12">
              <Users className="h-8 w-8 text-primary mr-3" />

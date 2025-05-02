@@ -4,15 +4,18 @@ import { Info } from 'lucide-react';
 
 export function AboutSection() {
   return (
-    // Add scroll-mt-16 (or adjust based on header height) if the ID is directly on the section
-    <section id="about-content" className="py-16 md:py-24 bg-background fade-in-section">
+    // Add min-h-screen and flex properties for vertical centering
+    <section
+      id="about-content"
+      className="py-16 md:py-24 bg-background fade-in-section min-h-screen flex flex-col justify-center"
+    >
       <div className="container max-w-5xl mx-auto"> {/* Constrain width and center */}
         <Card className="overflow-hidden shadow-lg border-primary/20 backdrop-blur-sm bg-card/80"> {/* Optional: slight transparency */}
           <div className="grid md:grid-cols-2 gap-0 md:gap-8 items-center"> {/* Remove gap on mobile */}
              {/* Image first on mobile, second on desktop */}
-             <div className="relative h-64 md:h-full w-full order-1 md:order-2">
+             <div className="relative h-64 md:h-[500px] w-full order-1 md:order-2"> {/* Adjusted height */}
                  <Image
-                    src="https://picsum.photos/600/400?random=5"
+                    src="https://picsum.photos/600/500?random=5" // Adjusted height in URL
                     alt="Team discussing ideas around a table"
                     data-ai-hint="team meeting office"
                     layout="fill"

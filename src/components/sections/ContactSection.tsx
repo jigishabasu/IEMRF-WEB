@@ -36,8 +36,11 @@ export function ContactSection() {
 
 
   return (
-    // Add scroll-mt-16 (or adjust based on header height) if the ID is directly on the section
-    <section id="contact-content" className="py-16 md:py-24 bg-secondary fade-in-section">
+    // Add min-h-screen and flex properties for vertical centering
+    <section
+      id="contact-content"
+      className="py-16 md:py-24 bg-secondary fade-in-section min-h-screen flex flex-col justify-center"
+    >
       <div className="container max-w-3xl mx-auto"> {/* Already constrained and centered */}
         <Card className="shadow-lg border-primary/10 bg-card"> {/* Ensure card background */}
           <CardHeader className="text-center">

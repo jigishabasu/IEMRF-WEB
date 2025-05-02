@@ -26,8 +26,11 @@ const services = [
 
 export function ServicesSection() {
   return (
-    // Add scroll-mt-16 (or adjust based on header height) if the ID is directly on the section
-    <section id="services-content" className="py-16 md:py-24 bg-secondary fade-in-section">
+    // Add min-h-screen and flex properties for vertical centering
+    <section
+      id="services-content"
+      className="py-16 md:py-24 bg-secondary fade-in-section min-h-screen flex flex-col justify-center"
+    >
       <div className="container max-w-5xl mx-auto"> {/* Constrain width and center */}
         <h2 className="text-3xl font-bold text-center mb-12 text-primary">Our Services</h2>
         <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-8">

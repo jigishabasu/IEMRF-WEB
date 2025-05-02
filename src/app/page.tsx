@@ -10,7 +10,7 @@ export default function Home() {
   return (
     <div id="home"> {/* Ensure the main container also has the 'home' id if needed, or adjust logic */}
       {/* Hero Section / Carousel - Considered part of 'home' */}
-      <div className="container pt-4 md:pt-8 mb-16 md:mb-24"> {/* Add bottom margin */}
+      <div className="container pt-4 md:pt-8"> {/* Remove bottom margin */}
         <ImageCarousel />
       </div>
 
