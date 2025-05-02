@@ -1,19 +1,21 @@
 import type { Metadata } from 'next';
-import { Geist, Geist_Mono } from 'next/font/google';
+import { GeistSans } from 'geist/font/sans'; // Correct import for Geist Sans
 import './globals.css';
 import { Header } from '@/components/layout/Header';
 import { Footer } from '@/components/layout/Footer';
-import { Toaster } from '@/components/ui/toaster'; // Added Toaster
+import { Toaster } from '@/components/ui/toaster';
 
-const geistSans = Geist({
+const geist = GeistSans({ // Use GeistSans
   variable: '--font-geist-sans',
   subsets: ['latin'],
 });
 
-const geistMono = Geist_Mono({
-  variable: '--font-geist-mono',
-  subsets: ['latin'],
-});
+// Geist Mono is not used currently, removing to simplify
+// import { GeistMono } from 'geist/font/mono';
+// const geistMono = GeistMono({
+//   variable: '--font-geist-mono',
+//   subsets: ['latin'],
+// });
 
 export const metadata: Metadata = {
   title: 'Corporate Compass',
@@ -28,12 +30,12 @@ export default function RootLayout({
   return (
     <html lang="en">
       <body
-        className={`${geistSans.variable} ${geistMono.variable} antialiased flex flex-col min-h-screen bg-gradient-to-br from-background to-secondary`}
+        className={`${geist.variable} font-sans antialiased flex flex-col min-h-screen bg-gradient-to-r from-background to-secondary/30`} // Use font-sans which maps to --font-geist-sans, keep gradient
       >
         <Header />
-        <main className="flex-grow">{children}</main>
+        <main className="flex-grow container mx-auto px-4 md:px-6">{children}</main> {/* Add container and padding */}
         <Footer />
-        <Toaster /> {/* Added Toaster instance */}
+        <Toaster />
       </body>
     </html>
   );

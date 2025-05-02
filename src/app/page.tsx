@@ -8,16 +8,41 @@ import { ContactSection } from '@/components/sections/ContactSection';
 
 export default function Home() {
   return (
-    <div id="home">
-      <div className="container pt-4 md:pt-8"> {/* Add padding top */}
+    <div id="home"> {/* Ensure the main container also has the 'home' id if needed, or adjust logic */}
+      {/* Hero Section / Carousel - Considered part of 'home' */}
+      <div className="container pt-4 md:pt-8 mb-16 md:mb-24"> {/* Add bottom margin */}
         <ImageCarousel />
       </div>
-      <AboutSection />
-      <ServicesSection />
-      <TeamsSection />
-      <StakeholdersSection />
-      <BlogsSection />
-      <ContactSection />
+
+      {/* About Section */}
+      <div id="about" className="scroll-mt-16"> {/* Add scroll margin top */}
+        <AboutSection />
+      </div>
+
+      {/* Services Section */}
+      <div id="services" className="scroll-mt-16">
+        <ServicesSection />
+      </div>
+
+      {/* Teams Section */}
+      <div id="teams" className="scroll-mt-16">
+        <TeamsSection />
+      </div>
+
+      {/* Stakeholders Section */}
+      <div id="stakeholders" className="scroll-mt-16">
+        <StakeholdersSection />
+      </div>
+
+      {/* Blogs Section */}
+      <div id="blogs" className="scroll-mt-16">
+        <BlogsSection />
+      </div>
+
+      {/* Contact Section */}
+      <div id="contact" className="scroll-mt-16">
+        <ContactSection />
+      </div>
     </div>
   );
 }

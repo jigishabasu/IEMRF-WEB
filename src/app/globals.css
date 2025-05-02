@@ -3,33 +3,34 @@
 @tailwind utilities;
 
 body {
-  font-family: Arial, Helvetica, sans-serif;
+  font-family: var(--font-geist-sans), Arial, Helvetica, sans-serif; /* Use Geist Sans */
 }
 
 html {
   scroll-behavior: smooth;
+  scroll-padding-top: 6rem; /* Adjust based on final header height + buffer */
 }
 
 @layer base {
   :root {
     --background: 210 17% 98%; /* Light Gray #F8F9FA */
     --foreground: 210 11% 15%; /* Dark Gray */
-    --card: 210 17% 95%; /* Slightly darker gray */
+    --card: 0 0% 100%; /* White */
     --card-foreground: 210 11% 15%; /* Dark Gray */
-    --popover: 210 17% 98%; /* Light Gray */
+    --popover: 0 0% 100%; /* White */
     --popover-foreground: 210 11% 15%; /* Dark Gray */
     --primary: 211 100% 50%; /* Blue #007BFF */
     --primary-foreground: 0 0% 100%; /* White */
-    --secondary: 210 17% 95%; /* Slightly darker gray */
+    --secondary: 210 40% 96.1%; /* Lighter Grayish Blue */
     --secondary-foreground: 210 11% 15%; /* Dark Gray */
-    --muted: 210 17% 92%; /* Lighter muted */
-    --muted-foreground: 210 11% 45%; /* Muted gray */
+    --muted: 210 40% 92%; /* Muted Grayish Blue */
+    --muted-foreground: 210 10% 45%; /* Slightly darker muted gray */
     --accent: 162 73% 46%; /* Teal #20C997 */
     --accent-foreground: 0 0% 100%; /* White */
     --destructive: 0 84.2% 60.2%;
     --destructive-foreground: 0 0% 98%;
-    --border: 210 17% 90%; /* Lighter border */
-    --input: 210 17% 90%; /* Lighter border */
+    --border: 210 20% 88%; /* Slightly softer border */
+    --input: 210 20% 88%; /* Slightly softer input border */
     --ring: 211 100% 50%; /* Primary blue for focus rings */
     --chart-1: 211 100% 50%; /* Blue */
     --chart-2: 162 73% 46%; /* Teal */
@@ -55,10 +56,10 @@ html {
     --popover-foreground: 210 17% 98%; /* Light Gray */
     --primary: 211 100% 60%; /* Lighter Blue */
     --primary-foreground: 210 11% 15%; /* Dark Gray */
-    --secondary: 210 11% 25%; /* Darker secondary */
+    --secondary: 210 11% 22%; /* Darker secondary */
     --secondary-foreground: 210 17% 98%; /* Light Gray */
     --muted: 210 11% 25%; /* Darker muted */
-    --muted-foreground: 210 17% 65%; /* Lighter muted text */
+    --muted-foreground: 210 17% 75%; /* Lighter muted text */
     --accent: 162 73% 56%; /* Lighter Teal */
     --accent-foreground: 210 11% 15%; /* Dark Gray */
     --destructive: 0 62.8% 50.6%;
@@ -88,6 +89,7 @@ html {
   }
   body {
     @apply bg-background text-foreground;
+    @apply transition-colors duration-300; /* Smooth transition for theme changes */
   }
 }
 
@@ -98,5 +100,19 @@ html {
 }
 
 .fade-in-section {
+  opacity: 0; /* Start hidden */
   animation: fadeIn 0.8s ease-out forwards;
+}
+
+/* Staggered animation delay for sections */
+#about { animation-delay: 0.1s; }
+#services { animation-delay: 0.2s; }
+#teams { animation-delay: 0.3s; }
+#stakeholders { animation-delay: 0.4s; }
+#blogs { animation-delay: 0.5s; }
+#contact { animation-delay: 0.6s; }
+
+/* Improve focus visibility for accessibility */
+*:focus-visible {
+    @apply outline-none ring-2 ring-ring ring-offset-2 ring-offset-background;
 }

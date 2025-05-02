@@ -7,37 +7,45 @@ import { Label } from '@/components/ui/label';
 import { Textarea } from '@/components/ui/textarea';
 import { useToast } from '@/hooks/use-toast';
 import { Send } from 'lucide-react';
+import { useState } from 'react'; // Import useState
 
 export function ContactSection() {
    const { toast } = useToast();
+   const [isSubmitting, setIsSubmitting] = useState(false); // Add submitting state
 
-   const handleSubmit = (event: React.FormEvent<HTMLFormElement>) => {
+   const handleSubmit = async (event: React.FormEvent<HTMLFormElement>) => {
     event.preventDefault();
-    // Here you would typically handle form submission, e.g., send data to an API
+    setIsSubmitting(true); // Set submitting state
+
+    // Simulate API call
+    await new Promise(resolve => setTimeout(resolve, 1500));
+
     console.log("Form submitted");
 
     // Display a success toast message
     toast({
       title: "Message Sent!",
       description: "Thank you for contacting us. We'll get back to you soon.",
-      variant: "default", // or "success" if you add a success variant
+      variant: "default",
     });
 
-     // Optionally reset the form
+     // Reset the form
     (event.target as HTMLFormElement).reset();
+    setIsSubmitting(false); // Reset submitting state
   };
 
 
   return (
-    <section id="contact" className="py-16 md:py-24 bg-secondary fade-in-section">
-      <div className="container max-w-3xl mx-auto">
-        <Card className="shadow-lg border-primary border-opacity-10">
+    // Add scroll-mt-16 (or adjust based on header height) if the ID is directly on the section
+    <section id="contact-content" className="py-16 md:py-24 bg-secondary fade-in-section">
+      <div className="container max-w-3xl mx-auto"> {/* Already constrained and centered */}
+        <Card className="shadow-lg border-primary/10 bg-card"> {/* Ensure card background */}
           <CardHeader className="text-center">
              <div className="flex items-center justify-center mb-4">
                  <Send className="h-8 w-8 text-primary mr-3" />
                  <CardTitle className="text-3xl font-bold text-primary">Contact Us</CardTitle>
             </div>
-            <CardDescription>
+            <CardDescription className="text-base"> {/* Base text size */}
               Have questions or want to discuss a project? Reach out to us!
             </CardDescription>
           </CardHeader>
@@ -45,26 +53,30 @@ export function ContactSection() {
             <form onSubmit={handleSubmit} className="space-y-6">
               <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
                 <div className="space-y-2">
-                  <Label htmlFor="name">Name</Label>
-                  <Input id="name" placeholder="Your Name" required />
+                  <Label htmlFor="name" className="font-medium">Name</Label>
+                  <Input id="name" placeholder="Your Name" required disabled={isSubmitting} />
                 </div>
                 <div className="space-y-2">
-                  <Label htmlFor="email">Email</Label>
-                  <Input id="email" type="email" placeholder="your.email@example.com" required />
+                  <Label htmlFor="email" className="font-medium">Email</Label>
+                  <Input id="email" type="email" placeholder="your.email@example.com" required disabled={isSubmitting} />
                 </div>
               </div>
                <div className="space-y-2">
-                 <Label htmlFor="subject">Subject</Label>
-                 <Input id="subject" placeholder="Inquiry Subject" required />
+                 <Label htmlFor="subject" className="font-medium">Subject</Label>
+                 <Input id="subject" placeholder="Inquiry Subject" required disabled={isSubmitting} />
                </div>
               <div className="space-y-2">
-                <Label htmlFor="message">Message</Label>
-                <Textarea id="message" placeholder="Your message..." rows={5} required />
+                <Label htmlFor="message" className="font-medium">Message</Label>
+                <Textarea id="message" placeholder="Your message..." rows={5} required disabled={isSubmitting} />
               </div>
-              <div className="text-center">
-                 <Button type="submit" className="bg-accent hover:bg-accent/90 text-accent-foreground">
-                    Send Message
-                    <Send className="ml-2 h-4 w-4"/>
+              <div className="text-center pt-2"> {/* Added padding top */}
+                 <Button
+                    type="submit"
+                    className="bg-accent hover:bg-accent/90 text-accent-foreground transition-colors w-full sm:w-auto px-8" // Make full width on small screens
+                    disabled={isSubmitting} // Disable button while submitting
+                 >
+                    {isSubmitting ? 'Sending...' : 'Send Message'} {/* Show loading text */}
+                    {!isSubmitting && <Send className="ml-2 h-4 w-4"/>}
                  </Button>
               </div>
             </form>

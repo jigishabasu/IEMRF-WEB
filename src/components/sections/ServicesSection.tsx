@@ -1,5 +1,5 @@
 import { Card, CardContent, CardDescription, CardHeader, CardTitle } from '@/components/ui/card';
-import { Briefcase, BarChart, Lightbulb, Settings } from 'lucide-react';
+import { Briefcase, BarChart3, Lightbulb, Settings2 } from 'lucide-react'; // Use more specific icons
 
 const services = [
   {
@@ -8,7 +8,7 @@ const services = [
     description: 'Expert advice to optimize your business strategy and operations.',
   },
   {
-    icon: BarChart,
+    icon: BarChart3, // Changed icon
     title: 'Analytics',
     description: 'Data-driven insights to inform decision-making and drive growth.',
   },
@@ -18,7 +18,7 @@ const services = [
     description: 'Fostering creative solutions and implementing cutting-edge technologies.',
   },
    {
-    icon: Settings,
+    icon: Settings2, // Changed icon
     title: 'Support',
     description: 'Reliable technical and operational support for seamless business functions.',
   },
@@ -26,20 +26,24 @@ const services = [
 
 export function ServicesSection() {
   return (
-    <section id="services" className="py-16 md:py-24 bg-secondary fade-in-section">
-      <div className="container">
+    // Add scroll-mt-16 (or adjust based on header height) if the ID is directly on the section
+    <section id="services-content" className="py-16 md:py-24 bg-secondary fade-in-section">
+      <div className="container max-w-5xl mx-auto"> {/* Constrain width and center */}
         <h2 className="text-3xl font-bold text-center mb-12 text-primary">Our Services</h2>
         <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-8">
           {services.map((service, index) => (
-            <Card key={index} className="text-center shadow-md hover:shadow-xl transition-shadow duration-300 border-accent border-opacity-20">
+            <Card key={index} className="text-center shadow-md hover:shadow-xl transition-shadow duration-300 border-accent/20 transform hover:-translate-y-1 hover:border-accent"> {/* Added subtle hover effect */}
               <CardHeader>
                 <div className="flex justify-center mb-4">
-                   <service.icon className="h-12 w-12 text-accent" />
+                   {/* Added background circle for icon */}
+                   <div className="p-3 rounded-full bg-accent/10">
+                       <service.icon className="h-10 w-10 text-accent" />
+                   </div>
                 </div>
-                <CardTitle>{service.title}</CardTitle>
+                <CardTitle className="text-xl">{service.title}</CardTitle> {/* Slightly larger title */}
               </CardHeader>
               <CardContent>
-                <CardDescription>{service.description}</CardDescription>
+                <CardDescription className="text-base">{service.description}</CardDescription> {/* Base text size */}
               </CardContent>
             </Card>
           ))}
