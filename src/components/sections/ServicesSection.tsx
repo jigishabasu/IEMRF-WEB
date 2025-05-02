@@ -26,27 +26,32 @@ const services = [
 
 export function ServicesSection() {
   return (
-    // Add min-h-screen and flex properties for vertical centering
     <section
       id="services-content"
-      className="py-16 md:py-24 bg-secondary fade-in-section min-h-screen flex flex-col justify-center"
+      className="py-16 md:py-24 bg-secondary/50 fade-in-section" // Use secondary bg with opacity
     >
-      <div className="container max-w-5xl mx-auto"> {/* Constrain width and center */}
-        <h2 className="text-3xl font-bold text-center mb-12 text-primary">Our Services</h2>
+      <div className="container max-w-6xl mx-auto"> {/* Constrain width and center */}
+        <div className="text-center mb-12 md:mb-16">
+             <h2 className="text-3xl md:text-4xl font-bold text-primary mb-3">Our Services</h2>
+             <p className="text-lg text-muted-foreground max-w-2xl mx-auto">Providing solutions that drive business forward.</p>
+        </div>
         <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-8">
           {services.map((service, index) => (
-            <Card key={index} className="text-center shadow-md hover:shadow-xl transition-shadow duration-300 border-accent/20 transform hover:-translate-y-1 hover:border-accent"> {/* Added subtle hover effect */}
-              <CardHeader>
-                <div className="flex justify-center mb-4">
-                   {/* Added background circle for icon */}
-                   <div className="p-3 rounded-full bg-accent/10">
-                       <service.icon className="h-10 w-10 text-accent" />
+            <Card
+                key={index}
+                className="text-center shadow-lg hover:shadow-xl transition-all duration-300 border border-border/30 hover:border-accent/50 transform hover:-translate-y-2 bg-card rounded-xl group hover-scale" // Added hover-scale, more padding, rounded-xl
+            >
+              <CardHeader className="pt-8 pb-4"> {/* Increased padding */}
+                <div className="flex justify-center mb-5">
+                   {/* Enhanced icon background */}
+                   <div className="p-4 rounded-full bg-gradient-to-br from-accent/10 to-accent/20 group-hover:from-accent/20 group-hover:to-accent/30 transition-colors duration-300">
+                       <service.icon className="h-12 w-12 text-accent" /> {/* Larger icon */}
                    </div>
                 </div>
-                <CardTitle className="text-xl">{service.title}</CardTitle> {/* Slightly larger title */}
+                <CardTitle className="text-xl md:text-2xl font-semibold">{service.title}</CardTitle> {/* Adjusted size */}
               </CardHeader>
-              <CardContent>
-                <CardDescription className="text-base">{service.description}</CardDescription> {/* Base text size */}
+              <CardContent className="pb-8"> {/* Increased padding */}
+                <CardDescription className="text-base text-foreground/70">{service.description}</CardDescription> {/* Base text size */}
               </CardContent>
             </Card>
           ))}

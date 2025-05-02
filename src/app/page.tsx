@@ -8,14 +8,16 @@ import { ContactSection } from '@/components/sections/ContactSection';
 
 export default function Home() {
   return (
-    <div id="home"> {/* Ensure the main container also has the 'home' id if needed, or adjust logic */}
-      {/* Hero Section / Carousel - Considered part of 'home' */}
-      <div className="container pt-4 md:pt-8"> {/* Remove bottom margin */}
+    // Removed id="home" wrapper, rely on section IDs
+    <div>
+      {/* Hero Section / Carousel */}
+      {/* Container applied directly here or within the component itself */}
+      <div className="pt-0"> {/* Remove top padding, carousel might be full width */}
         <ImageCarousel />
       </div>
 
       {/* About Section */}
-      <div id="about" className="scroll-mt-16"> {/* Add scroll margin top */}
+      <div id="about" className="scroll-mt-16"> {/* Keep scroll margin */}
         <AboutSection />
       </div>
 

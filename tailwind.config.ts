@@ -62,31 +62,39 @@ export default {
   			}
   		},
   		borderRadius: {
-  			lg: 'var(--radius)',
+  			lg: 'var(--radius)', // Use CSS variable for consistency
   			md: 'calc(var(--radius) - 2px)',
-  			sm: 'calc(var(--radius) - 4px)'
+  			sm: 'calc(var(--radius) - 4px)',
+        xl: 'calc(var(--radius) + 4px)', // Add xl radius
+        '2xl': 'calc(var(--radius) + 8px)' // Add 2xl radius
   		},
   		keyframes: {
+        // Existing accordion animations
   			'accordion-down': {
-  				from: {
-  					height: '0'
-  				},
-  				to: {
-  					height: 'var(--radix-accordion-content-height)'
-  				}
+  				from: { height: '0' },
+  				to: { height: 'var(--radix-accordion-content-height)' }
   			},
   			'accordion-up': {
-  				from: {
-  					height: 'var(--radix-accordion-content-height)'
-  				},
-  				to: {
-  					height: '0'
-  				}
-  			}
+  				from: { height: 'var(--radix-accordion-content-height)' },
+  				to: { height: '0' }
+  			},
+        // New fade-in animation (matches globals.css)
+        'fade-in-smooth': {
+          from: { opacity: '0', transform: 'translateY(30px) scale(0.98)' },
+          to: { opacity: '1', transform: 'translateY(0) scale(1)' },
+        },
+         'fade-in': { // Simple fade in for text elements if needed
+           from: { opacity: '0' },
+           to: { opacity: '1' },
+         }
   		},
   		animation: {
+        // Existing accordion animations
   			'accordion-down': 'accordion-down 0.2s ease-out',
-  			'accordion-up': 'accordion-up 0.2s ease-out'
+  			'accordion-up': 'accordion-up 0.2s ease-out',
+        // New fade-in animation utility
+        'fade-in-smooth': 'fadeInSmooth 1s cubic-bezier(0.25, 0.46, 0.45, 0.94) forwards',
+        'fade-in': 'fade-in 0.5s ease-out forwards', // Utility for simple fade
   		}
   	}
   },

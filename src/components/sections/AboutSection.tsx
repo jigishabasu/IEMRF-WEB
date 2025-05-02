@@ -4,34 +4,34 @@ import { Info } from 'lucide-react';
 
 export function AboutSection() {
   return (
-    // Add min-h-screen and flex properties for vertical centering
     <section
-      id="about-content"
-      className="py-16 md:py-24 bg-background fade-in-section min-h-screen flex flex-col justify-center"
+      id="about-content" // Use this ID for animation targeting in globals.css
+      className="py-16 md:py-24 bg-background fade-in-section" // Ensure consistent padding and animation class
     >
-      <div className="container max-w-5xl mx-auto"> {/* Constrain width and center */}
-        <Card className="overflow-hidden shadow-lg border-primary/20 backdrop-blur-sm bg-card/80"> {/* Optional: slight transparency */}
-          <div className="grid md:grid-cols-2 gap-0 md:gap-8 items-center"> {/* Remove gap on mobile */}
-             {/* Image first on mobile, second on desktop */}
-             <div className="relative h-64 md:h-[500px] w-full order-1 md:order-2"> {/* Adjusted height */}
+      <div className="container max-w-6xl mx-auto"> {/* Use container for content centering */}
+        {/* Enhanced card styling */}
+        <Card className="overflow-hidden shadow-xl border border-border/50 hover:shadow-2xl transition-shadow duration-300 bg-card/95 backdrop-blur-sm rounded-xl">
+          <div className="grid md:grid-cols-2 gap-0 items-center"> {/* Removed gap for seamless edge */}
+             {/* Image */}
+             <div className="relative h-80 md:h-full w-full order-1 md:order-2"> {/* Increased height */}
                  <Image
-                    src="https://picsum.photos/600/500?random=5" // Adjusted height in URL
+                    src="https://picsum.photos/800/600?random=5" // Larger image size
                     alt="Team discussing ideas around a table"
-                    data-ai-hint="team meeting office"
+                    data-ai-hint="team meeting office collaboration"
                     layout="fill"
                     objectFit="cover"
-                    className="md:rounded-r-lg"
+                    className="md:rounded-r-xl" // Match card rounding
                  />
             </div>
-             {/* Text second on mobile, first on desktop */}
-             <div className="p-6 md:p-10 order-2 md:order-1">
-                <CardHeader className="p-0 mb-4">
-                    <div className="flex items-center mb-2">
-                         <Info className="h-8 w-8 text-primary mr-3" />
-                         <CardTitle className="text-3xl font-bold text-primary">About Us</CardTitle>
+             {/* Text */}
+             <div className="p-8 md:p-12 order-2 md:order-1">
+                <CardHeader className="p-0 mb-6">
+                    <div className="flex items-center mb-3">
+                         <Info className="h-9 w-9 text-primary mr-4" /> {/* Slightly larger icon */}
+                         <CardTitle className="text-3xl md:text-4xl font-bold text-primary">About Us</CardTitle>
                     </div>
                 </CardHeader>
-                <CardContent className="p-0 space-y-4 text-muted-foreground text-base"> {/* Slightly larger base text */}
+                <CardContent className="p-0 space-y-5 text-foreground/80 text-base md:text-lg"> {/* Improved foreground color and text size */}
                   <p>
                     Corporate Compass is dedicated to providing top-tier solutions for modern businesses. Our mission is to navigate the complexities of the corporate world, guiding our clients towards success and innovation.
                   </p>
