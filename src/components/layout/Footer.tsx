@@ -1,28 +1,29 @@
 import Link from 'next/link';
-import { Compass } from 'lucide-react'; // Import Compass icon
+import { Compass } from 'lucide-react';
 
-// Re-use or define nav items for the footer
+// Update nav items to match header
 const navItems = [
   { label: 'Home', href: '#home' },
   { label: 'About', href: '#about' },
   { label: 'Services', href: '#services' },
+  { label: 'Research', href: '#research' }, // Added Research
   { label: 'Teams', href: '#teams' },
-  { label: 'Stakeholders', href: '#stakeholders' },
-  { label: 'Blogs', href: '#blogs' },
-  { label: 'Contact', href: '#contact' }, // Use consistent label
+  { label: 'Partners', href: '#stakeholders' }, // Renamed
+  { label: 'Insights', href: '#blogs' }, // Renamed
+  { label: 'Contact', href: '#contact' },
 ];
 
 
 export function Footer() {
   return (
-    <footer className="py-16 md:py-20 mt-24 border-t border-border/50 bg-secondary text-foreground"> {/* Use secondary bg, increased padding */}
-      <div className="container mx-auto max-w-7xl px-4 md:px-6"> {/* Consistent container */}
-        <div className="grid grid-cols-1 md:grid-cols-3 gap-12 mb-12"> {/* Increased gaps */}
+    <footer className="py-16 md:py-20 mt-24 border-t border-border/50 bg-secondary text-foreground">
+      <div className="container mx-auto max-w-7xl px-4 md:px-6">
+        <div className="grid grid-cols-1 md:grid-cols-3 gap-12 mb-12">
           {/* Column 1: Brand/Logo */}
           <div className="flex flex-col items-center md:items-start">
-             <Link href="#home" className="flex items-center space-x-2.5 mb-5 group text-decoration-none"> {/* Increased margin */}
-               <Compass className="h-8 w-8 text-primary transition-transform duration-300 group-hover:rotate-12" /> {/* Consistent size */}
-               <span className="text-xl font-semibold text-foreground">Corporate Compass</span> {/* Consistent styling */}
+             <Link href="#home" className="flex items-center space-x-2.5 mb-5 group text-decoration-none">
+               <Compass className="h-8 w-8 text-primary transition-transform duration-300 group-hover:rotate-12" />
+               <span className="text-xl font-semibold text-foreground">Corporate Compass</span>
              </Link>
              <p className="text-base text-muted-foreground text-center md:text-left max-w-xs">
                Navigating Corporate Excellence.
@@ -31,8 +32,8 @@ export function Footer() {
 
            {/* Column 2: Quick Links */}
            <div className="flex flex-col items-center md:items-start">
-            <h3 className="text-lg font-semibold mb-6 text-foreground">Quick Links</h3> {/* Increased margin */}
-            <ul className="space-y-3"> {/* Increased spacing */}
+            <h3 className="text-lg font-semibold mb-6 text-foreground">Quick Links</h3>
+            <ul className="space-y-3">
               {navItems.map((item) => (
                 <li key={item.label}>
                   <Link
@@ -48,8 +49,8 @@ export function Footer() {
 
           {/* Column 3: Contact Info */}
           <div className="flex flex-col items-center md:items-start">
-             <h3 className="text-lg font-semibold mb-6 text-foreground">Contact</h3> {/* Increased margin */}
-             <address className="not-italic space-y-2.5 text-base text-muted-foreground"> {/* Use address tag, adjusted spacing */}
+             <h3 className="text-lg font-semibold mb-6 text-foreground">Contact</h3>
+             <address className="not-italic space-y-2.5 text-base text-muted-foreground">
                  <p>123 Business Rd.</p>
                  <p>City, State 12345</p>
                  <p className="hover:text-primary transition-colors">
@@ -64,7 +65,7 @@ export function Footer() {
         </div>
 
         {/* Copyright */}
-        <div className="border-t border-border/50 pt-10 text-center text-sm text-muted-foreground"> {/* Increased padding */}
+        <div className="border-t border-border/50 pt-10 text-center text-sm text-muted-foreground">
           &copy; {new Date().getFullYear()} Corporate Compass. All rights reserved.
         </div>
       </div>
