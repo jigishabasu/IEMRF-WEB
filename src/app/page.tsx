@@ -1,14 +1,14 @@
 import { HeroSection } from '@/components/sections/HeroSection';
 import { AboutSection } from '@/components/sections/AboutSection';
 import { ServicesSection } from '@/components/sections/ServicesSection';
-import { ResearchAreasSection } from '@/components/sections/ResearchAreasSection'; // Import new section
+import { ResearchAreasSection } from '@/components/sections/ResearchAreasSection';
 import { TeamsSection } from '@/components/sections/TeamsSection';
 import { StakeholdersSection } from '@/components/sections/StakeholdersSection';
 import { BlogsSection } from '@/components/sections/BlogsSection';
 import { ContactSection } from '@/components/sections/ContactSection';
 
 export default function Home() {
-  const sectionScrollMargin = "scroll-mt-20"; // Consistent scroll margin top
+  // const sectionScrollMargin = "scroll-mt-20"; // Removed - handled globally
 
   return (
     <div>
@@ -16,39 +16,41 @@ export default function Home() {
       <HeroSection />
 
       {/* About Section */}
-      <div id="about" className={sectionScrollMargin}>
+      <div id="about">
         <AboutSection />
       </div>
 
       {/* Services Section */}
-      <div id="services" className={sectionScrollMargin}>
+      <div id="services">
         <ServicesSection />
       </div>
 
-      {/* Research Areas Section - Added */}
-      <div id="research" className={sectionScrollMargin}>
+      {/* Research Areas Section */}
+      <div id="research">
         <ResearchAreasSection />
       </div>
 
       {/* Teams Section */}
-      <div id="teams" className={sectionScrollMargin}>
+      <div id="teams">
         <TeamsSection />
       </div>
 
       {/* Stakeholders Section */}
-      <div id="stakeholders" className={sectionScrollMargin}>
+      <div id="stakeholders">
         <StakeholdersSection />
       </div>
 
       {/* Blogs Section */}
-      <div id="blogs" className={sectionScrollMargin}>
+      <div id="blogs">
         <BlogsSection />
       </div>
 
       {/* Contact Section */}
-      <div id="contact" className={sectionScrollMargin}>
+      <div id="contact">
         <ContactSection />
       </div>
     </div>
   );
 }
+
+    

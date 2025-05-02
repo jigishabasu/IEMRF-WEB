@@ -3,6 +3,7 @@
  *
  * Displays key research domains with icons, titles, and descriptions.
  */
+"use server"; // Mark as Server Component
 
 import { Card, CardContent, CardDescription, CardHeader, CardTitle } from '@/components/ui/card';
 import { BrainCircuit, Cloud, ShieldCheck, DatabaseZap, Cpu, Atom } from 'lucide-react'; // Minimalist icons
@@ -48,7 +49,7 @@ const researchAreas = [
   },
 ];
 
-export function ResearchAreasSection() {
+export async function ResearchAreasSection() {
   return (
     <section
       id="research" // ID for navigation
@@ -56,10 +57,10 @@ export function ResearchAreasSection() {
       aria-labelledby="research-title"
     >
       {/* Title and Subtitle Block */}
-      <div className="text-center mb-16 md:mb-20 lg:mb-24">
+      <div className="text-center mb-12 md:mb-16 lg:mb-20"> {/* Reduced margin */}
            {/* Section Title (H2) */}
            <h2 id="research-title" className="section-title font-semibold">
-             <Atom className="inline-block h-10 w-10 text-primary mr-3 align-middle stroke-[1.5]" /> {/* Minimalist Icon */}
+             <Atom className="inline-block h-8 w-8 md:h-10 md:w-10 text-primary mr-2 md:mr-3 align-middle stroke-[1.5]" /> {/* Adjusted size/margin */}
              Key Research Areas
            </h2>
            {/* Section Subtitle (Larger Body Text) */}
@@ -68,7 +69,7 @@ export function ResearchAreasSection() {
            </p>
       </div>
       {/* Research Areas Grid */}
-      <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-8 md:gap-10 lg:gap-12"> {/* Generous gap for whitespace */}
+      <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-6 md:gap-8 lg:gap-10"> {/* Adjusted gap */}
         {researchAreas.map((area, index) => (
           <Link href={area.href} key={index} className="group block focus:outline-none focus:ring-2 focus:ring-ring focus:ring-offset-2 rounded-xl">
               <Card
@@ -77,21 +78,21 @@ export function ResearchAreasSection() {
                       "card-hover group-hover:border-primary/40" // Apply card-hover utility
                   )}
               >
-                <CardHeader className="items-center pt-10 pb-6"> {/* Increased padding */}
-                  <div className="flex justify-center mb-6">
+                <CardHeader className="items-center pt-8 pb-4 md:pt-10 md:pb-6"> {/* Adjusted padding */}
+                  <div className="flex justify-center mb-4 md:mb-6"> {/* Adjusted margin */}
                      {/* Primary color icon background - subtle */}
-                     <div className="p-4 rounded-full bg-primary/10 text-primary transition-colors duration-300 group-hover:bg-primary/20">
-                         <area.icon className="h-10 w-10 md:h-12 md:w-12 stroke-[1.5]" aria-hidden="true" /> {/* Slightly thinner stroke */}
+                     <div className="p-3 md:p-4 rounded-full bg-primary/10 text-primary transition-colors duration-300 group-hover:bg-primary/20"> {/* Adjusted padding */}
+                         <area.icon className="h-8 w-8 md:h-10 md:w-12 stroke-[1.5]" aria-hidden="true" /> {/* Adjusted size */}
                      </div>
                   </div>
                   {/* Area Title (H3) */}
-                  <CardTitle as="h3" className="text-xl lg:text-2xl font-semibold text-foreground group-hover:text-primary transition-colors">
+                  <CardTitle as="h3" className="text-lg md:text-xl lg:text-2xl font-semibold text-foreground group-hover:text-primary transition-colors"> {/* Adjusted size */}
                       {area.title}
                   </CardTitle>
                 </CardHeader>
-                <CardContent className="flex-grow pt-2 pb-10 px-7"> {/* Increased padding */}
+                <CardContent className="flex-grow pt-2 pb-8 px-5 md:pt-2 md:pb-10 md:px-7"> {/* Adjusted padding */}
                   {/* Body Text */}
-                  <CardDescription className="text-base text-muted-foreground leading-relaxed">
+                  <CardDescription className="text-sm md:text-base text-muted-foreground leading-relaxed"> {/* Adjusted size */}
                     {area.description}
                   </CardDescription>
                 </CardContent>
@@ -103,10 +104,4 @@ export function ResearchAreasSection() {
   );
 }
 
-
-// Assuming CardTitle can accept an 'as' prop
-declare module '@/components/ui/card' {
-  interface CardTitleProps extends React.HTMLAttributes<HTMLDivElement> {
-    as?: React.ElementType;
-  }
-}
+// Removed declare module block

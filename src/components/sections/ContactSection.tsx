@@ -51,10 +51,10 @@ export function ContactSection() {
       aria-labelledby="contact-title"
     >
       {/* Title and Subtitle Block */}
-      <div className="text-center mb-16 md:mb-20 lg:mb-24">
+      <div className="text-center mb-12 md:mb-16 lg:mb-20"> {/* Reduced margin */}
            {/* Section Title (H2) */}
            <h2 id="contact-title" className="section-title font-semibold">
-             <Mail className="inline-block h-8 w-8 text-primary mr-3 align-bottom stroke-[1.5]" /> {/* Minimalist Icon */}
+             <Mail className="inline-block h-7 w-7 md:h-8 md:w-8 text-primary mr-2 md:mr-3 align-bottom stroke-[1.5]" /> {/* Adjusted size/margin */}
              Get In Touch
            </h2>
             {/* Section Subtitle (Larger Body Text) */}
@@ -65,40 +65,40 @@ export function ContactSection() {
       </div>
 
       {/* Centered Form Card */}
-      <Card className="max-w-3xl mx-auto shadow-xl border border-border/50 bg-card rounded-xl overflow-hidden">
-        <CardHeader className="p-8 md:p-10 bg-muted/20 border-b"> {/* Minimal header background */}
+      <Card className="max-w-xl lg:max-w-3xl mx-auto shadow-xl border border-border/50 bg-card rounded-xl overflow-hidden"> {/* Adjusted max-width */}
+        <CardHeader className="p-6 md:p-8 lg:p-10 bg-muted/20 border-b"> {/* Adjusted padding */}
            {/* Form Title (H3) */}
-          <CardTitle as="h3" className="text-2xl font-semibold text-foreground text-center">Send Us a Message</CardTitle>
-          <CardDescription className="text-center text-muted-foreground pt-2">
+          <CardTitle as="h3" className="text-xl md:text-2xl font-semibold text-foreground text-center">Send Us a Message</CardTitle> {/* Adjusted size */}
+          <CardDescription className="text-center text-muted-foreground pt-2 text-sm md:text-base"> {/* Adjusted size */}
             Fill out the form below and we'll get back to you as soon as possible.
           </CardDescription>
         </CardHeader>
-        <CardContent className="p-6 md:p-10">
-          <form onSubmit={handleSubmit} className="space-y-6"> {/* Consistent spacing */}
-            <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
-              <div className="space-y-2">
-                <Label htmlFor="name" className="font-medium text-foreground/90">Name</Label>
-                <Input id="name" placeholder="e.g., Jane Doe" required disabled={isSubmitting} className="bg-background/80 focus:border-primary focus:ring-primary/50 rounded-md" /> {/* Adjusted background */}
+        <CardContent className="p-5 md:p-8 lg:p-10"> {/* Adjusted padding */}
+          <form onSubmit={handleSubmit} className="space-y-5 md:space-y-6"> {/* Adjusted spacing */}
+            <div className="grid grid-cols-1 md:grid-cols-2 gap-5 md:gap-6"> {/* Adjusted gap */}
+              <div className="space-y-1.5 md:space-y-2"> {/* Adjusted spacing */}
+                <Label htmlFor="name" className="font-medium text-foreground/90 text-sm md:text-base">Name</Label> {/* Adjusted size */}
+                <Input id="name" placeholder="e.g., Jane Doe" required disabled={isSubmitting} className="bg-background/80 focus:border-primary focus:ring-primary/50 rounded-md text-sm md:text-base" /> {/* Adjusted size */}
               </div>
-              <div className="space-y-2">
-                <Label htmlFor="email" className="font-medium text-foreground/90">Email Address</Label>
-                <Input id="email" type="email" placeholder="e.g., jane.doe@example.com" required disabled={isSubmitting} className="bg-background/80 focus:border-primary focus:ring-primary/50 rounded-md" />
+              <div className="space-y-1.5 md:space-y-2">
+                <Label htmlFor="email" className="font-medium text-foreground/90 text-sm md:text-base">Email Address</Label>
+                <Input id="email" type="email" placeholder="e.g., jane.doe@example.com" required disabled={isSubmitting} className="bg-background/80 focus:border-primary focus:ring-primary/50 rounded-md text-sm md:text-base" />
               </div>
             </div>
-             <div className="space-y-2">
-               <Label htmlFor="subject" className="font-medium text-foreground/90">Subject</Label>
-               <Input id="subject" placeholder="e.g., Project Inquiry, Collaboration Proposal" required disabled={isSubmitting} className="bg-background/80 focus:border-primary focus:ring-primary/50 rounded-md" />
+             <div className="space-y-1.5 md:space-y-2">
+               <Label htmlFor="subject" className="font-medium text-foreground/90 text-sm md:text-base">Subject</Label>
+               <Input id="subject" placeholder="e.g., Project Inquiry, Collaboration Proposal" required disabled={isSubmitting} className="bg-background/80 focus:border-primary focus:ring-primary/50 rounded-md text-sm md:text-base" />
              </div>
-            <div className="space-y-2">
-              <Label htmlFor="message" className="font-medium text-foreground/90">Your Message</Label>
-              <Textarea id="message" placeholder="Please describe your inquiry in detail..." rows={5} required disabled={isSubmitting} className="bg-background/80 focus:border-primary focus:ring-primary/50 rounded-md" />
+            <div className="space-y-1.5 md:space-y-2">
+              <Label htmlFor="message" className="font-medium text-foreground/90 text-sm md:text-base">Your Message</Label>
+              <Textarea id="message" placeholder="Please describe your inquiry in detail..." rows={4} required disabled={isSubmitting} className="bg-background/80 focus:border-primary focus:ring-primary/50 rounded-md text-sm md:text-base" /> {/* Reduced rows */}
             </div>
-            <div className="text-center pt-4">
+            <div className="text-center pt-3 md:pt-4"> {/* Adjusted padding */}
                {/* Submit Button */}
                <Button
                   type="submit"
-                  size="lg"
-                  className="w-full sm:w-auto px-12 py-3 text-base rounded-lg font-semibold transition-all duration-300 hover:scale-105 hover:shadow-lg bg-primary hover:bg-primary/90 text-primary-foreground" // Enhanced hover effect
+                  size="lg" // Keep large size
+                  className="w-full sm:w-auto px-10 py-2.5 md:px-12 md:py-3 text-base rounded-lg font-semibold transition-all duration-300 hover:scale-105 hover:shadow-lg bg-primary hover:bg-primary/90 text-primary-foreground active:scale-95" // Adjusted padding, added active state
                   disabled={isSubmitting}
                >
                   {isSubmitting ? (
@@ -114,9 +114,4 @@ export function ContactSection() {
   );
 }
 
-// Assuming CardTitle can accept an 'as' prop
-declare module '@/components/ui/card' {
-  interface CardTitleProps extends React.HTMLAttributes<HTMLDivElement> {
-    as?: React.ElementType;
-  }
-}
+// Removed declare module block

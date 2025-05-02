@@ -1,4 +1,3 @@
-// src/components/sections/AboutSection.tsx
 "use client";
 
 import Image from 'next/image';
@@ -14,10 +13,10 @@ export function AboutSection() {
       aria-labelledby="about-title"
     >
       {/* Title and Subtitle Block */}
-      <div className="text-center mb-16 md:mb-20 lg:mb-24">
+      <div className="text-center mb-12 md:mb-16 lg:mb-20"> {/* Reduced margin */}
         {/* Section Title (H2) */}
         <h2 id="about-title" className="section-title font-heading"> {/* Use heading font */}
-          <Info className="inline-block h-8 w-8 text-primary mr-3 align-bottom" />
+          <Info className="inline-block h-7 w-7 md:h-8 md:w-8 text-primary mr-2 md:mr-3 align-bottom stroke-[1.5]" /> {/* Adjusted size/margin */}
           About Us
         </h2>
         {/* Section Subtitle (P) */}
@@ -27,9 +26,9 @@ export function AboutSection() {
       </div>
 
       {/* Content Grid */}
-      <div className="grid md:grid-cols-2 gap-12 md:gap-16 lg:gap-24 items-center max-w-6xl mx-auto">
+      <div className="grid md:grid-cols-2 gap-10 md:gap-16 lg:gap-24 items-center max-w-6xl mx-auto"> {/* Reduced gap */}
         {/* Image Column */}
-        <div className="relative h-80 md:h-[450px] w-full rounded-xl overflow-hidden shadow-lg order-1 md:order-2 group hover-scale">
+        <div className="relative h-64 md:h-80 lg:h-[450px] w-full rounded-xl overflow-hidden shadow-lg order-1 md:order-2 group hover-scale"> {/* Adjusted height */}
           <Image
             src="https://picsum.photos/1000/800?grayscale" // Grayscale placeholder
             alt="Team collaborating in a modern, minimalist office setting"
@@ -43,9 +42,9 @@ export function AboutSection() {
         </div>
 
         {/* Text Column */}
-        <div className="order-2 md:order-1 flex flex-col justify-center space-y-6">
+        <div className="order-2 md:order-1 flex flex-col justify-center space-y-4 md:space-y-6"> {/* Reduced space */}
            {/* Sub-headline (H3) */}
-          <h3 className="text-2xl md:text-3xl font-semibold text-foreground font-heading"> {/* Use heading font */}
+          <h3 className="text-2xl md:text-3xl font-semibold text-foreground/90 font-heading"> {/* Use heading font */}
             Driving Progress Through Insight and Technology
           </h3>
           {/* Body Text (P) */}
@@ -56,13 +55,13 @@ export function AboutSection() {
             Our mission is to navigate the future, providing strategic direction and technological excellence through clear, impactful solutions.
           </p>
           {/* Call to Action Button */}
-          <div className="pt-6">
+          <div className="pt-4 md:pt-6"> {/* Adjusted padding */}
             <Button
                 asChild // Render the child anchor tag
-                size="lg"
+                size="lg" // Keep large size for prominence
                 variant="outline"
                 className={cn(
-                    "border-primary text-primary hover:bg-primary/10 hover:text-primary transition-all duration-300 px-8 py-3 rounded-lg font-semibold group flex items-center hover-scale",
+                    "border-primary text-primary hover:bg-primary/10 hover:text-primary transition-all duration-300 px-6 py-2.5 md:px-8 md:py-3 rounded-lg font-semibold group flex items-center hover-scale active:scale-95", // Adjusted padding, added active state
                     "font-body" // Use body font
                  )}
             >
