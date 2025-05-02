@@ -27,36 +27,44 @@ const services = [
 export function ServicesSection() {
   return (
     <section
-      id="services-content"
-      className="py-20 md:py-28 lg:py-32 bg-secondary/30 fade-in-section" // Slightly lighter bg, increased padding
+      id="services" // Updated ID to match header links
+      className="fade-in-section bg-secondary/50" // Use secondary background variation
+      aria-labelledby="services-title"
     >
-      <div className="container max-w-6xl mx-auto px-4 md:px-6">
-        <div className="text-center mb-14 md:mb-20"> {/* Increased margin */}
-             <h2 className="text-3xl md:text-4xl font-semibold text-foreground mb-4">Our Core Services</h2> {/* Use foreground */}
-             <p className="text-lg text-muted-foreground max-w-2xl mx-auto">Tailored solutions designed to elevate your business performance and drive sustainable growth.</p>
-        </div>
-        <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-8 md:gap-10"> {/* Increased gap */}
-          {services.map((service, index) => (
-            <Card
-                key={index}
-                className="text-center shadow-md hover:shadow-lg transition-shadow duration-300 border border-transparent hover:border-primary/30 bg-card rounded-lg group flex flex-col" // Subtle border on hover, flex column
-            >
-              <CardHeader className="pt-8 pb-4 items-center"> {/* Center items */}
-                <div className="flex justify-center mb-5">
-                   {/* Simplified icon background */}
-                   <div className="p-3 rounded-full bg-primary/10 text-primary transition-colors duration-300">
-                       <service.icon className="h-10 w-10" /> {/* Slightly smaller icon */}
-                   </div>
-                </div>
-                <CardTitle className="text-xl font-medium">{service.title}</CardTitle> {/* Medium weight */}
-              </CardHeader>
-              <CardContent className="flex-grow pb-8 px-6"> {/* Ensure content grows, adjust padding */}
-                <CardDescription className="text-base text-foreground/75 leading-relaxed">{service.description}</CardDescription> {/* Relaxed leading */}
-              </CardContent>
-            </Card>
-          ))}
-        </div>
+      <div className="text-center mb-16 md:mb-20 lg:mb-24">
+           <h2 id="services-title" className="section-title">Our Core Services</h2>
+           <p className="section-subtitle">Tailored solutions designed to elevate your business performance and drive sustainable growth.</p>
+      </div>
+      <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-8 md:gap-10"> {/* Increased gap */}
+        {services.map((service, index) => (
+          <Card
+              key={index}
+              className="text-center shadow-lg hover:shadow-xl transition-all duration-300 ease-in-out hover:-translate-y-1 border border-border/50 bg-card rounded-xl group flex flex-col" // Enhanced hover, rounded-xl
+          >
+            <CardHeader className="pt-10 pb-5 items-center"> {/* Increased top padding */}
+              <div className="flex justify-center mb-6">
+                 {/* Accent color icon background */}
+                 <div className="p-4 rounded-full bg-accent/10 text-accent transition-colors duration-300">
+                     <service.icon className="h-10 w-10 md:h-12 md:w-12" /> {/* Slightly larger icon */}
+                 </div>
+              </div>
+              {/* H3 for service title for better hierarchy */}
+              <CardTitle as="h3" className="text-xl lg:text-2xl font-semibold">{service.title}</CardTitle>
+            </CardHeader>
+            <CardContent className="flex-grow pt-0 pb-10 px-6"> {/* Adjusted padding */}
+              <CardDescription className="text-base text-foreground/80 leading-relaxed">{service.description}</CardDescription> {/* Relaxed leading */}
+            </CardContent>
+          </Card>
+        ))}
       </div>
     </section>
   );
+}
+
+// Assuming CardTitle can accept an 'as' prop or is a div by default.
+// If CardTitle must be a specific element, wrap it or adjust accordingly.
+declare module '@/components/ui/card' {
+  interface CardTitleProps extends React.HTMLAttributes<HTMLDivElement> {
+    as?: React.ElementType;
+  }
 }

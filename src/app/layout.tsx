@@ -1,10 +1,17 @@
 import type { Metadata } from 'next';
-import { GeistSans } from 'geist/font/sans'; // Correct import
+import { Inter } from 'next/font/google'; // Import Inter font
 import './globals.css';
 import { Header } from '@/components/layout/Header';
 import { Footer } from '@/components/layout/Footer';
 import { Toaster } from '@/components/ui/toaster';
 import { cn } from '@/lib/utils'; // Import cn utility
+
+// Configure Inter font
+const inter = Inter({
+  variable: '--font-inter',
+  subsets: ['latin'],
+  display: 'swap', // Improve font loading performance
+});
 
 export const metadata: Metadata = {
   title: 'Corporate Compass',
@@ -19,9 +26,9 @@ export default function RootLayout({
   return (
     <html lang="en" suppressHydrationWarning> {/* Add suppressHydrationWarning for theme potentially */}
       <body
-        // Apply GeistSans variable and base background/text colors
+        // Apply Inter font variable and base background/text colors
         className={cn(
-          GeistSans.variable, // Apply font variable correctly
+          inter.variable, // Apply font variable correctly
           "font-sans antialiased flex flex-col min-h-screen bg-background text-foreground transition-colors duration-300" // Use bg-background from theme
         )}
       >

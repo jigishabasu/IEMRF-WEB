@@ -17,38 +17,37 @@ const stakeholderLogos = [
 export function StakeholdersSection() {
   return (
     <section
-      id="stakeholders-content"
-      className="py-20 md:py-28 lg:py-32 bg-secondary/30 fade-in-section" // Increased padding
+      id="stakeholders" // Updated ID to match header links
+      className="fade-in-section bg-secondary/50" // Use secondary background variation
+      aria-labelledby="stakeholders-title"
     >
-      <div className="container max-w-5xl mx-auto px-4 md:px-6"> {/* Slightly narrower container */}
-        <div className="text-center mb-14 md:mb-20"> {/* Increased margin */}
-             <div className="flex items-center justify-center mb-4">
-                 <Handshake className="h-8 w-8 text-primary mr-3" />
-                 <h2 className="text-3xl md:text-4xl font-semibold text-foreground">Our Valued Partners</h2> {/* Use foreground */}
-             </div>
-             <p className="text-lg text-muted-foreground max-w-3xl mx-auto">
-               Building success together through strong, collaborative relationships with our key stakeholders.
-             </p>
-        </div>
-        {/* Simplified logo grid with hover effect */}
-        <div className="grid grid-cols-2 sm:grid-cols-3 md:grid-cols-4 gap-x-8 gap-y-12 md:gap-x-12 lg:gap-x-16 items-center justify-items-center">
-          {stakeholderLogos.map((logo, index) => (
-            <div
-              key={index}
-              className="grayscale opacity-70 hover:grayscale-0 hover:opacity-100 transition-all duration-300 ease-in-out transform hover:scale-105" // Subtle opacity, keep hover effect
-            >
-              <Image
-                src={logo.src}
-                alt={logo.alt}
-                data-ai-hint="company logo brand partner abstract" // Generic hint for placeholders
-                width={160} // Consistent width
-                height={80} // Consistent height
-                objectFit="contain" // Use contain to prevent distortion
-                className="max-h-14" // Visually constrain height further if needed
-              />
-            </div>
-          ))}
-        </div>
+      <div className="text-center mb-16 md:mb-20 lg:mb-24">
+           <h2 id="stakeholders-title" className="section-title">
+             <Handshake className="inline-block h-8 w-8 text-primary mr-3 align-bottom" />
+             Our Valued Partners
+           </h2>
+           <p className="section-subtitle">
+             Building success together through strong, collaborative relationships with our key stakeholders.
+           </p>
+      </div>
+      {/* Logo grid with enhanced styling */}
+      <div className="grid grid-cols-2 sm:grid-cols-3 md:grid-cols-4 gap-x-10 gap-y-16 md:gap-x-16 lg:gap-x-20 items-center justify-items-center max-w-5xl mx-auto"> {/* Increased gaps, centered */}
+        {stakeholderLogos.map((logo, index) => (
+          <div
+            key={index}
+            className="grayscale opacity-75 hover:grayscale-0 hover:opacity-100 transition-all duration-300 ease-in-out transform hover:scale-110" // Slightly more scale on hover
+          >
+            <Image
+              src={logo.src}
+              alt={logo.alt}
+              data-ai-hint="company logo brand partner abstract" // Generic hint for placeholders
+              width={160} // Consistent width
+              height={80} // Consistent height
+              objectFit="contain" // Use contain to prevent distortion
+              className="max-h-14 w-auto" // Constrain height, auto width
+            />
+          </div>
+        ))}
       </div>
     </section>
   );

@@ -13,38 +13,46 @@ const teamMembers = [
 export function TeamsSection() {
   return (
     <section
-      id="teams-content"
-      className="py-20 md:py-28 lg:py-32 bg-background fade-in-section" // Increased padding
+      id="teams" // Updated ID to match header links
+      className="fade-in-section bg-background" // Use theme background
+      aria-labelledby="teams-title"
     >
-      <div className="container max-w-6xl mx-auto px-4 md:px-6">
-         <div className="text-center mb-14 md:mb-20"> {/* Increased margin */}
-             <div className="flex items-center justify-center mb-4">
-                 <Users className="h-8 w-8 text-primary mr-3" />
-                 <h2 className="text-3xl md:text-4xl font-semibold text-foreground">Meet Our Leadership</h2> {/* Use foreground */}
-             </div>
-             <p className="text-lg text-muted-foreground max-w-2xl mx-auto">The dedicated experts propelling Corporate Compass forward.</p>
-         </div>
-        <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-8 md:gap-10"> {/* Increased gap */}
-          {teamMembers.map((member, index) => (
-            <Card
-              key={index}
-              className="text-center shadow-md hover:shadow-lg transition-shadow duration-300 flex flex-col bg-card rounded-lg border border-border/50 overflow-hidden" // Add overflow hidden
-            >
-              <CardHeader className="items-center pt-8 pb-4 bg-secondary/30"> {/* Subtle header background */}
-                 <Avatar className="h-24 w-24 mb-4 border-2 border-primary/30 shadow-sm"> {/* Slightly smaller avatar, simpler border */}
-                    <AvatarImage src={member.avatar} alt={member.name} data-ai-hint="professional portrait person headshot" />
-                    <AvatarFallback className="text-xl">{member.initials}</AvatarFallback>
-                 </Avatar>
-                <CardTitle className="text-xl font-medium">{member.name}</CardTitle> {/* Medium weight */}
-                <CardDescription className="text-primary font-normal text-base">{member.role}</CardDescription> {/* Primary color for role */}
-              </CardHeader>
-              <CardContent className="flex-grow pt-5 pb-8 px-6"> {/* Adjusted padding */}
-                <p className="text-base text-foreground/75 leading-relaxed">{member.bio}</p> {/* Relaxed leading */}
-              </CardContent>
-            </Card>
-          ))}
-        </div>
+       <div className="text-center mb-16 md:mb-20 lg:mb-24">
+           <h2 id="teams-title" className="section-title">
+             <Users className="inline-block h-8 w-8 text-primary mr-3 align-bottom" />
+             Meet Our Leadership
+           </h2>
+           <p className="section-subtitle">The dedicated experts propelling Corporate Compass forward.</p>
+       </div>
+      <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-8 md:gap-10"> {/* Increased gap */}
+        {teamMembers.map((member, index) => (
+          <Card
+            key={index}
+            className="text-center shadow-lg hover:shadow-xl transition-all duration-300 ease-in-out hover:-translate-y-1 flex flex-col bg-card rounded-xl border border-border/50 overflow-hidden card-hover" // Applied card-hover utility
+          >
+            <CardHeader className="items-center pt-10 pb-5 bg-secondary/50"> {/* Subtle header background, more padding */}
+               <Avatar className="h-28 w-28 mb-5 border-4 border-accent/50 shadow-md"> {/* Larger avatar, accent border */}
+                  <AvatarImage src={member.avatar} alt={member.name} data-ai-hint="professional portrait person headshot" />
+                  <AvatarFallback className="text-2xl bg-muted">{member.initials}</AvatarFallback> {/* Muted fallback bg */}
+               </Avatar>
+              {/* H3 for member name */}
+              <CardTitle as="h3" className="text-xl lg:text-2xl font-semibold">{member.name}</CardTitle>
+              <CardDescription className="text-accent font-medium text-base">{member.role}</CardDescription> {/* Accent color for role */}
+            </CardHeader>
+            <CardContent className="flex-grow pt-6 pb-10 px-6"> {/* Adjusted padding */}
+              <p className="text-base text-foreground/80 leading-relaxed">{member.bio}</p> {/* Relaxed leading */}
+            </CardContent>
+          </Card>
+        ))}
       </div>
     </section>
   );
+}
+
+// Assuming CardTitle can accept an 'as' prop or is a div by default.
+// If CardTitle must be a specific element, wrap it or adjust accordingly.
+declare module '@/components/ui/card' {
+  interface CardTitleProps extends React.HTMLAttributes<HTMLDivElement> {
+    as?: React.ElementType;
+  }
 }

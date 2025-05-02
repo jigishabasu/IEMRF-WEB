@@ -18,8 +18,7 @@ const images = [
   { src: 'https://picsum.photos/1920/1080?random=4', alt: 'Creative team brainstorming with sticky notes', dataAiHint: 'team brainstorming creative', title: 'Creative Development', subtitle: 'Turning ideas into impactful results.' },
 ];
 
-// Simple fade-in up animation class (add to globals if not present, or define here if local)
-const fadeInUp = 'animate-[fadeInUp_0.8s_ease-out_forwards]';
+// Ensure fadeInUp keyframes are in globals.css or defined locally if needed
 const keyframesFadeInUp = `
   @keyframes fadeInUp {
     from { opacity: 0; transform: translateY(20px); }
@@ -30,7 +29,7 @@ const keyframesFadeInUp = `
 
 export function ImageCarousel() {
   return (
-    <section id="home" className="w-full relative -mt-16"> {/* Offset for sticky header */}
+    <section id="home" className="w-full relative -mt-24 md:-mt-20" aria-label="Hero Image Carousel"> {/* Adjust negative margin based on final header height */}
      {/* Inject keyframes directly if needed, or ensure they are in globals.css */}
      <style>{keyframesFadeInUp}</style>
       <Carousel
@@ -41,7 +40,7 @@ export function ImageCarousel() {
          plugins={[
           Autoplay({
             delay: 5000,
-            stopOnInteraction: true, // Stop on interaction is generally better UX
+            stopOnInteraction: true,
             stopOnMouseEnter: true,
           }),
         ]}
@@ -50,8 +49,8 @@ export function ImageCarousel() {
         <CarouselContent>
           {images.map((image, index) => (
             <CarouselItem key={index} className="pl-0"> {/* Remove default padding */}
-              {/* Adjusted height, slightly less aggressive */}
-              <div className="relative h-[60vh] sm:h-[70vh] md:h-[85vh] lg:h-[90vh] w-full">
+              {/* Adjusted height for full viewport feel, reduced slightly on smaller screens */}
+              <div className="relative h-[70vh] sm:h-[80vh] md:h-[calc(100vh-5rem)] w-full"> {/* Adjust 5rem based on scrolled header height */}
                 <Image
                   src={image.src}
                   alt={image.alt}
@@ -59,25 +58,26 @@ export function ImageCarousel() {
                   layout="fill"
                   objectFit="cover"
                   priority={index === 0}
-                  className="brightness-60" // Darker image for better contrast
+                  className="brightness-[0.6]" // Slightly adjusted brightness
+                  sizes="100vw" // Image covers full viewport width
                 />
-                 {/* Overlay with Title - enhanced and animated */}
-                 <div className="absolute inset-0 flex flex-col items-center justify-center text-center text-white p-6 bg-gradient-to-t from-black/60 via-black/30 to-transparent">
+                 {/* Overlay with Title - enhanced contrast and animation */}
+                 <div className="absolute inset-0 flex flex-col items-center justify-center text-center text-white p-6 bg-gradient-to-t from-black/70 via-black/40 to-transparent">
                    <h1
                      className={cn(
-                       "text-4xl md:text-5xl lg:text-6xl font-bold mb-3 md:mb-4 opacity-0", // Start hidden
-                       fadeInUp // Apply animation class
+                       "text-4xl sm:text-5xl md:text-6xl lg:text-7xl font-bold mb-4 md:mb-5 opacity-0", // Adjusted sizes, Start hidden
+                       "animate-fade-in-up" // Use animation class from globals/tailwind config
                      )}
-                     style={{ animationDelay: '0.3s' }} // Stagger title
+                     style={{ animationDelay: '0.4s', animationFillMode: 'forwards' }} // Ensure animation persists
                    >
                      {image.title} {/* Use dynamic title */}
                    </h1>
                    <p
                      className={cn(
-                       "text-lg md:text-xl lg:text-2xl text-white/90 max-w-xl md:max-w-2xl opacity-0", // Start hidden
-                       fadeInUp // Apply animation class
+                       "text-lg sm:text-xl md:text-2xl text-white/90 max-w-xl md:max-w-3xl opacity-0", // Adjusted sizes, Start hidden
+                       "animate-fade-in-up" // Use animation class
                      )}
-                      style={{ animationDelay: '0.6s' }} // Stagger subtitle
+                      style={{ animationDelay: '0.7s', animationFillMode: 'forwards' }} // Ensure animation persists
                    >
                       {image.subtitle} {/* Use dynamic subtitle */}
                    </p>
@@ -87,17 +87,9 @@ export function ImageCarousel() {
           ))}
         </CarouselContent>
         {/* Improved controls visibility and positioning */}
-        <CarouselPrevious className="absolute left-4 md:left-8 top-1/2 -translate-y-1/2 z-10 hidden sm:flex bg-white/60 hover:bg-white/90 text-foreground border-none shadow-lg h-10 w-10 md:h-12 md:w-12" />
-        <CarouselNext className="absolute right-4 md:right-8 top-1/2 -translate-y-1/2 z-10 hidden sm:flex bg-white/60 hover:bg-white/90 text-foreground border-none shadow-lg h-10 w-10 md:h-12 md:w-12" />
+        <CarouselPrevious className="absolute left-4 md:left-8 top-1/2 -translate-y-1/2 z-10 hidden sm:flex bg-white/70 hover:bg-white/90 text-foreground border-none shadow-lg h-10 w-10 md:h-12 md:w-12 transition-opacity duration-200 opacity-80 hover:opacity-100" />
+        <CarouselNext className="absolute right-4 md:right-8 top-1/2 -translate-y-1/2 z-10 hidden sm:flex bg-white/70 hover:bg-white/90 text-foreground border-none shadow-lg h-10 w-10 md:h-12 md:w-12 transition-opacity duration-200 opacity-80 hover:opacity-100" />
       </Carousel>
     </section>
   );
 }
-
-// Add keyframes to your globals.css or keep the style tag if preferred:
-/*
-@keyframes fadeInUp {
-  from { opacity: 0; transform: translateY(20px); }
-  to { opacity: 1; transform: translateY(0); }
-}
-*/
