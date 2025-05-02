@@ -7,42 +7,37 @@ import { BlogsSection } from '@/components/sections/BlogsSection';
 import { ContactSection } from '@/components/sections/ContactSection';
 
 export default function Home() {
+  const sectionScrollMargin = "scroll-mt-20"; // Consistent scroll margin for header
+
   return (
-    // Removed id="home" wrapper, rely on section IDs
     <div>
       {/* Hero Section / Carousel */}
-      {/* Container applied directly here or within the component itself */}
-      <div className="pt-0"> {/* Remove top padding, carousel might be full width */}
+      <div className="pt-0"> {/* Carousel might be full width or contained within its component */}
         <ImageCarousel />
       </div>
 
-      {/* About Section */}
-      <div id="about" className="scroll-mt-16"> {/* Keep scroll margin */}
+      {/* Sections wrapped for ID and scroll margin */}
+      <div id="about" className={sectionScrollMargin}>
         <AboutSection />
       </div>
 
-      {/* Services Section */}
-      <div id="services" className="scroll-mt-16">
+      <div id="services" className={sectionScrollMargin}>
         <ServicesSection />
       </div>
 
-      {/* Teams Section */}
-      <div id="teams" className="scroll-mt-16">
+      <div id="teams" className={sectionScrollMargin}>
         <TeamsSection />
       </div>
 
-      {/* Stakeholders Section */}
-      <div id="stakeholders" className="scroll-mt-16">
+      <div id="stakeholders" className={sectionScrollMargin}>
         <StakeholdersSection />
       </div>
 
-      {/* Blogs Section */}
-      <div id="blogs" className="scroll-mt-16">
+      <div id="blogs" className={sectionScrollMargin}>
         <BlogsSection />
       </div>
 
-      {/* Contact Section */}
-      <div id="contact" className="scroll-mt-16">
+      <div id="contact" className={sectionScrollMargin}>
         <ContactSection />
       </div>
     </div>
