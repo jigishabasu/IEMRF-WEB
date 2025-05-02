@@ -5,8 +5,9 @@
  */
 
 import { Card, CardContent, CardDescription, CardHeader, CardTitle } from '@/components/ui/card';
-import { BrainCircuit, Cloud, ShieldCheck, DatabaseZap, Cpu, Atom } from 'lucide-react';
+import { BrainCircuit, Cloud, ShieldCheck, DatabaseZap, Cpu, Atom } from 'lucide-react'; // Minimalist icons
 import Link from 'next/link';
+import { cn } from '@/lib/utils';
 
 const researchAreas = [
   {
@@ -28,7 +29,7 @@ const researchAreas = [
      href: '#research-security',
   },
   {
-    icon: DatabaseZap,
+    icon: DatabaseZap, // Represents data science
     title: 'Data Science & Analytics',
     description: 'Turning complex datasets into actionable insights through advanced analytics and visualization.',
      href: '#research-data',
@@ -51,43 +52,49 @@ export function ResearchAreasSection() {
   return (
     <section
       id="research" // ID for navigation
-      className="fade-in-section bg-background" // Use theme background
+      className={cn("fade-in-section bg-background")} // Use theme background
       aria-labelledby="research-title"
     >
+      {/* Title and Subtitle Block */}
       <div className="text-center mb-16 md:mb-20 lg:mb-24">
-           <h2 id="research-title" className="section-title">
-             <Atom className="inline-block h-10 w-10 text-primary mr-3 align-middle" /> {/* Updated Icon */}
+           {/* Section Title (H2) */}
+           <h2 id="research-title" className="section-title font-semibold">
+             <Atom className="inline-block h-10 w-10 text-primary mr-3 align-middle stroke-[1.5]" /> {/* Minimalist Icon */}
              Key Research Areas
            </h2>
-           <p className="section-subtitle max-w-3xl"> {/* Slightly wider */}
+           {/* Section Subtitle (Larger Body Text) */}
+           <p className="section-subtitle max-w-3xl">
              Exploring the frontiers of technology and science to drive innovation.
            </p>
       </div>
-      <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-8 md:gap-10 lg:gap-12"> {/* Increased gap */}
+      {/* Research Areas Grid */}
+      <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-8 md:gap-10 lg:gap-12"> {/* Generous gap for whitespace */}
         {researchAreas.map((area, index) => (
           <Link href={area.href} key={index} className="group block focus:outline-none focus:ring-2 focus:ring-ring focus:ring-offset-2 rounded-xl">
               <Card
-                  className="text-center shadow-lg hover:shadow-xl transition-all duration-300 ease-in-out hover:-translate-y-1.5 border border-border/50 bg-card rounded-xl group-hover:border-primary/40 flex flex-col h-full card-hover" // Enhanced hover, rounded-xl, full height
+                  className={cn(
+                      "text-center shadow-lg transition-all duration-300 ease-in-out flex flex-col h-full bg-card rounded-xl border border-border/50 overflow-hidden",
+                      "card-hover group-hover:border-primary/40" // Apply card-hover utility
+                  )}
               >
-                <CardHeader className="pt-10 pb-5 items-center"> {/* Increased top padding */}
-                  <div className="flex justify-center mb-5"> {/* Reduced margin bottom */}
-                     {/* Primary color icon background */}
-                     <div className="p-4 rounded-full bg-primary/10 text-primary transition-colors duration-300">
-                         <area.icon className="h-10 w-10 md:h-12 md:w-12" aria-hidden="true" /> {/* Slightly larger icon */}
+                <CardHeader className="items-center pt-10 pb-6"> {/* Increased padding */}
+                  <div className="flex justify-center mb-6">
+                     {/* Primary color icon background - subtle */}
+                     <div className="p-4 rounded-full bg-primary/10 text-primary transition-colors duration-300 group-hover:bg-primary/20">
+                         <area.icon className="h-10 w-10 md:h-12 md:w-12 stroke-[1.5]" aria-hidden="true" /> {/* Slightly thinner stroke */}
                      </div>
                   </div>
-                  {/* H3 for area title for better hierarchy */}
+                  {/* Area Title (H3) */}
                   <CardTitle as="h3" className="text-xl lg:text-2xl font-semibold text-foreground group-hover:text-primary transition-colors">
                       {area.title}
                   </CardTitle>
                 </CardHeader>
-                <CardContent className="flex-grow pt-0 pb-10 px-6"> {/* Adjusted padding */}
-                  <CardDescription className="text-base text-muted-foreground leading-relaxed">{area.description}</CardDescription> {/* Relaxed leading */}
+                <CardContent className="flex-grow pt-2 pb-10 px-7"> {/* Increased padding */}
+                  {/* Body Text */}
+                  <CardDescription className="text-base text-muted-foreground leading-relaxed">
+                    {area.description}
+                  </CardDescription>
                 </CardContent>
-                 {/* Optional: Add a subtle arrow or 'Learn More' in the footer if desired */}
-                 {/* <CardFooter className="pt-4 pb-6 justify-center">
-                    <ArrowRight className="h-5 w-5 text-primary opacity-0 group-hover:opacity-100 transition-opacity duration-300" />
-                 </CardFooter> */}
               </Card>
             </Link>
         ))}
@@ -97,8 +104,7 @@ export function ResearchAreasSection() {
 }
 
 
-// Assuming CardTitle can accept an 'as' prop or is a div by default.
-// If CardTitle must be a specific element, wrap it or adjust accordingly.
+// Assuming CardTitle can accept an 'as' prop
 declare module '@/components/ui/card' {
   interface CardTitleProps extends React.HTMLAttributes<HTMLDivElement> {
     as?: React.ElementType;

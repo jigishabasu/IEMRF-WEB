@@ -3,7 +3,7 @@
 
 import * as React from 'react';
 import Image from 'next/image';
-import { Handshake } from 'lucide-react';
+import { Handshake } from 'lucide-react'; // Minimalist icon
 import Autoplay from "embla-carousel-autoplay";
 
 import {
@@ -15,46 +15,49 @@ import {
 } from "@/components/ui/carousel";
 import { cn } from '@/lib/utils';
 
-// Using standard picsum for placeholders - more abstract
+// Placeholder logos - ensure they are clean/minimalist or use grayscale
 const stakeholderLogos = [
-  { src: 'https://picsum.photos/seed/partnerA/200/100', alt: 'Partner A', dataAiHint: 'company logo brand partner abstract' },
-  { src: 'https://picsum.photos/seed/investB/200/100', alt: 'Investor B', dataAiHint: 'company logo brand partner abstract' },
-  { src: 'https://picsum.photos/seed/clientC/200/100', alt: 'Client C', dataAiHint: 'company logo brand partner abstract' },
-  { src: 'https://picsum.photos/seed/supplyD/200/100', alt: 'Supplier D', dataAiHint: 'company logo brand partner abstract' },
-  { src: 'https://picsum.photos/seed/commE/200/100', alt: 'Community E', dataAiHint: 'company logo brand partner abstract' },
-  { src: 'https://picsum.photos/seed/regF/200/100', alt: 'Regulator F', dataAiHint: 'company logo brand partner abstract' },
-  { src: 'https://picsum.photos/seed/assocG/200/100', alt: 'Association G', dataAiHint: 'company logo brand partner abstract' },
-  { src: 'https://picsum.photos/seed/techH/200/100', alt: 'Technology Partner H', dataAiHint: 'company logo brand partner abstract' },
-  { src: 'https://picsum.photos/seed/clientI/200/100', alt: 'Client I', dataAiHint: 'company logo brand partner abstract' },
-  { src: 'https://picsum.photos/seed/partnerJ/200/100', alt: 'Partner J', dataAiHint: 'company logo brand partner abstract' },
-  { src: 'https://picsum.photos/seed/investK/200/100', alt: 'Investor K', dataAiHint: 'company logo brand partner abstract' },
-  { src: 'https://picsum.photos/seed/supplyL/200/100', alt: 'Supplier L', dataAiHint: 'company logo brand partner abstract' },
+  { src: 'https://picsum.photos/seed/partnerA/200/100?grayscale', alt: 'Partner A', dataAiHint: 'company logo brand partner abstract grey' },
+  { src: 'https://picsum.photos/seed/investB/200/100?grayscale', alt: 'Investor B', dataAiHint: 'company logo brand partner abstract grey' },
+  { src: 'https://picsum.photos/seed/clientC/200/100?grayscale', alt: 'Client C', dataAiHint: 'company logo brand partner abstract grey' },
+  { src: 'https://picsum.photos/seed/supplyD/200/100?grayscale', alt: 'Supplier D', dataAiHint: 'company logo brand partner abstract grey' },
+  { src: 'https://picsum.photos/seed/commE/200/100?grayscale', alt: 'Community E', dataAiHint: 'company logo brand partner abstract grey' },
+  { src: 'https://picsum.photos/seed/regF/200/100?grayscale', alt: 'Regulator F', dataAiHint: 'company logo brand partner abstract grey' },
+  { src: 'https://picsum.photos/seed/assocG/200/100?grayscale', alt: 'Association G', dataAiHint: 'company logo brand partner abstract grey' },
+  { src: 'https://picsum.photos/seed/techH/200/100?grayscale', alt: 'Technology Partner H', dataAiHint: 'company logo brand partner abstract grey' },
+  { src: 'https://picsum.photos/seed/clientI/200/100?grayscale', alt: 'Client I', dataAiHint: 'company logo brand partner abstract grey' },
+  { src: 'https://picsum.photos/seed/partnerJ/200/100?grayscale', alt: 'Partner J', dataAiHint: 'company logo brand partner abstract grey' },
+  { src: 'https://picsum.photos/seed/investK/200/100?grayscale', alt: 'Investor K', dataAiHint: 'company logo brand partner abstract grey' },
+  { src: 'https://picsum.photos/seed/supplyL/200/100?grayscale', alt: 'Supplier L', dataAiHint: 'company logo brand partner abstract grey' },
 ];
 
 export function StakeholdersSection() {
   const plugin = React.useRef(
-    Autoplay({ delay: 2500, stopOnInteraction: true, stopOnMouseEnter: true })
+    Autoplay({ delay: 3000, stopOnInteraction: true, stopOnMouseEnter: true }) // Slightly slower autoplay
   );
 
   return (
     <section
       id="stakeholders"
-      className="fade-in-section bg-secondary/30 py-20 md:py-28 lg:py-32" // Adjusted background and padding
+      className={cn("fade-in-section bg-secondary/30")} // Subtle background
       aria-labelledby="stakeholders-title"
     >
-      <div className="container mx-auto max-w-7xl px-4 md:px-6"> {/* Ensure container for padding */}
+      <div className="container mx-auto max-w-7xl px-4 md:px-6">
+          {/* Title and Subtitle Block */}
           <div className="text-center mb-16 md:mb-20 lg:mb-24">
-            <h2 id="stakeholders-title" className="section-title">
-                <Handshake className="inline-block h-10 w-10 text-primary mr-4 align-middle" /> {/* Adjusted size/margin */}
+             {/* Section Title (H2) */}
+            <h2 id="stakeholders-title" className="section-title font-semibold">
+                <Handshake className="inline-block h-10 w-10 text-primary mr-4 align-middle stroke-[1.5]" /> {/* Minimalist Icon */}
                 Our Valued Partners
             </h2>
+             {/* Section Subtitle (Larger Body Text) */}
             <p className="section-subtitle">
                 Building success together through strong, collaborative relationships.
             </p>
           </div>
 
           {/* Carousel for Logos */}
-          <div className="relative max-w-6xl mx-auto"> {/* Center carousel */}
+          <div className="relative max-w-6xl mx-auto">
               <Carousel
                 plugins={[plugin.current]}
                 opts={{
@@ -62,12 +65,13 @@ export function StakeholdersSection() {
                   loop: true,
                 }}
                 className="w-full"
-                // onMouseEnter={plugin.current.stop}
-                // onMouseLeave={plugin.current.reset}
+                onMouseEnter={plugin.current.stop}
+                onMouseLeave={plugin.current.reset}
               >
                 <CarouselContent className="-ml-8"> {/* Adjust margin based on item padding */}
                   {stakeholderLogos.map((logo, index) => (
                     <CarouselItem key={index} className="pl-8 basis-1/2 sm:basis-1/3 md:basis-1/4 lg:basis-1/5 xl:basis-1/6 flex justify-center items-center h-24"> {/* Padding, basis, and alignment */}
+                       {/* Logo Wrapper with Grayscale and Hover Effect */}
                        <div
                           className="grayscale opacity-70 hover:grayscale-0 hover:opacity-100 transition-all duration-300 ease-in-out transform hover:scale-110 flex justify-center items-center h-full"
                         >
@@ -84,9 +88,9 @@ export function StakeholdersSection() {
                     </CarouselItem>
                   ))}
                 </CarouselContent>
-                 {/* Optional Navigation - can be hidden if autoplay is sufficient */}
-                 <CarouselPrevious className="absolute left-[-50px] top-1/2 -translate-y-1/2 fill-current text-foreground/50 hover:text-foreground hidden md:flex" />
-                 <CarouselNext className="absolute right-[-50px] top-1/2 -translate-y-1/2 fill-current text-foreground/50 hover:text-foreground hidden md:flex" />
+                 {/* Optional Navigation - Subtle styling */}
+                 <CarouselPrevious className="absolute left-[-50px] top-1/2 -translate-y-1/2 fill-current text-muted-foreground hover:text-foreground transition-colors hidden md:flex" />
+                 <CarouselNext className="absolute right-[-50px] top-1/2 -translate-y-1/2 fill-current text-muted-foreground hover:text-foreground transition-colors hidden md:flex" />
               </Carousel>
           </div>
        </div>
