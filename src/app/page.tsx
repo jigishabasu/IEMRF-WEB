@@ -1,4 +1,4 @@
-import { ImageCarousel } from '@/components/sections/ImageCarousel';
+import { HeroSection } from '@/components/sections/HeroSection'; // Updated import
 import { AboutSection } from '@/components/sections/AboutSection';
 import { ServicesSection } from '@/components/sections/ServicesSection';
 import { TeamsSection } from '@/components/sections/TeamsSection';
@@ -11,8 +11,8 @@ export default function Home() {
 
   return (
     <div>
-      {/* Hero Section / Carousel - ID already set within component */}
-      <ImageCarousel />
+      {/* Hero Section */}
+      <HeroSection /> {/* Use the new HeroSection component */}
 
       {/* About Section */}
       <div id="about" className={sectionScrollMargin}>
