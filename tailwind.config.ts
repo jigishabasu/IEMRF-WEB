@@ -85,7 +85,7 @@ export default {
           to: { opacity: '1', transform: 'translateY(0)' },
         },
          // Fade-in-up for carousel text
-         'fade-in-up': {
+         'fadeInUp': { // Ensure this matches the animation name used in HeroSection
            from: { opacity: '0', transform: 'translateY(20px)' },
            to: { opacity: '1', transform: 'translateY(0)' },
          }
