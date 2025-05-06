@@ -81,10 +81,3 @@ const CardFooter = React.forwardRef<
 CardFooter.displayName = "CardFooter"
 
 export { Card, CardHeader, CardFooter, CardTitle, CardDescription, CardContent }
-
-// Keep declaration for components using 'as' prop outside this file if needed
-// declare module '@/components/ui/card' {
-//   interface CardTitleProps extends React.HTMLAttributes<HTMLHeadingElement> {
-//     as?: React.ElementType;
-//   }
-// }

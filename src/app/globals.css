@@ -240,8 +240,9 @@ section {
 
 /* Consistent Card Hover Effect */
 .card-hover {
-    @apply transition-all duration-300 ease-in-out hover:shadow-lg hover:-translate-y-1 border border-transparent hover:border-primary/30; /* Subtle lift, border on hover */
+    @apply transition-all duration-300 ease-in-out hover:shadow-xl hover:-translate-y-1 border border-transparent hover:border-primary/30; /* Subtle lift, brighter shadow, border on hover */
 }
+
 
 /* Add background colors for alternating sections like ccsglobaltech */
 #about, #research, #teams, #contact { /* Added Teams */
@@ -269,3 +270,4 @@ footer p, footer a, footer address {
 footer a:hover {
   color: hsl(var(--primary)); /* Bright blue links on hover */
 }
+
