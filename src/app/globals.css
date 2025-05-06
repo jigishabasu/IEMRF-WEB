@@ -1,11 +1,14 @@
+/* Import Google Fonts */
 @import url('https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap');
 @import url('https://fonts.googleapis.com/css2?family=Montserrat:wght@400;500;600;700;800&display=swap');
 @import url('https://fonts.googleapis.com/css2?family=Roboto:wght@400;500;700&display=swap');
 
+/* Tailwind Base, Components, Utilities */
 @tailwind base;
 @tailwind components;
 @tailwind utilities;
 
+/* Base Body Styling */
 body {
   font-family: var(--font-inter), Arial, Helvetica, sans-serif; /* Default font */
   @apply bg-background text-foreground transition-colors duration-300; /* Apply theme colors */
@@ -13,13 +16,14 @@ body {
 
 /* Added smooth scrolling */
 html {
-  scroll-padding-top: 5rem; /* Adjusted scroll padding top based on scrolled header height */
+  /* scroll-padding-top removed, handled by section scroll-margin now */
   scroll-behavior: smooth; /* Added smooth scrolling behavior */
 }
 
+/* Theme Layer */
 @layer base {
   :root {
-    /* Updated Palette: Match ccsglobaltech.com - Dominant: White, Light Gray, Navy; Accent: Bright Blue */
+    /* Palette based on ccsglobaltech.com - Dominant: White, Light Gray, Navy; Accent: Bright Blue */
     --background: 0 0% 100%; /* White */
     --foreground: 215 28% 17%; /* Charcoal Grey/Dark Navy */
 
@@ -70,10 +74,24 @@ html {
     --sidebar-border: 210 100% 25%; /* Slightly lighter navy border */
     --sidebar-ring: 210 100% 60%; /* Lighter Blue for focus */
 
-    /* Typography Variables - Keep existing modern sans-serifs */
-    --font-primary: 'Montserrat', var(--font-inter), sans-serif; /* Heading Font */
-    --font-secondary: 'Roboto', var(--font-inter), sans-serif; /* Body Font */
-    --font-default: 'Inter', sans-serif; /* Fallback/Default */
+    /* Typography Variables */
+    --font-inter: 'Inter', sans-serif;
+    --font-montserrat: 'Montserrat', sans-serif;
+    --font-roboto: 'Roboto', sans-serif;
+    --font-heading: var(--font-montserrat), var(--font-inter); /* Heading Font */
+    --font-body: var(--font-roboto), var(--font-inter); /* Body Font */
+    --font-sans: var(--font-inter), Arial, Helvetica, sans-serif; /* Default sans font */
+
+    /* Header height variables */
+    --header-height-initial: 5rem; /* 80px for mobile */
+    --header-height-scrolled: 4rem; /* 64px */
+  }
+
+  @screen md {
+    :root {
+      --header-height-initial: 6rem; /* 96px for md+ */
+      --header-height-scrolled: 5rem; /* 80px for md+ */
+    }
   }
 
   .dark {
@@ -128,6 +146,7 @@ html {
   }
 }
 
+/* Base Element Styling */
 @layer base {
   * {
     @apply border-border;
@@ -135,11 +154,11 @@ html {
   body {
     @apply bg-background text-foreground;
     @apply transition-colors duration-300 ease-in-out;
-    font-family: var(--font-default); /* Use Inter as base body font */
+    font-family: var(--font-body); /* Use Roboto as base body font */
   }
   h1, h2, h3, h4, h5, h6 {
-    font-family: var(--font-primary); /* Use Montserrat for headings */
-    @apply font-semibold tracking-tight text-foreground; /* Default heading styles, ensure foreground color */
+    font-family: var(--font-heading); /* Use Montserrat for headings */
+    @apply font-semibold tracking-tight text-foreground; /* Default heading styles */
   }
 
   /* Adjusted Hierarchy like ccsglobaltech */
@@ -150,7 +169,7 @@ html {
   p { @apply text-base lg:text-lg leading-relaxed text-muted-foreground; } /* Readable body text, muted color */
 }
 
-/* Subtle fade-in animation */
+/* Animations */
 @keyframes fadeInSubtle {
   from { opacity: 0; transform: translateY(15px); }
   to { opacity: 1; transform: translateY(0); }
@@ -178,14 +197,13 @@ html {
 
 /* Utility class for subtle hover scale */
 .hover-scale {
-  @apply transition-transform duration-300 ease-in-out hover:scale-[1.03]; /* Slightly more noticeable */
+  @apply transition-transform duration-300 ease-in-out hover:scale-[1.03];
 }
 
-/* Section styling with generous padding and container */
+/* Section Styling */
 section {
    @apply py-20 md:py-28 lg:py-32; /* Generous vertical padding */
    @apply container mx-auto max-w-7xl px-4 md:px-6; /* Centered container */
-   /* min-h-screen removed from most sections for natural flow */
 }
 
 /* Keyframes for hero text animation */
@@ -197,12 +215,13 @@ section {
     animation: fadeInUp 0.8s ease-out forwards;
 }
 
-
 /* Specific section styling adjustments */
 #home {
   @apply pt-[calc(var(--header-height-initial)+2rem)] md:pt-[calc(var(--header-height-scrolled)+4rem)] pb-20 md:pb-28 lg:pb-32; /* Adjust padding top for header */
-  /* min-h-screen removed, let content define height */
-  @apply flex items-center;
+  @apply flex items-center min-h-screen; /* Ensure it covers viewport height */
+  padding-top: 0; /* Override section padding for full screen hero */
+  padding-bottom: 0;
+  margin-top: 0;
 }
 
 /* Centered Section Titles & Subtitles */
@@ -220,27 +239,13 @@ section {
     @apply transition-all duration-300 ease-in-out hover:shadow-lg hover:-translate-y-1 border border-transparent hover:border-primary/30; /* Subtle lift, border on hover */
 }
 
-/* Header height variables */
-:root {
-  --header-height-initial: 5rem; /* 80px for mobile */
-  --header-height-scrolled: 4rem; /* 64px */
-  @screen md {
-    --header-height-initial: 6rem; /* 96px for md+ */
-    --header-height-scrolled: 5rem; /* 80px for md+ */
-  }
-}
-
-html {
-  scroll-padding-top: var(--header-height-scrolled); /* Use scrolled height for padding */
-}
-
 /* Add background colors for alternating sections like ccsglobaltech */
-#about, #research, #stakeholders, #contact {
+#about, #research, #teams, #contact { /* Added Teams */
   @apply bg-background; /* White background */
 }
 
-#services, #teams, #blogs {
-   @apply bg-secondary; /* Light Gray background */
+#services, #stakeholders, #blogs { /* Added Stakeholders */
+   @apply bg-secondary/30; /* Light Gray background - using /30 for subtlety */
 }
 
 /* Ensure footer background matches dark sections */
@@ -260,5 +265,3 @@ footer p, footer a, footer address {
 footer a:hover {
   color: hsl(var(--primary)); /* Bright blue links on hover */
 }
-
-    

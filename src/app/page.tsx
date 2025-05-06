@@ -8,7 +8,7 @@ import { BlogsSection } from '@/components/sections/BlogsSection';
 import { ContactSection } from '@/components/sections/ContactSection';
 
 export default function Home() {
-  // const sectionScrollMargin = "scroll-mt-20"; // Removed - handled globally
+  const sectionScrollMargin = "scroll-mt-[calc(var(--header-height-scrolled)-1px)]"; // Use scrolled header height for margin
 
   return (
     <div>
@@ -16,41 +16,39 @@ export default function Home() {
       <HeroSection />
 
       {/* About Section */}
-      <div id="about">
+      <div id="about" className={sectionScrollMargin}>
         <AboutSection />
       </div>
 
       {/* Services Section */}
-      <div id="services">
+      <div id="services" className={sectionScrollMargin}>
         <ServicesSection />
       </div>
 
       {/* Research Areas Section */}
-      <div id="research">
+      <div id="research" className={sectionScrollMargin}>
         <ResearchAreasSection />
       </div>
 
       {/* Teams Section */}
-      <div id="teams">
+      <div id="teams" className={sectionScrollMargin}>
         <TeamsSection />
       </div>
 
       {/* Stakeholders Section */}
-      <div id="stakeholders">
+      <div id="stakeholders" className={sectionScrollMargin}>
         <StakeholdersSection />
       </div>
 
       {/* Blogs Section */}
-      <div id="blogs">
+      <div id="blogs" className={sectionScrollMargin}>
         <BlogsSection />
       </div>
 
       {/* Contact Section */}
-      <div id="contact">
+      <div id="contact" className={sectionScrollMargin}>
         <ContactSection />
       </div>
     </div>
   );
 }
-
-    
