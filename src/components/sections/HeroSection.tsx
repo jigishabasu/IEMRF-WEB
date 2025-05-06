@@ -26,36 +26,36 @@ const heroContent = [
     headline: "Innovative Research, Transformative Technology.",
     subtitle: "Driving progress through cutting-edge research and groundbreaking IT solutions tailored for corporate excellence.",
     image: {
-      src: "https://picsum.photos/1920/1080?grayscale&random=1",
+      src: "https://picsum.photos/1920/1080?random=1", // Changed to picsum
       alt: "Abstract background representing innovative technology",
-      dataAiHint: "abstract technology innovation dark blue"
+      dataAiHint: "technology innovation" // Added hint
     }
   },
   {
     headline: "Shaping the Future with Insight.",
     subtitle: "Leveraging data science and AI to unlock potential and drive strategic decisions.",
     image: {
-      src: "https://picsum.photos/1920/1080?grayscale&random=2",
+      src: "https://picsum.photos/1920/1080?random=2", // Changed to picsum
       alt: "Modern research lab with scientists collaborating",
-      dataAiHint: "research lab scientists modern grey"
+      dataAiHint: "AI datascience" // Added hint
     }
   },
   {
     headline: "Global Solutions, Local Expertise.",
     subtitle: "Connecting businesses worldwide with secure and scalable IT infrastructure.",
      image: {
-       src: "https://picsum.photos/1920/1080?grayscale&random=3",
+       src: "https://picsum.photos/1920/1080?random=3", // Changed to picsum
        alt: "Global network connections and intricate data streams",
-       dataAiHint: "global network data stream tech"
+       dataAiHint: "global network" // Added hint
      }
   },
   {
     headline: "Collaborate and Innovate.",
     subtitle: "Partnering with industry leaders to pioneer the next wave of technological advancements.",
     image: {
-       src: "https://picsum.photos/1920/1080?grayscale&random=4",
+       src: "https://picsum.photos/1920/1080?random=4", // Changed to picsum
        alt: "Team collaborating on a futuristic project with digital interfaces",
-       dataAiHint: "team collaboration futuristic project"
+       dataAiHint: "teamwork innovation" // Added hint
      }
   }
 ];
@@ -117,15 +117,15 @@ export function HeroSection() {
               <Image
                 src={content.image.src}
                 alt={content.image.alt}
+                data-ai-hint={content.image.dataAiHint} // Added data-ai-hint
                 layout="fill"
                 objectFit="cover"
                 priority={index === 0} // Prioritize first image for LCP
-                className="brightness-[0.35] saturate-[0.8]" // Darker & slightly desaturated for better text contrast
+                className="brightness-[0.55]" // Adjusted brightness
                 sizes="100vw"
-                data-ai-hint={content.image.dataAiHint}
               />
-              {/* Optional Subtle Overlay */}
-              <div className="absolute inset-0 bg-gradient-to-b from-black/10 via-transparent to-black/20"></div>
+              {/* Consistent Subtle Overlay */}
+              <div className="absolute inset-0 bg-black/40"></div>
             </CarouselItem>
           ))}
         </CarouselContent>
@@ -158,7 +158,7 @@ export function HeroSection() {
           <p
             key={`subtitle-${currentSlide}`}
             className={cn(
-              "text-lg sm:text-xl md:text-2xl text-white/85 max-w-md md:max-w-2xl mb-8 md:mb-10 font-body", // Slightly more prominent subtitle
+              "text-lg sm:text-xl md:text-2xl text-white/90 max-w-md md:max-w-2xl mb-8 md:mb-10 font-body", // Slightly more prominent subtitle
               "animate-fade-in-up" // Apply fade-in-up animation
             )}
             style={{ animationDelay: '0.6s', animationFillMode: 'forwards', textShadow: '1px 1px 6px rgba(0,0,0,0.6)' }}
