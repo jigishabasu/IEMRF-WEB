@@ -1,16 +1,16 @@
 import Image from 'next/image';
-import { Card, CardContent, CardDescription, CardHeader, CardTitle } from '@/components/ui/card';
+import { Card, CardContent, CardDescription, CardFooter, CardHeader, CardTitle } from '@/components/ui/card';
 import { Avatar, AvatarFallback, AvatarImage } from '@/components/ui/avatar';
 import { Button } from '@/components/ui/button';
-import { Users, ArrowRight } from 'lucide-react'; // Minimalist icons
+import { Users, ArrowRight, Linkedin, Github } from 'lucide-react'; // Minimalist icons
 import Link from 'next/link';
 import { cn } from '@/lib/utils';
 
 const teamMembers = [
-  { name: 'Alice Johnson', role: 'CEO & Founder', avatar: 'https://picsum.photos/150/150?grayscale&random=10', initials: 'AJ', bio: 'Visionary leader driving strategic growth and innovation.', dataAiHint: 'professional portrait woman ceo founder minimalist grey' },
-  { name: 'Bob Williams', role: 'Chief Technology Officer', avatar: 'https://picsum.photos/150/150?grayscale&random=11', initials: 'BW', bio: 'Technology expert shaping our digital future and infrastructure.', dataAiHint: 'professional portrait man cto technology minimalist grey' },
-  { name: 'Charlie Brown', role: 'Head of Research', avatar: 'https://picsum.photos/150/150?grayscale&random=12', initials: 'CB', bio: 'Leading our research initiatives and exploring new frontiers.', dataAiHint: 'professional portrait person research scientist minimalist grey' },
-  { name: 'Diana Garcia', role: 'Lead Data Scientist', avatar: 'https://picsum.photos/150/150?grayscale&random=13', initials: 'DG', bio: 'Expert in data analysis, turning complex data into actionable insights.', dataAiHint: 'professional portrait woman data scientist minimalist grey' },
+  { name: 'Alice Johnson', role: 'CEO & Founder', avatar: 'https://picsum.photos/150/150?grayscale&random=10', initials: 'AJ', bio: 'Visionary leader driving strategic growth and innovation.', dataAiHint: 'professional portrait woman ceo founder minimalist grey', linkedinUrl: '#', githubUrl: '#' },
+  { name: 'Bob Williams', role: 'Chief Technology Officer', avatar: 'https://picsum.photos/150/150?grayscale&random=11', initials: 'BW', bio: 'Technology expert shaping our digital future and infrastructure.', dataAiHint: 'professional portrait man cto technology minimalist grey', linkedinUrl: '#', githubUrl: '#' },
+  { name: 'Charlie Brown', role: 'Head of Research', avatar: 'https://picsum.photos/150/150?grayscale&random=12', initials: 'CB', bio: 'Leading our research initiatives and exploring new frontiers.', dataAiHint: 'professional portrait person research scientist minimalist grey', linkedinUrl: '#', githubUrl: '#' },
+  { name: 'Diana Garcia', role: 'Lead Data Scientist', avatar: 'https://picsum.photos/150/150?grayscale&random=13', initials: 'DG', bio: 'Expert in data analysis, turning complex data into actionable insights.', dataAiHint: 'professional portrait woman data scientist minimalist grey', linkedinUrl: '#', githubUrl: '#' },
 ];
 
 export function TeamsSection() {
@@ -61,6 +61,14 @@ export function TeamsSection() {
                     {member.bio}
                   </p>
                 </CardContent>
+                <CardFooter className="flex justify-center items-center space-x-4 pt-2 pb-6 border-t border-border/20">
+                  <Link href={member.linkedinUrl} target="_blank" rel="noopener noreferrer" className="text-muted-foreground hover:text-primary transition-colors" aria-label={`${member.name} LinkedIn Profile`}>
+                    <Linkedin className="h-5 w-5 stroke-[1.5]" />
+                  </Link>
+                  <Link href={member.githubUrl} target="_blank" rel="noopener noreferrer" className="text-muted-foreground hover:text-primary transition-colors" aria-label={`${member.name} GitHub Profile`}>
+                    <Github className="h-5 w-5 stroke-[1.5]" />
+                  </Link>
+                </CardFooter>
               </Card>
             ))}
           </div>
@@ -68,15 +76,14 @@ export function TeamsSection() {
            {/* Button to View Full Team Page */}
            <div className="text-center mt-12 md:mt-16 lg:mt-20"> {/* Adjusted margin */}
               <Button
-                 asChild // Render the child anchor tag
+                 asChild
                  size="lg"
                  variant="outline"
                  className="border-primary text-primary hover:bg-primary/10 hover:text-primary transition-colors duration-300 px-8 py-2.5 md:px-10 md:py-3 text-base rounded-lg font-semibold group hover-scale active:scale-95"
               >
-                 {/* Removed intermediate span to fix React.Children.only error */}
-                <Link href="/team" className="inline-flex items-center"> {/* Add classes for layout if needed */}
+                <Link href="/team" className="inline-flex items-center">
                    View Full Team
-                   <ArrowRight className="ml-2 h-5 w-5 transition-transform duration-300 group-hover:translate-x-1" /> {/* Subtle icon animation */}
+                   <ArrowRight className="ml-2 h-5 w-5 transition-transform duration-300 group-hover:translate-x-1" />
                 </Link>
               </Button>
            </div>
