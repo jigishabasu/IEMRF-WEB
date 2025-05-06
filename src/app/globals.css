@@ -217,12 +217,16 @@ section {
 
 /* Specific section styling adjustments */
 #home {
-  @apply pt-[calc(var(--header-height-initial)+2rem)] md:pt-[calc(var(--header-height-scrolled)+4rem)] pb-20 md:pb-28 lg:pb-32; /* Adjust padding top for header */
-  @apply flex items-center min-h-screen; /* Ensure it covers viewport height */
-  padding-top: 0; /* Override section padding for full screen hero */
-  padding-bottom: 0;
-  margin-top: 0;
+   @apply pt-[calc(var(--header-height-initial)+2rem)] md:pt-[calc(var(--header-height-scrolled)+4rem)] pb-0; /* Adjust padding top for header, remove bottom padding */
+   @apply flex items-center justify-center h-screen min-h-screen; /* Ensure it covers viewport height and centers content */
+   padding-top: 0;
+   padding-bottom: 0;
+   margin-top: 0;
+   max-width: 100%; /* Ensure section takes full width */
+   padding-left: 0; /* Remove container padding */
+   padding-right: 0; /* Remove container padding */
 }
+
 
 /* Centered Section Titles & Subtitles */
 .section-title {

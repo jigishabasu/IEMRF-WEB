@@ -1,3 +1,4 @@
+// Updated: Export CarouselApi
 "use client"
 
 import * as React from "react"
@@ -253,7 +254,7 @@ const CarouselNext = React.forwardRef<
 CarouselNext.displayName = "CarouselNext"
 
 export {
-  type CarouselApi,
+  type CarouselApi, // Export CarouselApi
   Carousel,
   CarouselContent,
   CarouselItem,
