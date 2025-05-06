@@ -45,7 +45,7 @@ export default function RootLayout({
           inter.variable,
           montserrat.variable, // Add Montserrat variable
           roboto.variable,     // Add Roboto variable
-          "font-sans antialiased flex flex-col min-h-screen bg-background text-foreground transition-colors duration-300" // Base styles from globals.css
+          "font-sans antialiased flex flex-col min-h-screen transition-colors duration-300" // Base styles - bg/text handled by global body style
         )}
       >
         <Header />

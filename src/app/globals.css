@@ -9,15 +9,11 @@
 @tailwind utilities;
 
 /* Base Body Styling */
-body {
-  font-family: var(--font-inter), Arial, Helvetica, sans-serif; /* Default font */
-  @apply bg-background text-foreground transition-colors duration-300; /* Apply theme colors */
-}
+/* The body's primary background (image and color) is now defined within @layer base */
 
 /* Added smooth scrolling */
 html {
-  /* scroll-padding-top removed, handled by section scroll-margin now */
-  scroll-behavior: smooth; /* Added smooth scrolling behavior */
+  scroll-behavior: smooth;
 }
 
 /* Theme Layer */
@@ -152,11 +148,25 @@ html {
     @apply border-border;
   }
   body {
-    @apply bg-background text-foreground;
+    background-image: url('https://picsum.photos/1920/1080?grayscale&blur=5');
+    background-attachment: fixed;
+    background-size: cover;
+    background-position: center;
+    background-color: hsl(var(--background)); /* Fallback color */
+    @apply text-foreground;
     @apply transition-colors duration-300 ease-in-out;
     font-family: var(--font-body); /* Use Roboto as base body font */
   }
-  h1, h2, h3, h4, h5, h6 {
+
+  .dark body {
+    /* Dark mode might have a different or no global background image if desired */
+    /* For now, let's keep it consistent or use a darker overlay for the image */
+    background-image: url('https://picsum.photos/1920/1080?grayscale&blur=5&random=dark'); /* Potentially a different image or just use the color */
+    background-color: hsl(var(--background)); /* Dark fallback color */
+  }
+
+
+  h1, h2, h3, h4, h5, h5 {
     font-family: var(--font-heading); /* Use Montserrat for headings */
     @apply font-semibold tracking-tight text-foreground; /* Default heading styles */
   }
@@ -245,11 +255,12 @@ section {
 
 
 /* Add background colors for alternating sections like ccsglobaltech */
-#about, #research, #teams, #contact { /* Added Teams */
-  @apply bg-background; /* White background */
+/* Sections with distinct background colors will overlay the global background image */
+#about, #research, #teams, #contact {
+  @apply bg-background; /* White background for these sections */
 }
 
-#services, #stakeholders, #blogs { /* Added Stakeholders */
+#services, #stakeholders, #blogs {
    @apply bg-secondary/30; /* Light Gray background - using /30 for subtlety */
 }
 
@@ -271,3 +282,19 @@ footer a:hover {
   color: hsl(var(--primary)); /* Bright blue links on hover */
 }
 
+/* Ensure content inside sections with specific backgrounds is legible */
+/* For example, ensure text color contrasts well with section backgrounds */
+#about, #research, #teams, #contact {
+  color: hsl(var(--foreground)); /* Ensures text is readable on light backgrounds */
+}
+#about p, #research p, #teams p, #contact p {
+  color: hsl(var(--muted-foreground));
+}
+
+
+#services, #stakeholders, #blogs {
+  color: hsl(var(--secondary-foreground)); /* Ensures text is readable on secondary backgrounds */
+}
+#services p, #stakeholders p, #blogs p {
+  color: hsl(var(--muted-foreground));
+}
