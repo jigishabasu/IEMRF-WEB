@@ -1,38 +1,34 @@
+
 "use client";
 
 import Image from 'next/image';
 import { Button } from '@/components/ui/button';
-import { Info, ArrowRight } from 'lucide-react';
+import { Info, ArrowRight, Target, Users, CheckCircle } from 'lucide-react';
 import { cn } from '@/lib/utils';
 
 export function AboutSection() {
   return (
     <section
       id="about"
-      className={cn("fade-in-section bg-background")} // Use theme background
+      className={cn("fade-in-section bg-background")} 
       aria-labelledby="about-title"
     >
-      {/* Title and Subtitle Block */}
-      <div className="text-center mb-12 md:mb-16 lg:mb-20"> {/* Reduced margin */}
-        {/* Section Title (H2) */}
-        <h2 id="about-title" className="section-title font-heading"> {/* Use heading font */}
-          <Info className="inline-block h-7 w-7 md:h-8 md:w-8 text-primary mr-2 md:mr-3 align-bottom stroke-[1.5]" /> {/* Adjusted size/margin */}
-          About Us
+      <div className="text-center mb-12 md:mb-16 lg:mb-20">
+        <h2 id="about-title" className="section-title font-heading">
+          <Info className="inline-block h-7 w-7 md:h-8 md:w-8 text-primary mr-2 md:mr-3 align-bottom stroke-[1.5]" />
+          About IEMRF
         </h2>
-        {/* Section Subtitle (P) */}
-        <p className="section-subtitle font-body max-w-4xl"> {/* Use body font */}
-          Pioneering research and innovative IT solutions to shape the future.
+        <p className="section-subtitle font-body max-w-4xl">
+          Transforming Research into Reality.
         </p>
       </div>
 
-      {/* Content Grid */}
-      <div className="grid md:grid-cols-2 gap-10 md:gap-16 lg:gap-24 items-center max-w-6xl mx-auto"> {/* Reduced gap */}
-        {/* Image Column */}
-        <div className="relative h-64 md:h-80 lg:h-[450px] w-full rounded-xl overflow-hidden shadow-lg order-1 md:order-2 group hover-scale"> {/* Adjusted height */}
+      <div className="grid md:grid-cols-2 gap-10 md:gap-16 lg:gap-24 items-center max-w-6xl mx-auto mb-16 md:mb-20">
+        <div className="relative h-64 md:h-80 lg:h-[450px] w-full rounded-xl overflow-hidden shadow-lg order-1 md:order-2 group hover-scale">
           <Image
-            src="https://picsum.photos/1000/800?grayscale" // Grayscale placeholder
-            alt="Team collaborating in a modern, minimalist office setting"
-            data-ai-hint="team collaboration modern office technology research minimalist grey"
+            src="https://picsum.photos/1000/800?random=5" 
+            alt="IEM Research Foundation - innovation and collaboration"
+            data-ai-hint="research foundation innovation collaboration"
             layout="fill"
             objectFit="cover"
             sizes="(max-width: 768px) 100vw, 50vw"
@@ -41,38 +37,67 @@ export function AboutSection() {
            <div className="absolute inset-0 bg-gradient-to-t from-black/10 via-transparent to-transparent"></div>
         </div>
 
-        {/* Text Column */}
-        <div className="order-2 md:order-1 flex flex-col justify-center space-y-4 md:space-y-6"> {/* Reduced space */}
-           {/* Sub-headline (H3) */}
-          <h3 className="text-2xl md:text-3xl font-semibold text-foreground/90 font-heading"> {/* Use heading font */}
-            Driving Progress Through Insight and Technology
+        <div className="order-2 md:order-1 flex flex-col justify-center space-y-4 md:space-y-6">
+          <h3 className="text-2xl md:text-3xl font-semibold text-foreground/90 font-heading">
+            Pioneering Research and Entrepreneurship in Eastern India
           </h3>
-          {/* Body Text (P) */}
-          <p className="text-base md:text-lg text-muted-foreground leading-relaxed font-body"> {/* Use body font */}
-            Corporate Compass is at the forefront of research, specializing in leveraging cutting-edge IT to solve complex challenges. We transform data into actionable insights and build technologies that drive innovation and efficiency for our partners.
+          <p className="text-base md:text-lg text-muted-foreground leading-relaxed font-body">
+            IEM Research Foundation (IEMRF), the first academic institute-based research foundation in Eastern India, is a Section 8 not-for-profit company founded by IEM Trust. Conceived by Prof. Satyajit Chakrabarti, Director at Institute of Engineering & Management (IEM), IEMRF intends to foster innovation, entrepreneurship and societal benefit.
           </p>
-          <p className="text-base md:text-lg text-muted-foreground leading-relaxed font-body"> {/* Use body font */}
-            Our mission is to navigate the future, providing strategic direction and technological excellence through clear, impactful solutions.
+          <p className="text-base md:text-lg text-muted-foreground leading-relaxed font-body">
+            Serving as a dynamic ecosystem, IEMRF supports startups by helping them turn their visionary ideas into successful, high-impact businesses. We collaborate with government and private agencies to implement emerging entrepreneurial initiatives and partner with corporates to drive innovation across states.
           </p>
-          {/* Call to Action Button */}
-          <div className="pt-4 md:pt-6"> {/* Adjusted padding */}
-            <Button
-                asChild // Render the child anchor tag
-                size="lg" // Keep large size for prominence
-                variant="outline"
-                className={cn(
-                    "border-primary text-primary hover:bg-primary/10 hover:text-primary transition-all duration-300 px-6 py-2.5 md:px-8 md:py-3 rounded-lg font-semibold group flex items-center hover-scale active:scale-95", // Adjusted padding, added active state
-                    "font-body" // Use body font
-                 )}
-            >
-               <a href="#contact"> {/* Simple anchor link for instantaneous scroll */}
-                   Learn More
-                  <ArrowRight className="ml-2 h-5 w-5 transition-transform duration-300 group-hover:translate-x-1" />
-               </a>
-            </Button>
+        </div>
+      </div>
+
+      {/* Vision, Mission, Values Section */}
+      <div className="max-w-6xl mx-auto">
+        <h3 className="text-2xl md:text-3xl font-semibold text-foreground/90 font-heading text-center mb-10 md:mb-12">
+          Our Vision, Mission & Values
+        </h3>
+        <div className="grid md:grid-cols-3 gap-8 md:gap-12">
+          <div className="flex flex-col items-center text-center p-6 bg-card rounded-xl shadow-md border border-border/30">
+            <Target className="h-10 w-10 text-primary mb-4" />
+            <h4 className="text-xl font-semibold text-foreground mb-2 font-heading">Vision</h4>
+            <p className="text-muted-foreground font-body">
+              To become a global beacon for transformative research and innovation that drives sustainable societal development and boosts entrepreneurship.
+            </p>
+          </div>
+          <div className="flex flex-col items-center text-center p-6 bg-card rounded-xl shadow-md border border-border/30">
+            <Users className="h-10 w-10 text-primary mb-4" />
+            <h4 className="text-xl font-semibold text-foreground mb-2 font-heading">Mission</h4>
+            <p className="text-muted-foreground font-body">
+              To support and scale research-led ventures and projects that address pressing societal challenges through innovation and technology.
+            </p>
+          </div>
+          <div className="flex flex-col items-center text-center p-6 bg-card rounded-xl shadow-md border border-border/30">
+            <CheckCircle className="h-10 w-10 text-primary mb-4" />
+            <h4 className="text-xl font-semibold text-foreground mb-2 font-heading">Values</h4>
+            <ul className="list-disc list-inside text-muted-foreground font-body text-left space-y-1">
+              <li>Promote social impact through innovation</li>
+              <li>Incentivize entrepreneurship</li>
+              <li>Drive sustainable operations and outcomes</li>
+              <li>Maintain high degree of ethics and integrity</li>
+            </ul>
           </div>
         </div>
       </div>
+       <div className="text-center pt-12 md:pt-16">
+            <Button
+                asChild 
+                size="lg" 
+                variant="outline"
+                className={cn(
+                    "border-primary text-primary hover:bg-primary/10 hover:text-primary transition-all duration-300 px-6 py-2.5 md:px-8 md:py-3 rounded-lg font-semibold group flex items-center hover-scale active:scale-95",
+                    "font-body"
+                 )}
+            >
+               <a href="#contact">
+                   Learn More About Our Initiatives
+                  <ArrowRight className="ml-2 h-5 w-5 transition-transform duration-300 group-hover:translate-x-1" />
+               </a>
+            </Button>
+        </div>
     </section>
   );
 }

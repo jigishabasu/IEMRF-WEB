@@ -1,98 +1,80 @@
+
 /**
- * @fileOverview Research Areas Section Component
+ * @fileOverview AI & Enterprise Solutions Hub Section Component
  *
- * Displays key research domains with icons, titles, and descriptions.
+ * Displays key focus areas in AI and Enterprise tech with icons, titles, and descriptions.
  */
-"use server"; // Mark as Server Component
+"use server"; 
 
 import { Card, CardContent, CardDescription, CardHeader, CardTitle } from '@/components/ui/card';
-import { BrainCircuit, Cloud, ShieldCheck, DatabaseZap, Cpu, Atom } from 'lucide-react'; // Minimalist icons
+import { Brain, Briefcase, Code, Users2 } from 'lucide-react'; 
 import Link from 'next/link';
 import { cn } from '@/lib/utils';
 
-const researchAreas = [
+const focusAreas = [
   {
-    icon: BrainCircuit,
-    title: 'AI & Machine Learning',
-    description: 'Developing intelligent systems and algorithms to automate tasks and extract insights.',
-    href: '#research-ai', // Placeholder link
+    icon: Brain,
+    title: 'AI Startup Incubation & Mentorship',
+    description: 'End-to-end support for AI-driven ventures, from MVP development to funding and mentorship.',
+    href: '#ai-startup-incubation', 
   },
   {
-    icon: Cloud,
-    title: 'Cloud & Distributed Computing',
-    description: 'Building scalable and resilient cloud infrastructures and distributed systems.',
-     href: '#research-cloud',
+    icon: Briefcase,
+    title: 'AI & Agentic AI Research Hub',
+    description: 'Dedicated research in Agentic AI, Generative AI, ML, and Deep Learning, driving industry solutions.',
+     href: '#ai-research-hub',
   },
   {
-    icon: ShieldCheck,
-    title: 'Cybersecurity Research',
-    description: 'Innovating security protocols and strategies to protect digital assets and privacy.',
-     href: '#research-security',
+    icon: Users2,
+    title: 'Engineering & Management Integration',
+    description: 'Fostering AI adoption across engineering and management domains for smart solutions and automation.',
+     href: '#ai-integration',
   },
   {
-    icon: DatabaseZap, // Represents data science
-    title: 'Data Science & Analytics',
-    description: 'Turning complex datasets into actionable insights through advanced analytics and visualization.',
-     href: '#research-data',
-  },
-  {
-    icon: Cpu, // Representing core tech/emerging tech
-    title: 'Emerging Technologies',
-    description: 'Exploring the potential of IoT, Blockchain, Quantum Computing, and other future-forward fields.',
-     href: '#research-emerging',
-  },
-   {
-    icon: Atom, // Representing foundational research
-    title: 'Fundamental Research',
-    description: 'Pushing the boundaries of knowledge in core computer science and related scientific disciplines.',
-     href: '#research-fundamental',
+    icon: Code, 
+    title: 'Custom Development (PEGA, SAP, ServiceNow)',
+    description: 'AI-based product development lab focusing on intelligent automation and enterprise AI solutions.',
+     href: '#custom-dev',
   },
 ];
 
 export async function ResearchAreasSection() {
   return (
     <section
-      id="research" // ID for navigation
-      className={cn("fade-in-section bg-background")} // Use theme background
-      aria-labelledby="research-title"
+      id="research" // ID for navigation, updated in Header as well
+      className={cn("fade-in-section bg-background")} 
+      aria-labelledby="research-hub-title"
     >
-      {/* Title and Subtitle Block */}
-      <div className="text-center mb-12 md:mb-16 lg:mb-20"> {/* Reduced margin */}
-           {/* Section Title (H2) */}
-           <h2 id="research-title" className="section-title font-semibold">
-             <Atom className="inline-block h-8 w-8 md:h-10 md:w-10 text-primary mr-2 md:mr-3 align-middle stroke-[1.5]" /> {/* Adjusted size/margin */}
-             Key Research Areas
+      <div className="text-center mb-12 md:mb-16 lg:mb-20">
+           <h2 id="research-hub-title" className="section-title font-semibold">
+             <Brain className="inline-block h-8 w-8 md:h-10 md:w-10 text-primary mr-2 md:mr-3 align-middle stroke-[1.5]" />
+             AI & Enterprise Solutions Hub
            </h2>
-           {/* Section Subtitle (Larger Body Text) */}
            <p className="section-subtitle max-w-3xl">
-             Exploring the frontiers of technology and science to drive innovation.
+             Driving innovation through specialized AI research, startup support, and enterprise technology integration.
            </p>
       </div>
-      {/* Research Areas Grid */}
-      <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-6 md:gap-8 lg:gap-10"> {/* Adjusted gap */}
-        {researchAreas.map((area, index) => (
+      <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-6 md:gap-8 lg:gap-10">
+        {focusAreas.map((area, index) => (
           <Link href={area.href} key={index} className="group block focus:outline-none focus:ring-2 focus:ring-ring focus:ring-offset-2 rounded-xl">
               <Card
                   className={cn(
                       "text-center shadow-lg transition-all duration-300 ease-in-out flex flex-col h-full bg-card rounded-xl border border-border/50 overflow-hidden",
-                      "card-hover group-hover:border-primary/40" // Apply card-hover utility
+                      "card-hover group-hover:border-primary/40" 
                   )}
               >
-                <CardHeader className="items-center pt-8 pb-4 md:pt-10 md:pb-6"> {/* Adjusted padding */}
-                  <div className="flex justify-center mb-4 md:mb-6"> {/* Adjusted margin */}
-                     {/* Primary color icon background - subtle */}
-                     <div className="p-3 md:p-4 rounded-full bg-primary/10 text-primary transition-colors duration-300 group-hover:bg-primary/20"> {/* Adjusted padding */}
-                         <area.icon className="h-8 w-8 md:h-10 md:w-12 stroke-[1.5]" aria-hidden="true" /> {/* Adjusted size */}
+                <CardHeader className="items-center pt-8 pb-4 md:pt-10 md:pb-6">
+                  <div className="flex justify-center mb-4 md:mb-6">
+                     <div className="p-3 md:p-4 rounded-full bg-primary/10 text-primary transition-colors duration-300 group-hover:bg-primary/20">
+                         <area.icon className="h-8 w-8 md:h-10 md:w-12 stroke-[1.5]" aria-hidden="true" />
                      </div>
                   </div>
-                  {/* Area Title (H3) */}
-                  <CardTitle as="h3" className="text-lg md:text-xl lg:text-2xl font-semibold text-foreground group-hover:text-primary transition-colors"> {/* Adjusted size */}
+                  <CardTitle as="h3" className="text-lg md:text-xl lg:text-2xl font-semibold text-foreground group-hover:text-primary transition-colors">
                       {area.title}
                   </CardTitle>
                 </CardHeader>
-                <CardContent className="flex-grow pt-2 pb-8 px-5 md:pt-2 md:pb-10 md:px-7"> {/* Adjusted padding */}
-                  {/* Body Text */}
-                  <CardDescription className="text-sm md:text-base text-muted-foreground leading-relaxed"> {/* Adjusted size */}
+                <CardContent className="flex-grow pt-2 pb-8 px-5 md:pt-2 md:pb-10 md:px-7">
+                  <CardDescription className="text-sm md:text-base text-muted-foreground leading-relaxed">
                     {area.description}
                   </CardDescription>
                 </CardContent>
@@ -103,5 +85,3 @@ export async function ResearchAreasSection() {
     </section>
   );
 }
-
-// Removed declare module block

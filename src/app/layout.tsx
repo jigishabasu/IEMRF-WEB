@@ -29,8 +29,8 @@ const roboto = Roboto({
 });
 
 export const metadata: Metadata = {
-  title: 'Corporate Compass',
-  description: 'Navigating Corporate Excellence',
+  title: 'IEM Research Foundation',
+  description: 'Transforming Research into Reality - Fostering Innovation and Entrepreneurship.',
 };
 
 export default function RootLayout({
@@ -57,3 +57,4 @@ export default function RootLayout({
     </html>
   );
 }
+

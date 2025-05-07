@@ -1,47 +1,45 @@
+
 import Link from 'next/link';
-import { Compass, Linkedin, Twitter, Github } from 'lucide-react'; // Minimalist icons
-import { Button } from '@/components/ui/button'; // Import Button
-import { Input } from '@/components/ui/input'; // Import Input
+import { Compass, Linkedin, Twitter, Github } from 'lucide-react';
+import { Button } from '@/components/ui/button';
+import { Input } from '@/components/ui/input';
 import { cn } from '@/lib/utils';
 
-// Update nav items to match header
 const navItems = [
   { label: 'Home', href: '#home' },
   { label: 'About', href: '#about' },
-  { label: 'Services', href: '#services' },
-  { label: 'Research', href: '#research' },
+  { label: 'Programs', href: '#services' }, // Matches header
+  { label: 'AI Hub', href: '#research' },    // Matches header
   { label: 'Teams', href: '#teams' },
-  { label: 'Partners', href: '#stakeholders' },
-  { label: 'Insights', href: '#blogs' },
+  { label: 'Partners', href: '#stakeholders' }, // Matches header
+  { label: 'Insights', href: '#blogs' },      // Matches header
   { label: 'Contact', href: '#contact' },
 ];
 
 export function Footer() {
+  const currentYear = new Date().getFullYear();
   return (
-    <footer className="py-12 md:py-16 mt-16 md:mt-24 bg-accent text-accent-foreground"> {/* Use Accent color (Navy) */}
+    <footer className="py-12 md:py-16 mt-16 md:mt-24 bg-accent text-accent-foreground">
       <div className="container mx-auto max-w-7xl px-4 md:px-6">
-        <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-10 md:gap-12 mb-12 md:mb-16 text-center md:text-left"> {/* Adjusted grid cols, gap, margin */}
-          {/* Column 1: Brand/Logo */}
-          <div className="flex flex-col items-center md:items-start lg:col-span-1 space-y-3 md:space-y-4"> {/* Adjusted space */}
+        <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-10 md:gap-12 mb-12 md:mb-16 text-center md:text-left">
+          <div className="flex flex-col items-center md:items-start lg:col-span-1 space-y-3 md:space-y-4">
              <Link href="#home" className="flex items-center space-x-2.5 mb-2 group text-decoration-none">
-               {/* Use primary color for logo icon or white if accent is dark */}
-               <Compass className="h-7 w-7 text-primary-foreground transition-transform duration-300 group-hover:rotate-12 stroke-[1.5]" /> {/* White icon */}
-               <span className="text-xl font-semibold text-accent-foreground">Corporate Compass</span> {/* White text */}
+               <Compass className="h-7 w-7 text-primary-foreground transition-transform duration-300 group-hover:rotate-12 stroke-[1.5]" />
+               <span className="text-xl font-semibold text-accent-foreground">IEM Research Foundation</span>
              </Link>
-             <p className="text-base text-muted-foreground/80 max-w-xs"> {/* Slightly lighter muted text */}
-               Navigating Corporate Excellence.
+             <p className="text-base text-muted-foreground/80 max-w-xs">
+               Transforming Research into Reality.
              </p>
           </div>
 
-           {/* Column 2: Quick Links */}
            <div className="flex flex-col items-center md:items-start lg:col-span-1">
-            <h3 className="text-lg font-semibold mb-5 md:mb-6 text-accent-foreground">Quick Links</h3> {/* White text */}
-            <ul className="space-y-2.5 md:space-y-3"> {/* Adjusted space */}
+            <h3 className="text-lg font-semibold mb-5 md:mb-6 text-accent-foreground">Quick Links</h3>
+            <ul className="space-y-2.5 md:space-y-3">
               {navItems.map((item) => (
                 <li key={item.label}>
                   <Link
                     href={item.href}
-                    className="text-base text-muted-foreground/80 hover:text-primary hover:underline underline-offset-4 transition-colors duration-200" /* Muted text, Primary hover */
+                    className="text-base text-muted-foreground/80 hover:text-primary hover:underline underline-offset-4 transition-colors duration-200"
                   >
                     {item.label}
                   </Link>
@@ -50,27 +48,26 @@ export function Footer() {
             </ul>
           </div>
 
-          {/* Column 3: Contact Info */}
           <div className="flex flex-col items-center md:items-start lg:col-span-1">
-             <h3 className="text-lg font-semibold mb-5 md:mb-6 text-accent-foreground">Contact</h3> {/* White text */}
-             <address className="not-italic space-y-2.5 md:space-y-3 text-base text-muted-foreground/80"> {/* Muted text */}
-                 <p>123 Business Rd, Suite 400</p>
-                 <p>Metropolis, ST 12345</p>
+             <h3 className="text-lg font-semibold mb-5 md:mb-6 text-accent-foreground">Contact</h3>
+             <address className="not-italic space-y-2.5 md:space-y-3 text-base text-muted-foreground/80">
+                 <p>Godrej Genesis Building, 15th Floor,</p>
+                 <p>Unit No.1502, Sector-V</p>
+                 <p>Kolkata – 700 091, West Bengal, India.</p>
                  <p className="hover:text-primary transition-colors pt-1">
-                    <a href="mailto:info@corporatecompass.com">info@corporatecompass.com</a>
+                    <a href="mailto:contact@iemrf.ai">contact@iemrf.ai</a>
                  </p>
                  <p className="hover:text-primary transition-colors">
-                    <a href="tel:+11234567890">(123) 456-7890</a>
+                    <a href="tel:+918010700500">+91-801 070 0500</a>
                  </p>
              </address>
           </div>
 
-           {/* Column 4: Social Media & Newsletter */}
-          <div className="flex flex-col items-center md:items-start lg:col-span-1 mt-6 md:mt-0"> {/* Added margin top for mobile */}
-            <h3 className="text-lg font-semibold mb-5 md:mb-6 text-accent-foreground">Follow Us</h3> {/* White text */}
-            <div className="flex space-x-5 mb-8 md:mb-0"> {/* Added margin bottom for mobile */}
+          <div className="flex flex-col items-center md:items-start lg:col-span-1 mt-6 md:mt-0">
+            <h3 className="text-lg font-semibold mb-5 md:mb-6 text-accent-foreground">Follow Us</h3>
+            <div className="flex space-x-5 mb-8 md:mb-0">
               <Link href="#" className="text-muted-foreground/80 hover:text-primary transition-colors" aria-label="LinkedIn">
-                <Linkedin className="h-6 w-6 stroke-[1.5]" /> {/* Muted icons, Primary hover */}
+                <Linkedin className="h-6 w-6 stroke-[1.5]" />
               </Link>
               <Link href="#" className="text-muted-foreground/80 hover:text-primary transition-colors" aria-label="Twitter">
                 <Twitter className="h-6 w-6 stroke-[1.5]" />
@@ -79,22 +76,21 @@ export function Footer() {
                 <Github className="h-6 w-6 stroke-[1.5]" />
               </Link>
             </div>
-             {/* Newsletter Signup */}
-             <div className="mt-8 md:mt-10 w-full max-w-xs"> {/* Adjusted margin */}
-               <h4 className="text-md font-semibold mb-3 md:mb-4 text-accent-foreground">Stay Updated</h4> {/* White text */}
-               <form className="flex flex-col sm:flex-row space-y-2 sm:space-y-0 sm:space-x-2"> {/* Stack on small screens */}
+             <div className="mt-8 md:mt-10 w-full max-w-xs">
+               <h4 className="text-md font-semibold mb-3 md:mb-4 text-accent-foreground">Stay Updated</h4>
+               <form className="flex flex-col sm:flex-row space-y-2 sm:space-y-0 sm:space-x-2">
                   <Input
                       type="email"
                       placeholder="Your email"
                       className={cn(
-                          "flex-grow px-3 py-2 text-sm rounded-md border border-input bg-background/80 text-foreground focus:outline-none focus:ring-2 focus:ring-ring", /* Input uses background color */
+                          "flex-grow px-3 py-2 text-sm rounded-md border border-input bg-background/80 text-foreground focus:outline-none focus:ring-2 focus:ring-ring",
                           "placeholder:text-muted-foreground"
                       )}
                       aria-label="Email for newsletter"
                   />
                   <Button
                       type="submit"
-                      className="px-4 py-2 bg-primary text-primary-foreground rounded-md text-sm font-medium hover:bg-primary/90 transition-colors w-full sm:w-auto" /* Primary button */
+                      className="px-4 py-2 bg-primary text-primary-foreground rounded-md text-sm font-medium hover:bg-primary/90 transition-colors w-full sm:w-auto"
                   >
                      Sign Up
                   </Button>
@@ -103,13 +99,10 @@ export function Footer() {
           </div>
         </div>
 
-        {/* Copyright */}
-        <div className="border-t border-border/30 pt-8 md:pt-10 text-center text-xs md:text-sm text-muted-foreground/70"> {/* Adjusted padding, slightly more muted */}
-          &copy; {new Date().getFullYear()} Corporate Compass. All rights reserved.
+        <div className="border-t border-border/30 pt-8 md:pt-10 text-center text-xs md:text-sm text-muted-foreground/70">
+          &copy; {currentYear} IEM Research Foundation. All rights reserved.
         </div>
       </div>
     </footer>
   );
 }
-
-    

@@ -1,3 +1,4 @@
+
 import { HeroSection } from '@/components/sections/HeroSection';
 import { AboutSection } from '@/components/sections/AboutSection';
 import { ServicesSection } from '@/components/sections/ServicesSection';
@@ -8,44 +9,38 @@ import { BlogsSection } from '@/components/sections/BlogsSection';
 import { ContactSection } from '@/components/sections/ContactSection';
 
 export default function Home() {
-  const sectionScrollMargin = "scroll-mt-[calc(var(--header-height-scrolled)-1px)]"; // Use scrolled header height for margin
+  const sectionScrollMargin = "scroll-mt-[calc(var(--header-height-scrolled)-1px)]"; 
 
   return (
     <div>
-      {/* Hero Section */}
       <HeroSection />
 
-      {/* About Section */}
       <div id="about" className={sectionScrollMargin}>
         <AboutSection />
       </div>
 
-      {/* Services Section */}
-      <div id="services" className={sectionScrollMargin}>
+      {/* Updated ID from "services" to "programs" */}
+      <div id="services" className={sectionScrollMargin}> {/* Keep ID as 'services' to match navItems in Header/Footer */}
         <ServicesSection />
       </div>
 
-      {/* Research Areas Section */}
-      <div id="research" className={sectionScrollMargin}>
+      {/* Updated ID from "research" to "ai-hub" */}
+      <div id="research" className={sectionScrollMargin}> {/* Keep ID as 'research' to match navItems in Header/Footer */}
         <ResearchAreasSection />
       </div>
 
-      {/* Teams Section */}
       <div id="teams" className={sectionScrollMargin}>
         <TeamsSection />
       </div>
 
-      {/* Stakeholders Section */}
       <div id="stakeholders" className={sectionScrollMargin}>
         <StakeholdersSection />
       </div>
 
-      {/* Blogs Section */}
       <div id="blogs" className={sectionScrollMargin}>
         <BlogsSection />
       </div>
 
-      {/* Contact Section */}
       <div id="contact" className={sectionScrollMargin}>
         <ContactSection />
       </div>
