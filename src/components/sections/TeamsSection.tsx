@@ -7,10 +7,86 @@ import { Users, ArrowRight, Linkedin, Github } from 'lucide-react';
 import { cn } from '@/lib/utils';
 
 const teamMembers = [
-  { name: 'Alice Johnson', role: 'CEO & Founder', avatar: 'https://picsum.photos/400/500?grayscale&random=10', initials: 'AJ', bio: 'Visionary leader driving strategic growth and innovation.', dataAiHint: 'professional portrait woman ceo', linkedinUrl: '#', githubUrl: '#' },
-  { name: 'Bob Williams', role: 'Chief Technology Officer', avatar: 'https://picsum.photos/400/500?grayscale&random=11', initials: 'BW', bio: 'Technology expert shaping our digital future and infrastructure.', dataAiHint: 'professional portrait man cto', linkedinUrl: '#', githubUrl: '#' },
-  { name: 'Charlie Brown', role: 'Head of Research', avatar: 'https://picsum.photos/400/500?grayscale&random=12', initials: 'CB', bio: 'Leading our research initiatives and exploring new frontiers.', dataAiHint: 'professional portrait person research', linkedinUrl: '#', githubUrl: '#' },
-  { name: 'Diana Garcia', role: 'Lead Data Scientist', avatar: 'https://picsum.photos/400/500?grayscale&random=13', initials: 'DG', bio: 'Expert in data analysis, turning complex data into actionable insights.', dataAiHint: 'professional portrait woman data', linkedinUrl: '#', githubUrl: '#' },
+  {
+    name: 'Prof. (Dr.) Satyajit (Alex) Chakrabarti',
+    role: 'CEO',
+    avatar: 'https://picsum.photos/400/500?grayscale&random=30',
+    initials: 'SC',
+    bio: 'Professor, Technologist, Serial Entrepreneur and Venture Capitalist. PhD in Nanotechnology and Masters in Computer Science. Over 100 publications and 20 patents. Mentor to thousands.',
+    dataAiHint: 'professional portrait man ceo',
+    linkedinUrl: '#',
+    githubUrl: '#',
+  },
+  {
+    name: 'Prof. (Dr.) Amit Kumar Das',
+    role: 'CTO',
+    avatar: 'https://picsum.photos/400/500?grayscale&random=31',
+    initials: 'AD',
+    bio: 'Industry Consultant, Academician, Researcher, and Author in Data Science for 25 years. Professor and Dean (Industry Consultancy) at IEM. PhD in Machine Learning.',
+    dataAiHint: 'professional portrait man cto',
+    linkedinUrl: '#',
+    githubUrl: '#',
+  },
+  {
+    name: 'Biswajit Chaki',
+    role: 'Head of Engineering Solutions',
+    avatar: 'https://picsum.photos/400/500?grayscale&random=32',
+    initials: 'BC',
+    bio: '35 years in IT, specializing in Technology Consulting, Solution Architecture, and Program Management. Led global mission-critical projects. Master\'s in Computer Science and MBA.',
+    dataAiHint: 'professional portrait man engineering',
+    linkedinUrl: '#',
+    githubUrl: '#',
+  },
+  {
+    name: 'Saikat Dutt',
+    role: 'Head of IT Solutions',
+    avatar: 'https://picsum.photos/400/500?grayscale&random=33',
+    initials: 'SD',
+    bio: 'Professor of Practice, IEM, Visiting Faculty, IIM, Calcutta. Over 26 years in IT, specializing in modern program management. Co-author of four books.',
+    dataAiHint: 'professional portrait man it solutions',
+    linkedinUrl: '#',
+    githubUrl: '#',
+  },
+  {
+    name: 'Prof. (Dr.) Subhabrata Banerjee',
+    role: 'Head of R&D',
+    avatar: 'https://picsum.photos/400/500?grayscale&random=34',
+    initials: 'SB',
+    bio: 'Academician, Researcher, and Author. Professor and Coordinator of IEDC at IEM. Over 15 years of teaching experience. Senior member of IEEE.',
+    dataAiHint: 'professional portrait person research development',
+    linkedinUrl: '#',
+    githubUrl: '#',
+  },
+  {
+    name: 'Chirabrata Majumder',
+    role: 'Head of Management Solutions',
+    avatar: 'https://picsum.photos/400/500?grayscale&random=35',
+    initials: 'CM',
+    bio: 'Professor of Practice in Management at IEM. Seasoned industry professional in business management and HR, with over 25 years of experience.',
+    dataAiHint: 'professional portrait person management',
+    linkedinUrl: '#',
+    githubUrl: '#',
+  },
+  {
+    name: 'Satyapir Ghosh',
+    role: 'SDE 1',
+    avatar: 'https://picsum.photos/400/500?grayscale&random=36',
+    initials: 'SG',
+    bio: 'Experienced in MERN stack, working with IIT Kharagpur with more than 3 years of experience.',
+    dataAiHint: 'professional portrait software developer',
+    linkedinUrl: '#',
+    githubUrl: '#',
+  },
+  {
+    name: 'Sayan Rudra',
+    role: 'Project Management Head',
+    avatar: 'https://picsum.photos/400/500?grayscale&random=37',
+    initials: 'SR',
+    bio: 'More than 10 years of industry experience in project management.',
+    dataAiHint: 'professional portrait project manager',
+    linkedinUrl: '#',
+    githubUrl: '#',
+  },
 ];
 
 export function TeamsSection() {
@@ -35,7 +111,7 @@ export function TeamsSection() {
             {teamMembers.map((member, index) => (
               <div
                 key={index}
-                className="relative group rounded-xl overflow-hidden shadow-lg card-hover h-[450px]" // Fixed height for cards
+                className="relative group rounded-xl overflow-hidden shadow-lg card-hover h-[450px] md:h-[480px] lg:h-[500px]" // Adjusted height for responsiveness
               >
                 {/* Image - Initially visible */}
                 <Image
@@ -44,33 +120,34 @@ export function TeamsSection() {
                   data-ai-hint={member.dataAiHint}
                   layout="fill"
                   objectFit="cover"
-                  className="transition-opacity duration-500 ease-in-out group-hover:opacity-20" // Fade image slightly on hover
+                  className="transition-opacity duration-500 ease-in-out group-hover:opacity-20"
+                  sizes="(max-width: 640px) 100vw, (max-width: 768px) 50vw, (max-width: 1024px) 33vw, 25vw"
                 />
 
                 {/* Content - Visible on hover */}
-                <div className="absolute inset-0 opacity-0 group-hover:opacity-100 transition-opacity duration-500 ease-in-out bg-card/80 dark:bg-card/90 backdrop-blur-sm p-4 md:p-6 flex flex-col justify-between text-center">
+                <div className="absolute inset-0 opacity-0 group-hover:opacity-100 transition-opacity duration-500 ease-in-out bg-card/90 dark:bg-card/95 backdrop-blur-sm p-4 md:p-5 flex flex-col justify-between text-center">
                   {/* Top part: Avatar, Name, Role */}
-                  <div>
+                  <div className="pt-2">
                     <Avatar className="mx-auto h-20 w-20 md:h-24 md:w-24 mb-3 border-2 border-background shadow-md">
                       <AvatarImage src={member.avatar} alt={member.name} data-ai-hint={member.dataAiHint} />
-                      <AvatarFallback className="text-lg bg-muted text-muted-foreground font-medium">{member.initials}</AvatarFallback>
+                      <AvatarFallback className="text-lg md:text-xl bg-muted text-muted-foreground font-medium">{member.initials}</AvatarFallback>
                     </Avatar>
-                    <h3 className="text-lg md:text-xl font-semibold text-foreground group-hover:text-primary transition-colors">{member.name}</h3>
-                    <p className="text-primary font-medium text-sm">{member.role}</p>
+                    <h3 className="text-base md:text-lg lg:text-xl font-semibold text-foreground group-hover:text-primary transition-colors">{member.name}</h3>
+                    <p className="text-primary font-medium text-xs md:text-sm">{member.role}</p>
                   </div>
 
                   {/* Middle part: Bio (scrollable if it overflows) */}
-                  <div className="my-4 flex-grow overflow-y-auto px-2">
-                    <p className="text-sm text-muted-foreground leading-relaxed">{member.bio}</p>
+                  <div className="my-3 flex-grow overflow-y-auto px-1 text-xs md:text-sm leading-relaxed">
+                    <p className="text-muted-foreground">{member.bio}</p>
                   </div>
 
                   {/* Bottom part: Social Links */}
-                  <div className="pt-3 flex justify-center items-center space-x-3 border-t border-border/30">
+                  <div className="pt-2 flex justify-center items-center space-x-3 border-t border-border/30">
                     <Link href={member.linkedinUrl} target="_blank" rel="noopener noreferrer" className="text-muted-foreground hover:text-primary transition-colors" aria-label={`${member.name} LinkedIn Profile`}>
-                      <Linkedin className="h-5 w-5 stroke-[1.5]" />
+                      <Linkedin className="h-4 w-4 md:h-5 md:w-5 stroke-[1.5]" />
                     </Link>
                     <Link href={member.githubUrl} target="_blank" rel="noopener noreferrer" className="text-muted-foreground hover:text-primary transition-colors" aria-label={`${member.name} GitHub Profile`}>
-                      <Github className="h-5 w-5 stroke-[1.5]" />
+                      <Github className="h-4 w-4 md:h-5 md:w-5 stroke-[1.5]" />
                     </Link>
                   </div>
                 </div>
