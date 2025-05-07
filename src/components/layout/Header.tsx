@@ -2,6 +2,7 @@
 "use client";
 
 import Link from 'next/link';
+import type { CSSProperties } from 'react';
 import { useState, useEffect, useRef } from 'react';
 import { Button } from '@/components/ui/button';
 import { Sheet, SheetContent, SheetTrigger } from '@/components/ui/sheet';
@@ -11,8 +12,8 @@ import { cn } from '@/lib/utils';
 const navItems = [
   { label: 'Home', href: '#home' },
   { label: 'About', href: '#about' },
-  { label: 'Programs', href: '#research' }, // "Programs" now points to the consolidated "Research" section
-  // { label: 'AI Hub', href: '#research' }, // AI Hub content is now part of the "Research" section
+  { label: 'Services', href: '#services' },
+  { label: 'Research', href: '#research' },
   { label: 'Teams', href: '#teams' },
   { label: 'Partners', href: '#stakeholders' }, 
   { label: 'Insights', href: '#blogs' },  
@@ -39,20 +40,30 @@ export function Header() {
 
       if (observer.current) observer.current.disconnect();
 
+      // Consistent map for href to actual section ID
+      const sectionIdMapConfiguration: { [key: string]: string } = {
+        // Example: if a navItem has href="#programs" but the section ID is "research-areas"
+        // '#programs': 'research-areas',
+        // For current navItems, direct mapping is mostly used, but this allows flexibility
+      };
+
       observer.current = new IntersectionObserver(
         (entries) => {
-          let currentTopVisibleId = '';
+          let currentTopVisibleId = ''; // This will be the ID of the element (e.g., "research", "about")
           let highestIntersectionRatio = 0;
 
           entries.forEach((entry) => {
               if (entry.isIntersecting) {
-                  if (entry.boundingClientRect.top >= headerHeight - 10 && entry.intersectionRatio > highestIntersectionRatio) {
+                  // Check if the top of the element is at or below the header bottom
+                  // and it has the highest intersection ratio among those.
+                  if (entry.boundingClientRect.top >= headerHeight - 15 && entry.intersectionRatio > highestIntersectionRatio) { // Adjusted threshold slightly
                     highestIntersectionRatio = entry.intersectionRatio;
                     currentTopVisibleId = entry.target.id;
                   }
               }
           });
-
+          
+          // Fallback if no section is perfectly aligned below header
           if (!currentTopVisibleId) {
               const firstIntersecting = entries.find(e => e.isIntersecting);
               if (firstIntersecting) {
@@ -60,65 +71,78 @@ export function Header() {
               }
           }
           
-          // Map hrefs to IDs for sections that might have different display labels but same target
-          const sectionIdMap: { [key: string]: string } = {
-            '#services': 'research', // If "Programs" (href #services) now points to "research" ID
-             // Add other mappings if necessary
-          };
+          let activeHrefTarget = ''; // This will be the href part (e.g. "home", "about")
 
-          let targetIdForActiveSection = currentTopVisibleId;
-          const activeNavItem = navItems.find(item => item.href.substring(1) === currentTopVisibleId || sectionIdMap[item.href] === currentTopVisibleId);
+          if (currentTopVisibleId) {
+            const matchedNavItem = navItems.find(nav => {
+              const navHrefWithoutHash = nav.href.substring(1);
+              // Use sectionIdMapConfiguration to find the effective ID this nav item points to
+              const effectiveTargetId = sectionIdMapConfiguration[nav.href] || navHrefWithoutHash;
+              return effectiveTargetId === currentTopVisibleId;
+            });
 
-          if(activeNavItem){
-            targetIdForActiveSection = activeNavItem.href.substring(1);
+            if (matchedNavItem) {
+              activeHrefTarget = matchedNavItem.href.substring(1);
+            } else {
+              // If currentTopVisibleId doesn't map through sectionIdMapConfiguration for any nav item,
+              // check if it directly matches a nav item's href (without hash)
+              const directMatchNavItem = navItems.find(nav => nav.href.substring(1) === currentTopVisibleId);
+              if (directMatchNavItem) {
+                activeHrefTarget = directMatchNavItem.href.substring(1);
+              }
+            }
           }
-
-
-          if (targetIdForActiveSection && targetIdForActiveSection !== activeSection) {
-            setActiveSection(targetIdForActiveSection);
-          } else if (!currentTopVisibleId && activeSection !== 'home' && window.scrollY < 200) {
+          
+          if (activeHrefTarget && activeHrefTarget !== activeSection) {
+            setActiveSection(activeHrefTarget);
+          } else if (!currentTopVisibleId && activeSection !== 'home' && window.scrollY < 200) { 
+             // If nothing is intersecting and user is near top, default to home
              setActiveSection('home');
           }
         },
         {
           rootMargin: observerMargin,
-          threshold: [0, 0.1, 0.5, 0.9, 1.0],
+          threshold: [0, 0.1, 0.25, 0.5, 0.75, 0.9, 1.0], // More thresholds for finer-grained detection
         }
       );
 
       const sections = navItems
         .map(item => {
             const id = item.href.substring(1);
-            // Resolve mapped IDs if necessary
-            const targetId = sectionIdMap[item.href] || id;
+            // Use sectionIdMapConfiguration to get the actual DOM ID for observation
+            const targetId = sectionIdMapConfiguration[item.href] || id;
             return document.getElementById(targetId);
         })
-        .filter(Boolean);
+        .filter(Boolean) as HTMLElement[]; // Type assertion
 
       sections.forEach((section) => {
         if (section) observer.current?.observe(section);
       });
     };
     
-    const rafId = requestAnimationFrame(updateMargin);
-    window.addEventListener('resize', updateMargin);
+    const rafId = requestAnimationFrame(updateMargin); // Initial call
+    window.addEventListener('resize', updateMargin); // Update on resize
+
+    // Initial scroll check
+    handleScroll();
 
     return () => {
         cancelAnimationFrame(rafId);
         observer.current?.disconnect();
         window.removeEventListener('resize', updateMargin);
+        window.removeEventListener('scroll', handleScroll);
     };
-   }, [activeSection]);
+   }, [activeSection]); // Re-run effect when activeSection changes to potentially re-evaluate
 
 
    const handleScroll = () => {
         const scrollPosition = window.scrollY;
-        setIsScrolled(scrollPosition > 50);
+        setIsScrolled(scrollPosition > 30); // Reduced threshold for quicker header change
    };
 
    useEffect(() => {
     window.addEventListener('scroll', handleScroll, { passive: true });
-    handleScroll(); 
+    handleScroll(); // Initial check
 
     return () => {
         window.removeEventListener('scroll', handleScroll);
@@ -128,16 +152,17 @@ export function Header() {
   const handleNavClick = (e: React.MouseEvent<HTMLAnchorElement>, href: string) => {
     e.preventDefault();
     const targetId = href.substring(1);
-    const sectionIdMap: { [key: string]: string } = {
-        'services': 'research',
-         // Add other mappings if necessary
+    
+    // Consistent map for href to actual section ID
+    const sectionIdMapOnClick: { [key: string]: string } = {
+        // 'services': 'research-areas', // Example mapping if IDs differ, key is href part
     };
-    const actualTargetId = sectionIdMap[targetId] || targetId;
+    const actualTargetId = sectionIdMapOnClick[targetId] || targetId;
 
     const targetElement = document.getElementById(actualTargetId);
     
     if (targetElement) {
-        const headerOffset = headerRef.current?.offsetHeight ?? 64;
+        const headerOffset = headerRef.current?.offsetHeight ?? (isScrolled ? parseInt(getComputedStyle(document.documentElement).getPropertyValue('--header-height-scrolled')) : parseInt(getComputedStyle(document.documentElement).getPropertyValue('--header-height-initial')));
         const elementPosition = targetElement.getBoundingClientRect().top + window.scrollY;
         const offsetPosition = elementPosition - headerOffset;
 
@@ -159,20 +184,20 @@ export function Header() {
     <header
         ref={headerRef}
         className={cn(
-            "sticky top-0 z-50 w-full border-b transition-all duration-300 ease-in-out",
+            "sticky top-0 z-50 w-full border-b transition-all duration-300 ease-in-out font-heading", // Use heading font for header
             isScrolled
-                ? "border-border/40 bg-background/95 backdrop-blur-sm shadow-sm h-[var(--header-height-scrolled)]"
-                : "border-transparent bg-background h-[var(--header-height-initial)]"
+                ? "border-border/40 bg-background/90 backdrop-blur-md shadow-md h-[var(--header-height-scrolled)]" // More blur, subtle shadow
+                : "border-transparent bg-transparent h-[var(--header-height-initial)]" // Transparent when at top
         )}
         style={{
             '--header-height-initial': 'var(--header-height-initial)',
             '--header-height-scrolled': 'var(--header-height-scrolled)',
-        } as React.CSSProperties}
+        } as CSSProperties}
     >
       <div className="container flex h-full items-center justify-between px-4 md:px-6">
-        <Link href="#home" className="flex items-center space-x-2 group" onClick={(e) => handleNavClick(e, '#home')}>
-          <Compass className="h-7 w-7 md:h-8 md:w-8 text-primary transition-transform duration-300 group-hover:rotate-12 stroke-[1.5]" />
-          <span className="font-semibold text-lg md:text-xl text-foreground font-heading">
+        <Link href="#home" className="flex items-center space-x-2.5 group" onClick={(e) => handleNavClick(e, '#home')}>
+          <Compass className={cn("h-7 w-7 md:h-8 md:w-8 transition-transform duration-300 group-hover:rotate-12 stroke-[1.5]", isScrolled ? "text-primary" : "text-primary-foreground/90 hover:text-primary-foreground")} />
+          <span className={cn("font-semibold text-lg md:text-xl font-heading", isScrolled ? "text-foreground" : "text-primary-foreground/90 hover:text-primary-foreground")}>
             IEMRF
           </span>
         </Link>
@@ -184,19 +209,18 @@ export function Header() {
               href={item.href}
               onClick={(e) => handleNavClick(e, item.href)}
               className={cn(
-                "px-3 py-2 lg:px-4 rounded-md text-sm font-medium relative transition-all duration-200 ease-in-out group",
-                "hover:text-primary focus-visible:text-primary focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-2",
+                "px-3 py-1.5 lg:px-4 rounded-md text-sm font-medium relative transition-all duration-200 ease-in-out group focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-2",
                 activeSection === item.href.substring(1)
-                  ? 'text-primary font-semibold' 
-                  : 'text-muted-foreground hover:text-foreground',
-                 "font-default"
+                  ? (isScrolled ? "text-primary font-semibold" : "text-white font-semibold")
+                  : (isScrolled ? "text-muted-foreground hover:text-foreground" : "text-slate-200 hover:text-white"),
+                "hover:bg-white/10 dark:hover:bg-black/10" // Subtle hover background
               )}
               aria-current={activeSection === item.href.substring(1) ? 'page' : undefined}
             >
               {item.label}
                <span className={cn(
-                  "absolute bottom-0 left-1/2 transform -translate-x-1/2 h-0.5 bg-primary transition-all duration-300",
-                  activeSection === item.href.substring(1) ? "w-4" : "w-0 group-hover:w-3"
+                  "absolute bottom-[-2px] left-1/2 transform -translate-x-1/2 h-[3px] rounded-t-full transition-all duration-300",
+                  activeSection === item.href.substring(1) ? "w-5 bg-primary" : "w-0 group-hover:w-4 group-hover:bg-primary/70"
                )}></span>
             </Link>
           ))}
@@ -205,7 +229,7 @@ export function Header() {
         <div className="md:hidden">
           <Sheet open={mobileMenuOpen} onOpenChange={setMobileMenuOpen}>
             <SheetTrigger asChild>
-              <Button variant="ghost" size="icon" className="hover:bg-secondary text-muted-foreground p-1 rounded-md">
+              <Button variant="ghost" size="icon" className={cn("p-1 rounded-md hover:bg-white/10 dark:hover:bg-black/10", isScrolled ? "text-muted-foreground" : "text-slate-200 hover:text-white")}>
                 <Menu className="h-6 w-6" />
                 <span className="sr-only">Toggle Menu</span>
               </Button>
@@ -215,7 +239,7 @@ export function Header() {
                  <Link
                     href="#home"
                     className="flex items-center space-x-2"
-                    onClick={(e) => handleNavClick(e, '#home')}
+                    onClick={(e) => {handleNavClick(e, '#home'); closeMobileMenu();}}
                  >
                     <Compass className="h-6 w-6 text-primary" />
                     <span className="font-semibold text-lg text-foreground font-heading">IEMRF</span>
@@ -232,7 +256,7 @@ export function Header() {
                     href={item.href}
                     onClick={(e) => handleNavClick(e, item.href)}
                     className={cn(
-                      "block px-3 py-2.5 text-base font-medium rounded-md transition-colors duration-150 font-default",
+                      "block px-3 py-2.5 text-base font-medium rounded-md transition-colors duration-150",
                        activeSection === item.href.substring(1)
                          ? 'bg-primary/10 text-primary font-semibold'
                          : 'text-muted-foreground hover:bg-secondary hover:text-foreground active:bg-secondary'
@@ -243,7 +267,7 @@ export function Header() {
                   </Link>
                 ))}
               </nav>
-              <div className="p-3 border-t text-center text-xs text-muted-foreground font-default">
+              <div className="p-3 border-t text-center text-xs text-muted-foreground">
                  © {new Date().getFullYear()} IEMRF
               </div>
             </SheetContent>
@@ -253,3 +277,4 @@ export function Header() {
     </header>
   );
 }
+
