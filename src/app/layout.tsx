@@ -1,3 +1,4 @@
+
 import type { Metadata } from 'next';
 import { Inter, Montserrat, Roboto } from 'next/font/google'; // Import required fonts
 import './globals.css';
@@ -13,18 +14,18 @@ const inter = Inter({
   display: 'swap',
 });
 
-const montserrat = Montserrat({ // Added Montserrat
+const montserrat = Montserrat({
   variable: '--font-montserrat',
   subsets: ['latin'],
   display: 'swap',
-  weight: ['400', '500', '600', '700', '800'], // Include necessary weights
+  weight: ['400', '500', '600', '700', '800'],
 });
 
-const roboto = Roboto({ // Added Roboto
+const roboto = Roboto({
   variable: '--font-roboto',
   subsets: ['latin'],
   display: 'swap',
-  weight: ['400', '500', '700'], // Include necessary weights
+  weight: ['400', '500', '700'],
 });
 
 export const metadata: Metadata = {
@@ -40,16 +41,15 @@ export default function RootLayout({
   return (
     <html lang="en" suppressHydrationWarning>
       <body
-        // Apply all font variables and base styles
+        suppressHydrationWarning // Added to further suppress warnings on body attributes
         className={cn(
           inter.variable,
-          montserrat.variable, // Add Montserrat variable
-          roboto.variable,     // Add Roboto variable
-          "font-sans antialiased flex flex-col min-h-screen transition-colors duration-300" // Base styles - bg/text handled by global body style
+          montserrat.variable,
+          roboto.variable,
+          "font-sans antialiased flex flex-col min-h-screen transition-colors duration-300"
         )}
       >
         <Header />
-        {/* Main content area */}
         <main className="flex-grow">{children}</main>
         <Footer />
         <Toaster />
