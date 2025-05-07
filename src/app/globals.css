@@ -78,15 +78,15 @@ html {
     --font-body: var(--font-roboto), var(--font-inter); /* Body Font */
     --font-sans: var(--font-inter), Arial, Helvetica, sans-serif; /* Default sans font */
 
-    /* Header height variables */
-    --header-height-initial: 5rem; /* 80px for mobile */
-    --header-height-scrolled: 4rem; /* 64px */
+    /* Header height variables - Simplified for fixed header */
+    /* --header-height-initial: 5rem; /* 80px for mobile */
+    --header-height-scrolled: 4rem; /* 64px -> This will be the fixed mobile height */
   }
 
   @screen md {
     :root {
-      --header-height-initial: 6rem; /* 96px for md+ */
-      --header-height-scrolled: 5rem; /* 80px for md+ */
+      /* --header-height-initial: 6rem; /* 96px for md+ */
+      --header-height-scrolled: 5rem; /* 80px -> This will be the fixed desktop height */
     }
   }
 
@@ -166,7 +166,7 @@ html {
   }
 
 
-  h1, h2, h3, h4, h5, h5 {
+  h1, h2, h3, h4, h5, h6 { /* Corrected h5 to h6 */
     font-family: var(--font-heading); /* Use Montserrat for headings */
     @apply font-semibold tracking-tight text-foreground; /* Default heading styles */
   }
@@ -227,14 +227,14 @@ section {
 
 /* Specific section styling adjustments */
 #home {
-   @apply pt-[calc(var(--header-height-initial)+2rem)] md:pt-[calc(var(--header-height-scrolled)+4rem)] pb-0; /* Adjust padding top for header, remove bottom padding */
-   @apply flex items-center justify-center h-screen min-h-screen; /* Ensure it covers viewport height and centers content */
-   padding-top: 0;
-   padding-bottom: 0;
-   margin-top: 0;
-   max-width: 100%; /* Ensure section takes full width */
-   padding-left: 0; /* Remove container padding */
-   padding-right: 0; /* Remove container padding */
+   /* Hero section should have its top margin adjusted by the fixed header height */
+   @apply pt-[var(--header-height-scrolled)] pb-0;
+   @apply flex items-center justify-center h-screen min-h-screen;
+   padding-top: 0; /* Reset explicit padding-top from general section style */
+   margin-top: calc(-1 * var(--header-height-scrolled)); /* Pull section up to be behind header */
+   max-width: 100%;
+   padding-left: 0;
+   padding-right: 0;
 }
 
 
@@ -298,3 +298,10 @@ footer a:hover {
 #services p, #stakeholders p, #blogs p {
   color: hsl(var(--muted-foreground));
 }
+
+/* Header specific styling if needed */
+/* header {
+  background-color: hsl(var(--background) / 0.95) !important; /* Example: Enforce header background */
+/* backdrop-filter: blur(12px) !important; */
+/* box-shadow: 0 4px 6px -1px rgb(0 0 0 / 0.1), 0 2px 4px -2px rgb(0 0 0 / 0.1) !important; */
+/* } */
