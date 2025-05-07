@@ -8,11 +8,11 @@ import { cn } from '@/lib/utils';
 const navItems = [
   { label: 'Home', href: '#home' },
   { label: 'About', href: '#about' },
-  { label: 'Programs', href: '#services' }, // Matches header
-  { label: 'AI Hub', href: '#research' },    // Matches header
+  { label: 'Programs', href: '#research' }, // "Programs" now points to the consolidated "Research" section
+  // { label: 'AI Hub', href: '#research' },    // AI Hub content is now part of the "Research" section
   { label: 'Teams', href: '#teams' },
-  { label: 'Partners', href: '#stakeholders' }, // Matches header
-  { label: 'Insights', href: '#blogs' },      // Matches header
+  { label: 'Partners', href: '#stakeholders' }, 
+  { label: 'Insights', href: '#blogs' },      
   { label: 'Contact', href: '#contact' },
 ];
 

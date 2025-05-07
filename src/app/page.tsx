@@ -1,8 +1,8 @@
 
 import { HeroSection } from '@/components/sections/HeroSection';
 import { AboutSection } from '@/components/sections/AboutSection';
-import { ServicesSection } from '@/components/sections/ServicesSection';
-import { ResearchAreasSection } from '@/components/sections/ResearchAreasSection';
+import { ServicesSection } from '@/components/sections/ServicesSection'; // Keep if it serves as a summary or wrapper
+import { ResearchAreasSection } from '@/components/sections/ResearchAreasSection'; // This now holds the detailed programs
 import { TeamsSection } from '@/components/sections/TeamsSection';
 import { StakeholdersSection } from '@/components/sections/StakeholdersSection';
 import { BlogsSection } from '@/components/sections/BlogsSection';
@@ -18,14 +18,20 @@ export default function Home() {
       <div id="about" className={sectionScrollMargin}>
         <AboutSection />
       </div>
-
-      {/* Updated ID from "services" to "programs" */}
-      <div id="services" className={sectionScrollMargin}> {/* Keep ID as 'services' to match navItems in Header/Footer */}
-        <ServicesSection />
+      
+      {/* The "services" ID is linked from Header/Footer. 
+          ResearchAreasSection now contains the detailed programs.
+          ServicesSection might be kept as a brief intro or removed if content is fully merged.
+          For now, linking "services" to the new comprehensive "research" section.
+          If ServicesSection is a distinct summary, it could have its own content.
+      */}
+      <div id="services" className={sectionScrollMargin}>
+         {/* If ServicesSection is just a wrapper/summary, it can point to ResearchAreasSection */}
+        <ServicesSection /> 
       </div>
 
-      {/* Updated ID from "research" to "ai-hub" */}
-      <div id="research" className={sectionScrollMargin}> {/* Keep ID as 'research' to match navItems in Header/Footer */}
+      {/* ID "research" is used for the detailed programs section */}
+      <div id="research" className={sectionScrollMargin}>
         <ResearchAreasSection />
       </div>
 
