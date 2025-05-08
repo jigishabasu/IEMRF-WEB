@@ -1,15 +1,15 @@
-
-import { HeroSection } from '@/components/sections/HeroSection';
-import { AboutSection } from '@/components/sections/AboutSection';
-import { ServicesSection } from '@/components/sections/ServicesSection'; // Keep if it serves as a summary or wrapper
-import { ResearchAreasSection } from '@/components/sections/ResearchAreasSection'; // This now holds the detailed programs
-import { TeamsSection } from '@/components/sections/TeamsSection';
-import { StakeholdersSection } from '@/components/sections/StakeholdersSection';
-import { BlogsSection } from '@/components/sections/BlogsSection';
-import { ContactSection } from '@/components/sections/ContactSection';
+import { HeroSection } from "@/components/sections/HeroSection";
+import { AboutSection } from "@/components/sections/AboutSection";
+import { ServicesSection } from "@/components/sections/ServicesSection"; // Keep if it serves as a summary or wrapper
+import { ResearchAreasSection } from "@/components/sections/ResearchAreasSection"; // This now holds the detailed programs
+import { TeamsSection } from "../components/sections/TeamsSection";
+import { StakeholdersSection } from "@/components/sections/StakeholdersSection";
+import { BlogsSection } from "@/components/sections/BlogsSection";
+import { ContactSection } from "@/components/sections/ContactSection";
 
 export default function Home() {
-  const sectionScrollMargin = "scroll-mt-[calc(var(--header-height-scrolled)-1px)]"; 
+  const sectionScrollMargin =
+    "scroll-mt-[calc(var(--header-height-scrolled)-1px)]";
 
   return (
     <div>
@@ -18,7 +18,7 @@ export default function Home() {
       <div id="about" className={sectionScrollMargin}>
         <AboutSection />
       </div>
-      
+
       {/* The "services" ID is linked from Header/Footer. 
           ResearchAreasSection now contains the detailed programs.
           ServicesSection might be kept as a brief intro or removed if content is fully merged.
@@ -26,8 +26,8 @@ export default function Home() {
           If ServicesSection is a distinct summary, it could have its own content.
       */}
       <div id="services" className={sectionScrollMargin}>
-         {/* If ServicesSection is just a wrapper/summary, it can point to ResearchAreasSection */}
-        <ServicesSection /> 
+        {/* If ServicesSection is just a wrapper/summary, it can point to ResearchAreasSection */}
+        <ServicesSection />
       </div>
 
       {/* ID "research" is used for the detailed programs section */}
