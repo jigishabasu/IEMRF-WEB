@@ -50,24 +50,24 @@ const teamMembers = [
     linkedinUrl: "https://www.linkedin.com/in/chirabrata-majumder-8277249/",
     githubUrl: "#",
   },
-  {
-    name: "Satyapir Ghosh",
-    role: "SDE 1",
-    imageSrc: "/images/Satyapir_Ghosh.jpg", // Placeholder
-    bio: "Full-stack MERN developer with over three years at IIT Kharagpur, designing intuitive React interfaces, architecting and optimizing Node.js/Express APIs with MongoDB, and leading teams to deliver scalable, high-performance web applications.",
-    dataAiHint: "software developer engineer",
-    linkedinUrl: "www.linkedin.com/in/satyapir-ghosh",
-    githubUrl: "#",
-  },
-  {
-    name: "Sayan Rudra",
-    role: "Project Manager",
-    imageSrc: "/images/sayan_rudra.jpg", // Placeholder
-    bio: "More than 10 years of industry experience in project management and QA.",
-    dataAiHint: "project manager head",
-    linkedinUrl: "#",
-    githubUrl: "#",
-  },
+  // {
+  //   name: "Satyapir Ghosh",
+  //   role: "SDE 1",
+  //   imageSrc: "/images/Satyapir_Ghosh.jpg", // Placeholder
+  //   bio: "Full-stack MERN developer with over three years at IIT Kharagpur, designing intuitive React interfaces, architecting and optimizing Node.js/Express APIs with MongoDB, and leading teams to deliver scalable, high-performance web applications.",
+  //   dataAiHint: "software developer engineer",
+  //   linkedinUrl: "www.linkedin.com/in/satyapir-ghosh",
+  //   githubUrl: "#",
+  // },
+  // {
+  //   name: "Sayan Rudra",
+  //   role: "Project Manager",
+  //   imageSrc: "/images/sayan_rudra.jpg", // Placeholder
+  //   bio: "More than 10 years of industry experience in project management and QA.",
+  //   dataAiHint: "project manager head",
+  //   linkedinUrl: "#",
+  //   githubUrl: "#",
+  // },
 ];
 
 export function TeamsSection() {
@@ -84,7 +84,7 @@ export function TeamsSection() {
             Meet Our Leadership
           </h2>
           <p className="section-subtitle">
-            The dedicated experts propelling IEMRF forward.
+            The dedicated experts are propelling IEMRF forward.
           </p>
         </div>
 

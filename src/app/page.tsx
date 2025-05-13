@@ -39,13 +39,13 @@ export default function Home() {
         <TeamsSection />
       </div>
 
-      <div id="stakeholders" className={sectionScrollMargin}>
+      {/* <div id="stakeholders" className={sectionScrollMargin}>
         <StakeholdersSection />
       </div>
 
       <div id="blogs" className={sectionScrollMargin}>
         <BlogsSection />
-      </div>
+      </div> */}
 
       <div id="contact" className={sectionScrollMargin}>
         <ContactSection />

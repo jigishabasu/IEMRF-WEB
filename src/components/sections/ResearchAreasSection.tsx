@@ -87,15 +87,27 @@ const programAreas = [
       },
     ],
   },
-  // {
-  //   icon: ClipboardList,
-  //   categoryTitle: 'Training & Capacity Building',
-  //   items: [
-  //     { title: 'Entrepreneurship Bootcamps', description: 'Hands-on training on business fundamentals, growth hacking, and leadership.' },
-  //     { title: 'Workshops & Seminars', description: 'Covering emerging trends, business models, financial planning, and legal compliance.' },
-  //     { title: 'Soft Skills & Leadership Development', description: 'Programs to build confidence, negotiation skills, and networking capabilities.' },
-  //   ],
-  // },
+  {
+    icon: Lightbulb,
+    categoryTitle: "Innovations and Patents",
+    items: [
+      {
+        title: "Innovations and Patents",
+        description:
+          "Guiding IT and research organizations to identify core innovations, assess their patentability, and build a tailored IP roadmap aligned with long-term business objectives..",
+      },
+      {
+        title: "Patent Drafting & Filing Support",
+        description:
+          "Providing end-to-end assistance in drafting clear, robust patent applications; navigating domestic and international filing requirements; and managing correspondence with patent offices.",
+      },
+      {
+        title: "Innovation Workshops & Training",
+        description:
+          "Delivering hands-on workshops on invention disclosure, patent-drafting best practices, and IP awareness—empowering your researchers and engineers to capture and protect breakthroughs from day one.”",
+      },
+    ],
+  },
   // {
   //   icon: Handshake,
   //   categoryTitle: 'Industry Collaboration & Corporate Partnerships',
@@ -133,13 +145,28 @@ const programAreas = [
   //   ]
   // },
   {
-    icon: Users, // Icon for integration
+    icon: BrainCog, // Icon for integration
     categoryTitle: "Engineering & Management Integration for AI Innovation",
     items: [
       {
         title: "Cross-Disciplinary AI Innovation Program",
         description:
-          "Foster AI adoption in engineering (Mech, Civil, EEE, IT, CSE, BioTech) and management domains. Support AI-powered smart city projects, sustainability solutions, and industrial automation. Develop AI applications in supply chain, operations research, and digital marketing.",
+          "Tailored AI modules for engineering (Mech, Civil, EEE, IT, CSE, BioTech) and management, culminating in hands-on projects—smart-city pilots, sustainability analytics, and industrial automation prototypes.",
+      },
+      {
+        title: "Expert Mentorship & Advisory",
+        description:
+          "Industry leaders, faculty researchers, and business coaches guide technical design, go-to-market strategies, and investor readiness throughout the program.",
+      },
+      {
+        title: "State-of-the-Art Innovation Infrastructure",
+        description:
+          "Access to AI labs with GPUs, IoT/robotics bays, digital-twin simulators, and agile co-working spaces for rapid prototyping and testing.",
+      },
+      {
+        title: "Industry Partnerships & Commercialization Support",
+        description:
+          "Corporate pilots, regulatory guidance, IP-filing assistance, and Demo-Day opportunities to transition proofs-of-concept into funded ventures.",
       },
     ],
   },
