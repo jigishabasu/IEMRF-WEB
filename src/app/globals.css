@@ -1,7 +1,7 @@
 /* Import Google Fonts */
-@import url('https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap');
-@import url('https://fonts.googleapis.com/css2?family=Montserrat:wght@400;500;600;700;800&display=swap');
-@import url('https://fonts.googleapis.com/css2?family=Roboto:wght@400;500;700&display=swap');
+@import url("https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap");
+@import url("https://fonts.googleapis.com/css2?family=Montserrat:wght@400;500;600;700;800&display=swap");
+@import url("https://fonts.googleapis.com/css2?family=Roboto:wght@400;500;700&display=swap");
 
 /* Tailwind Base, Components, Utilities */
 @tailwind base;
@@ -71,9 +71,9 @@ html {
     --sidebar-ring: 210 100% 60%; /* Lighter Blue for focus */
 
     /* Typography Variables */
-    --font-inter: 'Inter', sans-serif;
-    --font-montserrat: 'Montserrat', sans-serif;
-    --font-roboto: 'Roboto', sans-serif;
+    --font-inter: "Inter", sans-serif;
+    --font-montserrat: "Montserrat", sans-serif;
+    --font-roboto: "Roboto", sans-serif;
     --font-heading: var(--font-montserrat), var(--font-inter); /* Heading Font */
     --font-body: var(--font-roboto), var(--font-inter); /* Body Font */
     --font-sans: var(--font-inter), Arial, Helvetica, sans-serif; /* Default sans font */
@@ -130,7 +130,7 @@ html {
     --chart-4: 145 55% 60%;
     --chart-5: 340 70% 68%;
 
-     /* Dark Sidebar variables */
+    /* Dark Sidebar variables */
     --sidebar-background: 215 28% 10%; /* Even darker navy */
     --sidebar-foreground: 0 0% 90%; /* Off-white */
     --sidebar-primary: 210 100% 75%; /* Lighter Blue */
@@ -148,41 +148,84 @@ html {
     @apply border-border;
   }
   body {
-    background-image: url('https://picsum.photos/1920/1080?grayscale&blur=5');
-    background-attachment: fixed;
-    background-size: cover;
-    background-position: center;
+    background-image: url("/images/IMG1.png"); /* Replace with your image path */
+    background-attachment: fixed; /* Keeps the background fixed on larger screens */
+    background-size: cover; /* Ensures the image covers the entire screen */
+    background-position: center; /* Centers the image */
+    background-repeat: no-repeat; /* Prevents the image from repeating */
     background-color: hsl(var(--background)); /* Fallback color */
     @apply text-foreground;
     @apply transition-colors duration-300 ease-in-out;
     font-family: var(--font-body); /* Use Roboto as base body font */
   }
 
+  /* Add media query for smaller screens */
+  body {
+    background-image: url("/images/IMG1.png"); /* Replace with your image path */
+    background-attachment: fixed; /* Keeps the background fixed on larger screens */
+    background-size: cover; /* Ensures the image covers the entire screen */
+    background-position: center; /* Centers the image */
+    background-repeat: no-repeat; /* Prevents the image from repeating */
+    background-color: hsl(var(--background)); /* Fallback color */
+    @apply text-foreground;
+    @apply transition-colors duration-300 ease-in-out;
+    font-family: var(--font-body); /* Use Roboto as base body font */
+  }
+
+  /* Add media query for smaller screens */
+  @media (max-width: 768px) {
+    body {
+      background-image: url("/images/IMG1.png"); /* Ensure the same image is used */
+      background-attachment: fixed; /* Keeps the background fixed on mobile */
+      background-size: cover; /* Ensures the image covers the screen */
+      background-position: center; /* Centers the image */
+      background-repeat: no-repeat; /* Prevents the image from repeating */
+    }
+  }
   .dark body {
-    /* Dark mode might have a different or no global background image if desired */
-    /* For now, let's keep it consistent or use a darker overlay for the image */
-    background-image: url('https://picsum.photos/1920/1080?grayscale&blur=5&random=dark'); /* Potentially a different image or just use the color */
+    background-image: url("https://placehold.co/1920x1080.png"); /* User will replace this with their manual dark theme image */
     background-color: hsl(var(--background)); /* Dark fallback color */
   }
 
-
-  h1, h2, h3, h4, h5, h6 { /* Corrected h5 to h6 */
+  h1,
+  h2,
+  h3,
+  h4,
+  h5,
+  h6 {
+    /* Corrected h5 to h6 */
     font-family: var(--font-heading); /* Use Montserrat for headings */
     @apply font-semibold tracking-tight text-foreground; /* Default heading styles */
   }
 
   /* Adjusted Hierarchy like ccsglobaltech */
-  h1 { @apply text-4xl lg:text-5xl font-bold leading-tight; } /* Large and bold */
-  h2 { @apply text-3xl lg:text-4xl font-bold; } /* Medium-large bold for section titles */
-  h3 { @apply text-2xl lg:text-3xl font-semibold; } /* Medium-semibold */
-  h4 { @apply text-xl lg:text-2xl font-semibold; }
-  p { @apply text-base lg:text-lg leading-relaxed text-muted-foreground; } /* Readable body text, muted color */
+  h1 {
+    @apply text-4xl lg:text-5xl font-bold leading-tight;
+  } /* Large and bold */
+  h2 {
+    @apply text-3xl lg:text-4xl font-bold;
+  } /* Medium-large bold for section titles */
+  h3 {
+    @apply text-2xl lg:text-3xl font-semibold;
+  } /* Medium-semibold */
+  h4 {
+    @apply text-xl lg:text-2xl font-semibold;
+  }
+  p {
+    @apply text-base lg:text-lg leading-relaxed text-muted-foreground;
+  } /* Readable body text, muted color */
 }
 
 /* Animations */
 @keyframes fadeInSubtle {
-  from { opacity: 0; transform: translateY(15px); }
-  to { opacity: 1; transform: translateY(0); }
+  from {
+    opacity: 0;
+    transform: translateY(15px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
 }
 
 .fade-in-section {
@@ -191,18 +234,34 @@ html {
 }
 
 /* Staggered animation delay for sections */
-#home { animation-delay: 0.1s; }
-#about { animation-delay: 0.2s; }
-#services { animation-delay: 0.3s; }
-#research { animation-delay: 0.4s; }
-#teams { animation-delay: 0.5s; }
-#stakeholders { animation-delay: 0.6s; }
-#blogs { animation-delay: 0.7s; }
-#contact { animation-delay: 0.8s; }
+#home {
+  animation-delay: 0.1s;
+}
+#about {
+  animation-delay: 0.2s;
+}
+#services {
+  animation-delay: 0.3s;
+}
+#research {
+  animation-delay: 0.4s;
+}
+#teams {
+  animation-delay: 0.5s;
+}
+#stakeholders {
+  animation-delay: 0.6s;
+}
+#blogs {
+  animation-delay: 0.7s;
+}
+#contact {
+  animation-delay: 0.8s;
+}
 
 /* Improve focus visibility */
 *:focus-visible {
-    @apply outline-none ring-2 ring-ring ring-offset-2 ring-offset-background rounded-sm;
+  @apply outline-none ring-2 ring-ring ring-offset-2 ring-offset-background rounded-sm;
 }
 
 /* Utility class for subtle hover scale */
@@ -212,56 +271,67 @@ html {
 
 /* Section Styling */
 section {
-   @apply py-20 md:py-28 lg:py-32; /* Generous vertical padding */
-   @apply container mx-auto max-w-7xl px-4 md:px-6; /* Centered container */
+  @apply py-20 md:py-28 lg:py-32; /* Generous vertical padding */
+  @apply container mx-auto max-w-7xl px-4 md:px-6; /* Centered container */
 }
 
 /* Keyframes for hero text animation */
 @keyframes fadeInUp {
-  from { opacity: 0; transform: translateY(20px); }
-  to { opacity: 1; transform: translateY(0); }
+  from {
+    opacity: 0;
+    transform: translateY(20px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
 }
 .animate-fade-in-up {
-    animation: fadeInUp 0.8s ease-out forwards;
+  animation: fadeInUp 0.8s ease-out forwards;
 }
 
 /* Specific section styling adjustments */
 #home {
-   /* Hero section should have its top margin adjusted by the fixed header height */
-   @apply pt-[var(--header-height-scrolled)] pb-0;
-   @apply flex items-center justify-center h-screen min-h-screen;
-   padding-top: 0; /* Reset explicit padding-top from general section style */
-   margin-top: calc(-1 * var(--header-height-scrolled)); /* Pull section up to be behind header */
-   max-width: 100%;
-   padding-left: 0;
-   padding-right: 0;
+  /* Hero section should have its top margin adjusted by the fixed header height */
+  @apply pt-[var(--header-height-scrolled)] pb-0;
+  @apply flex items-center justify-center h-screen min-h-screen;
+  padding-top: 0; /* Reset explicit padding-top from general section style */
+  margin-top: calc(
+    -1 * var(--header-height-scrolled)
+  ); /* Pull section up to be behind header */
+  max-width: 100%;
+  padding-left: 0;
+  padding-right: 0;
 }
-
 
 /* Centered Section Titles & Subtitles */
 .section-title {
-    @apply text-3xl md:text-4xl lg:text-4xl font-bold mb-6 md:mb-8 text-center text-foreground; /* Consistent sizing, bold */
-    color: hsl(var(--foreground)); /* Ensure foreground color */
+  @apply text-3xl md:text-4xl lg:text-4xl font-bold mb-6 md:mb-8 text-center text-foreground; /* Consistent sizing, bold */
+  color: hsl(var(--foreground)); /* Ensure foreground color */
 }
 
 .section-subtitle {
-    @apply text-lg md:text-xl text-muted-foreground mb-12 md:mb-16 lg:mb-20 max-w-3xl mx-auto text-center; /* Muted color */
+  @apply text-lg md:text-xl text-muted-foreground mb-12 md:mb-16 lg:mb-20 max-w-3xl mx-auto text-center; /* Muted color */
 }
 
 /* Consistent Card Hover Effect */
 .card-hover {
-    @apply transition-all duration-300 ease-in-out hover:shadow-xl hover:-translate-y-1 border border-transparent hover:border-primary/30; /* Subtle lift, brighter shadow, border on hover */
+  @apply transition-all duration-300 ease-in-out hover:shadow-xl hover:-translate-y-1 border border-transparent hover:border-primary/30; /* Subtle lift, brighter shadow, border on hover */
 }
-
 
 /* Add background colors for alternating sections like ccsglobaltech */
 /* Sections with distinct background colors will overlay the global background image */
-#about, #research, #teams, #contact {
+#about,
+#research,
+#teams,
+#contact {
   @apply bg-background; /* White background for these sections */
 }
 
-#services, #stakeholders, #blogs {
-   @apply bg-secondary/30; /* Light Gray background - using /30 for subtlety */
+#services,
+#stakeholders,
+#blogs {
+  @apply bg-secondary/30; /* Light Gray background - using /30 for subtlety */
 }
 
 /* Ensure footer background matches dark sections */
@@ -270,12 +340,17 @@ footer {
   color: hsl(var(--accent-foreground)); /* White text */
 }
 
-footer h3, footer h4 {
+footer h3,
+footer h4 {
   color: hsl(var(--accent-foreground)); /* White heading text */
 }
 
-footer p, footer a, footer address {
-   color: hsl(var(--muted-foreground) / 0.8); /* Lighter muted gray text for footer */
+footer p,
+footer a,
+footer address {
+  color: hsl(
+    var(--muted-foreground) / 0.8
+  ); /* Lighter muted gray text for footer */
 }
 
 footer a:hover {
@@ -284,18 +359,31 @@ footer a:hover {
 
 /* Ensure content inside sections with specific backgrounds is legible */
 /* For example, ensure text color contrasts well with section backgrounds */
-#about, #research, #teams, #contact {
-  color: hsl(var(--foreground)); /* Ensures text is readable on light backgrounds */
+#about,
+#research,
+#teams,
+#contact {
+  color: hsl(
+    var(--foreground)
+  ); /* Ensures text is readable on light backgrounds */
 }
-#about p, #research p, #teams p, #contact p {
+#about p,
+#research p,
+#teams p,
+#contact p {
   color: hsl(var(--muted-foreground));
 }
 
-
-#services, #stakeholders, #blogs {
-  color: hsl(var(--secondary-foreground)); /* Ensures text is readable on secondary backgrounds */
+#services,
+#stakeholders,
+#blogs {
+  color: hsl(
+    var(--secondary-foreground)
+  ); /* Ensures text is readable on secondary backgrounds */
 }
-#services p, #stakeholders p, #blogs p {
+#services p,
+#stakeholders p,
+#blogs p {
   color: hsl(var(--muted-foreground));
 }
 

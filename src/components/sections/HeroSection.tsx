@@ -1,17 +1,11 @@
-
-/**
- * @fileOverview Hero Section Component
- *
- * Displays a full-screen hero section with a sliding image background carousel,
- * animated headline/sub-headline synchronized with image changes, and a CTA button.
- */
+// This file is part of the IEM Research Foundation website.
 "use client";
 
-import Image from 'next/image';
-import { Button } from '@/components/ui/button';
-import { ArrowRight } from 'lucide-react';
-import { cn } from '@/lib/utils';
-import * as React from 'react';
+import Image from "next/image";
+import { Button } from "@/components/ui/button";
+import { ArrowRight } from "lucide-react";
+import { cn } from "@/lib/utils";
+import * as React from "react";
 import Autoplay from "embla-carousel-autoplay";
 
 import {
@@ -21,50 +15,43 @@ import {
   CarouselItem,
 } from "@/components/ui/carousel";
 
-// Content for each slide based on IEMRF
 const heroContent = [
   {
     headline: "IEM Research Foundation",
-    subtitle: "Transforming Research into Reality.",
+    subtitle:
+      "  A Section 8 non-profit organization founded by IEM Trust to promote entrepreneurship and innovation. ",
     image: {
-      src: "https://picsum.photos/1920/1080?random=1",
+      src: "/images/Firstimage.jpg",
       alt: "Collaborative research and innovation environment",
-      dataAiHint: "research innovation" 
-    }
+      dataAiHint: "research innovation",
+    },
   },
   {
-    headline: "Fostering Innovation & Entrepreneurship",
-    subtitle: "A dynamic ecosystem supporting startups to turn visionary ideas into high-impact businesses.",
+    headline: "Startup Ecosystem",
+    subtitle:
+      "collaborates with government and private agencies to implement emerging entrepreneurial initiatives, and partners with corporates to drive innovation across states",
     image: {
-      src: "https://picsum.photos/1920/1080?random=2",
+      src: "/images/Reaserch_inovation1.jpg",
       alt: "Startups collaborating in a modern workspace",
-      dataAiHint: "startup ecosystem business"
-    }
+      dataAiHint: "startup ecosystem",
+    },
   },
   {
     headline: "Holistic Support for Startups",
-    subtitle: "Mentorship, funding, and resources to accelerate growth and commercialize technology.",
-     image: {
-       src: "https://picsum.photos/1920/1080?random=3",
-       alt: "Mentorship session with technology and funding icons",
-       dataAiHint: "mentorship funding technology"
-     }
-  },
-  {
-    headline: "Driving Societal Benefit",
-    subtitle: "Collaborating to implement emerging entrepreneurial initiatives and drive innovation across states.",
+    subtitle:
+      " Startups receive holistic support, including mentorship from IEM alumni, faculty, and experienced entrepreneurs in business strategy and tech commercialization.",
     image: {
-       src: "https://picsum.photos/1920/1080?random=4",
-       alt: "Community and innovation driving societal impact",
-       dataAiHint: "social impact community innovation"
-     }
-  }
+      src: "https://placehold.co/1920x1080.png",
+      alt: "Mentorship session with technology and funding icons",
+      dataAiHint: "mentorship funding",
+    },
+  },
 ];
 
 export function HeroSection() {
   const [api, setApi] = React.useState<CarouselApi>();
   const [currentSlide, setCurrentSlide] = React.useState(0);
-  const [isTextVisible, setIsTextVisible] = React.useState(true); 
+  const [isTextVisible, setIsTextVisible] = React.useState(true);
 
   const plugin = React.useRef(
     Autoplay({ delay: 6000, stopOnInteraction: true, stopOnMouseEnter: true })
@@ -76,15 +63,15 @@ export function HeroSection() {
     }
 
     const handleSelect = () => {
-      setIsTextVisible(false); 
+      setIsTextVisible(false);
       setTimeout(() => {
         setCurrentSlide(api.selectedScrollSnap());
-        setIsTextVisible(true); 
-      }, 400); 
+        setIsTextVisible(true);
+      }, 400);
     };
 
     api.on("select", handleSelect);
-    handleSelect(); 
+    handleSelect();
 
     return () => {
       api.off("select", handleSelect);
@@ -96,7 +83,7 @@ export function HeroSection() {
   return (
     <section
       id="home"
-      className="w-full relative h-screen flex items-center justify-center overflow-hidden -mt-[var(--header-height-initial)] md:-mt-[var(--header-height-scrolled)]" 
+      className="w-full relative h-screen flex items-center justify-center overflow-hidden -mt-[var(--header-height-scrolled)]" // Adjusted to use the scrolled header height
       aria-label="Hero Section"
     >
       <Carousel
@@ -119,8 +106,8 @@ export function HeroSection() {
                 data-ai-hint={content.image.dataAiHint}
                 layout="fill"
                 objectFit="cover"
-                priority={index === 0} 
-                className="brightness-[0.55]" 
+                priority={index === 0}
+                className="brightness-[0.55]"
                 sizes="100vw"
               />
               <div className="absolute inset-0 bg-black/40"></div>
@@ -129,8 +116,7 @@ export function HeroSection() {
         </CarouselContent>
       </Carousel>
 
-      <div className="relative z-10 flex flex-col items-center justify-center text-center text-white p-4 md:p-8 max-w-4xl mx-auto">
-
+      <div className="relative z-10 flex flex-col items-center justify-center text-center p-4 md:p-8 max-w-4xl mx-auto">
         <div
           className={cn(
             "transition-opacity duration-400 ease-in-out",
@@ -141,9 +127,14 @@ export function HeroSection() {
             key={`headline-${currentSlide}`}
             className={cn(
               "text-4xl sm:text-5xl md:text-6xl lg:text-7xl font-extrabold mb-4 md:mb-6 leading-tight font-heading",
-              "animate-fade-in-up" 
+              "text-white", // Headline color updated to white for primary emphasis against dark overlay
+              "animate-fade-in-up"
             )}
-            style={{ animationDelay: '0.3s', animationFillMode: 'forwards', textShadow: '2px 2px 8px rgba(0,0,0,0.7)' }}
+            style={{
+              animationDelay: "0.3s",
+              animationFillMode: "forwards",
+              textShadow: "2px 2px 8px rgba(0,0,0,0.7)",
+            }}
           >
             {currentContent.headline}
           </h1>
@@ -151,26 +142,32 @@ export function HeroSection() {
           <p
             key={`subtitle-${currentSlide}`}
             className={cn(
-              "text-lg sm:text-xl md:text-2xl text-white/90 max-w-md md:max-w-2xl mb-8 md:mb-10 font-body",
+              "text-lg sm:text-xl md:text-2xl text-white max-w-md md:max-w-2xl mb-8 md:mb-10 font-body", // Changed text-primary to text-white
               "animate-fade-in-up"
             )}
-            style={{ animationDelay: '0.6s', animationFillMode: 'forwards', textShadow: '1px 1px 6px rgba(0,0,0,0.6)' }}
+            style={{
+              animationDelay: "0.6s",
+              animationFillMode: "forwards",
+              textShadow: "1px 1px 6px rgba(0,0,0,0.6)", // Optional: Keep or adjust the text shadow
+              marginLeft: "45px",
+            }}
           >
             {currentContent.subtitle}
           </p>
         </div>
 
         <Button
-          asChild 
+          asChild
           size="lg"
           className={cn(
-            "px-8 py-3 text-base md:text-lg rounded-lg font-semibold transition-all duration-300 hover:scale-105 hover:shadow-lg bg-primary hover:bg-primary/90 text-primary-foreground hover-scale active:scale-95",
+            "px-8 py-3 text-base md:text-lg rounded-lg font-semibold transition-all duration-300 hover:scale-105 hover:shadow-lg bg-primary hover:bg-primary/90 text-primary-foreground active:scale-95",
             "animate-fade-in-up font-body"
           )}
-          style={{ animationDelay: '0.9s', animationFillMode: 'forwards' }}
+          style={{ animationDelay: "0.9s", animationFillMode: "forwards" }}
         >
-          <a href="#research"> 
-            Explore Our Initiatives <ArrowRight className="ml-2 h-5 w-5 transition-transform duration-200 group-hover:translate-x-1" />
+          <a href="#research">
+            Explore Our Initiatives{" "}
+            <ArrowRight className="ml-2 h-5 w-5 transition-transform duration-200 group-hover:translate-x-1" />
           </a>
         </Button>
       </div>

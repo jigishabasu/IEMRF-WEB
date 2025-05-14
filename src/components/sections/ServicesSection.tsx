@@ -84,15 +84,6 @@ export function ServicesSection() {
           </Card>
         ))}
       </div>
-      <div className="text-center mt-12 md:mt-16 lg:mt-20">
-        <p className="text-lg text-muted-foreground">
-          Detailed program information can be found in our{" "}
-          <a href="#research" className="text-primary hover:underline">
-            Key Programs & Initiatives section
-          </a>
-          .
-        </p>
-      </div>
     </section>
   );
 }

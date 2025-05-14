@@ -25,7 +25,7 @@ export function AboutSection() {
       <div className="grid md:grid-cols-2 gap-10 md:gap-16 lg:gap-24 items-center max-w-6xl mx-auto mb-16 md:mb-20">
         <div className="relative h-64 md:h-80 lg:h-[450px] w-full rounded-xl overflow-hidden shadow-lg order-1 md:order-2 group hover-scale">
           <Image
-            src="https://picsum.photos/1000/800?random=7"
+            src="/Images/About image.jpg"
             alt="IEM Research Foundation - innovation and collaboration"
             data-ai-hint="research foundation innovation collaboration"
             layout="fill"
@@ -37,23 +37,29 @@ export function AboutSection() {
         </div>
 
         <div className="order-2 md:order-1 flex flex-col justify-center space-y-4 md:space-y-6">
-          <h3 className="text-2xl md:text-3xl font-semibold text-foreground/90 font-heading">
-            Pioneering Research and Entrepreneurship in Eastern India
+          <h3 className="text-2xl md:text-3xl font-semibold text-blue-400 text-foreground/90 font-heading">
+            Who We Are
           </h3>
           <p className="text-base md:text-lg text-muted-foreground leading-relaxed font-body">
             IEM Research Foundation (IEMRF), the first academic institute-based
-            research foundation in Eastern India, is a Section 8 not-for-profit
+            research foundation in Eastern India, is a Section 8 not for profit
             company founded by IEM Trust. Conceived by Prof. Satyajit
             Chakrabarti, Director at Institute of Engineering & Management
-            (IEM), IEMRF intends to foster innovation, entrepreneurship and
-            societal benefit.
+            (IEM), IEM Research Foundation intends to foster innovation,
+            entrepreneurship and societal benefit.
           </p>
           <p className="text-base md:text-lg text-muted-foreground leading-relaxed font-body">
-            Serving as a dynamic ecosystem, IEMRF supports startups by helping
-            them turn their visionary ideas into successful, high-impact
-            businesses. We collaborate with government and private agencies to
-            implement emerging entrepreneurial initiatives and partner with
-            corporates to drive innovation across states.
+            Serving as a dynamic ecosystem, it supports startups by helping them
+            turn their visionary ideas into successful, high-impact businesses.
+            IEMRF also collaborates with different government and private
+            agencies to strategically leverage their expertise and resources in
+            implementing emerging entrepreneurial development initiatives.IEMRF
+            partners with corporate entities to foster innovation and
+            entrepreneurship across states. IEMRF provides startups and
+            innovators with holistic support services. This includes mentorship
+            from IEM alumni, faculty and seasoned entrepreneurs offering
+            critical guidance on business strategy and technology
+            commercialization.
           </p>
         </div>
       </div>

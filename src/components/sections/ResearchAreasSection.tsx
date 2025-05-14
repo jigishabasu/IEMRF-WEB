@@ -94,17 +94,7 @@ const programAreas = [
       {
         title: "Strategic IP Roadmapping for Collaborative Innovations",
         description:
-          "Building on our proven student–faculty research model, we help you pinpoint your most impactful digital engineering breakthroughs—from intelligent automation systems to next-generation infrastructure—evaluate their patentability, and craft an IP roadmap that drives long-term efficiency, sustainability, and market leadership.",
-      },
-      {
-        title: "End-to-End Patent Drafting & Filing for Research Breakthroughs",
-        description:
-          "Transform your patented technologies into secured assets with tailored support: drafting precise claims around your automation and intelligent-system inventions, managing domestic and international filings, and liaising with patent offices to safeguard solutions that solve complex industry challenges and enhance operational workflows.",
-      },
-      {
-        title: "Hands-On Innovation Workshops & IP Empowerment",
-        description:
-          "Empower your researchers and engineers with immersive workshops on invention disclosure, best practices for drafting robust patent applications, and digital-engineering IP awareness—ensuring every sustainable solution emerging from your labs is captured, protected, and primed for commercialization.",
+          "The unique research collaboration between students and faculty members                                                                                                          has led to the development of many patented technologies and innovative solutions. These breakthroughs address complex industry problems, improve operational efficiency, and provide sustainable solutions for future challenges. ",
       },
     ],
   },
