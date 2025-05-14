@@ -89,22 +89,22 @@ const programAreas = [
   },
   {
     icon: Lightbulb,
-    categoryTitle: "Innovations and Patents",
+    categoryTitle: "Patented Solutions IP Services",
     items: [
       {
-        title: "Innovations and Patents",
+        title: "Strategic IP Roadmapping for Collaborative Innovations",
         description:
-          "Guiding IT and research organizations to identify core innovations, assess their patentability, and build a tailored IP roadmap aligned with long-term business objectives..",
+          "Building on our proven student–faculty research model, we help you pinpoint your most impactful digital engineering breakthroughs—from intelligent automation systems to next-generation infrastructure—evaluate their patentability, and craft an IP roadmap that drives long-term efficiency, sustainability, and market leadership.",
       },
       {
-        title: "Patent Drafting & Filing Support",
+        title: "End-to-End Patent Drafting & Filing for Research Breakthroughs",
         description:
-          "Providing end-to-end assistance in drafting clear, robust patent applications; navigating domestic and international filing requirements; and managing correspondence with patent offices.",
+          "Transform your patented technologies into secured assets with tailored support: drafting precise claims around your automation and intelligent-system inventions, managing domestic and international filings, and liaising with patent offices to safeguard solutions that solve complex industry challenges and enhance operational workflows.",
       },
       {
-        title: "Innovation Workshops & Training",
+        title: "Hands-On Innovation Workshops & IP Empowerment",
         description:
-          "Delivering hands-on workshops on invention disclosure, patent-drafting best practices, and IP awareness—empowering your researchers and engineers to capture and protect breakthroughs from day one.”",
+          "Empower your researchers and engineers with immersive workshops on invention disclosure, best practices for drafting robust patent applications, and digital-engineering IP awareness—ensuring every sustainable solution emerging from your labs is captured, protected, and primed for commercialization.",
       },
     ],
   },
