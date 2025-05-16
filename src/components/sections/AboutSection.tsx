@@ -25,7 +25,7 @@ export function AboutSection() {
       <div className="grid md:grid-cols-2 gap-10 md:gap-16 lg:gap-24 items-center max-w-6xl mx-auto mb-16 md:mb-20">
         <div className="relative h-64 md:h-80 lg:h-[450px] w-full rounded-xl overflow-hidden shadow-lg order-1 md:order-2 group hover-scale">
           <Image
-            src="/Images/Aboutimage.jpg"
+            src="/Images/About.jpg"
             alt="IEM Research Foundation - innovation and collaboration"
             data-ai-hint="research foundation innovation collaboration"
             layout="fill"
