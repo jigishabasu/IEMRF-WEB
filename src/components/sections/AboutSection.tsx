@@ -14,7 +14,7 @@ export function AboutSection() {
     >
       <div className="text-center mb-12 md:mb-16 lg:mb-20">
         <h2 id="about-title" className="section-title font-heading">
-          <Info className="inline-block h-7 w-7 md:h-8 md:w-8 text-primary mr-2 md:mr-3 align-bottom stroke-[1.5]" />
+          <Target className="inline-block h-7 w-7 md:h-8 md:w-8 text-primary mr-2 md:mr-3 align-bottom stroke-[1.5]" />
           About IEMRF
         </h2>
         <p className="section-subtitle font-body max-w-4xl">
@@ -25,7 +25,7 @@ export function AboutSection() {
       <div className="grid md:grid-cols-2 gap-10 md:gap-16 lg:gap-24 items-center max-w-6xl mx-auto mb-16 md:mb-20">
         <div className="relative h-64 md:h-80 lg:h-[450px] w-full rounded-xl overflow-hidden shadow-lg order-1 md:order-2 group hover-scale">
           <Image
-            src="/Images/About_image.jpg"
+            src="/Images/Aboutimage.jpg"
             alt="IEM Research Foundation - innovation and collaboration"
             data-ai-hint="research foundation innovation collaboration"
             layout="fill"
