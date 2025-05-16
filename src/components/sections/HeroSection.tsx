@@ -18,8 +18,7 @@ import {
 const heroContent = [
   {
     headline: "IEM Research Foundation",
-    subtitle:
-      "  A Section 8 non-profit organization founded by IEM Trust to promote entrepreneurship and innovation. ",
+    subtitle: "Transforming Research into Reality.",
     image: {
       src: "/images/Firstimage.jpg",
       alt: "Collaborative research and innovation environment",
