@@ -38,7 +38,7 @@ html {
     --secondary-foreground: 215 28% 17%; /* Charcoal Grey/Dark Navy for contrast */
 
     --muted: 210 40% 90%; /* Slightly darker gray for muted elements */
-    --muted-foreground: 215 10% 45%; /* Medium Grey for muted text */
+    --muted-foreground: 215 10% 25%; /* Medium Grey for muted text */
 
     /* Accent: Navy Blue (like ccsglobaltech's dark sections/footer) */
     --accent: 210 100% 23%; /* Navy Blue #003366 */

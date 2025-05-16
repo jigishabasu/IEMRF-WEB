@@ -92,7 +92,7 @@ export function TeamsSection() {
           {teamMembers.map((member, index) => (
             <div
               key={index}
-              className="relative group rounded-xl overflow-hidden shadow-lg card-hover h-[450px] md:h-[480px] lg:h-[500px]"
+              className="relative group rounded-xl overflow-hidden shadow-lg card-hover h-[320px] md:h-[350px] lg:h-[380px]"
             >
               <Image
                 src={member.imageSrc}
@@ -115,7 +115,9 @@ export function TeamsSection() {
                 </div>
 
                 <div className="my-3 flex-grow overflow-y-auto px-1 text-xs md:text-sm leading-relaxed scrollbar-thin scrollbar-thumb-muted-foreground-opacity-50 scrollbar-track-transparent">
-                  <p className="text-muted-foreground">{member.bio}</p>
+                  <p className="text-muted-foreground text-sm md:text-base ">
+                    {member.bio}
+                  </p>
                 </div>
 
                 <div className="pt-3 flex justify-center items-center space-x-4 border-t border-border/30">

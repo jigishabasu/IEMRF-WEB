@@ -50,7 +50,7 @@ export function ServicesSection() {
         <h2 id="services-section-title" className="section-title font-semibold">
           Our Core Services
         </h2>
-        <p className="section-subtitle">
+        <p className="section-subtitle text-white ">
           Dedicated to fostering innovation and supporting the entrepreneurial
           journey.
         </p>

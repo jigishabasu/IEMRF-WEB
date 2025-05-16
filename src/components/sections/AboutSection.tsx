@@ -40,7 +40,7 @@ export function AboutSection() {
           <h3 className="text-2xl md:text-3xl font-semibold text-blue-400 text-foreground/90 font-heading">
             Who We Are
           </h3>
-          <p className="text-base md:text-lg text-muted-foreground leading-relaxed font-body">
+          <p className="text-base md:text-lg text-muted-foreground leading-relaxed font-body text-justify">
             IEM Research Foundation (IEMRF), the first academic institute-based
             research foundation in Eastern India, is a Section 8 not for profit
             company founded by IEM Trust. Conceived by Prof. Satyajit
@@ -48,7 +48,7 @@ export function AboutSection() {
             (IEM), IEM Research Foundation intends to foster innovation,
             entrepreneurship and societal benefit.
           </p>
-          <p className="text-base md:text-lg text-muted-foreground leading-relaxed font-body">
+          <p className="text-base md:text-lg text-muted-foreground leading-relaxed font-body text-justify">
             Serving as a dynamic ecosystem, it supports startups by helping them
             turn their visionary ideas into successful, high-impact businesses.
             IEMRF also collaborates with different government and private
@@ -75,7 +75,7 @@ export function AboutSection() {
             <h4 className="text-xl font-semibold text-foreground mb-2 font-heading">
               Vision
             </h4>
-            <p className="text-muted-foreground font-body">
+            <p className="text-muted-foreground font-body ">
               To become a global beacon for transformative research and
               innovation that drives sustainable societal development and boosts
               entrepreneurship.
@@ -86,7 +86,7 @@ export function AboutSection() {
             <h4 className="text-xl font-semibold text-foreground mb-2 font-heading">
               Mission
             </h4>
-            <p className="text-muted-foreground font-body">
+            <p className="text-muted-foreground font-body ">
               To support and scale research-led ventures and projects that
               address pressing societal challenges through innovation and
               technology.
