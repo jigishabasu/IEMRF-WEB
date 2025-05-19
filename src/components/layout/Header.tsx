@@ -15,8 +15,8 @@ const navItems = [
   { label: "Services", href: "#services" },
   { label: "Research", href: "#research" },
   { label: "Teams", href: "#teams" },
-  { label: "Partners", href: "#stakeholders" },
-  { label: "Insights", href: "#blogs" },
+  // { label: "Partners", href: "#stakeholders" },
+  // { label: "Insights", href: "#blogs" },
   { label: "Contact", href: "#contact" },
 ];
 
