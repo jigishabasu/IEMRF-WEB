@@ -101,7 +101,7 @@ export function ContactSection() {
                   href="mailto:contact@iemrf.ai"
                   className="text-primary hover:underline"
                 >
-                  iem.industryconsulting@gmail.com
+                  admin@iemresearch.com
                 </a>
               </div>
             </div>
@@ -148,7 +148,6 @@ export function ContactSection() {
                   </Label>
                   <Input
                     id="name"
-                    placeholder="e.g., Jane Doe"
                     required
                     disabled={isSubmitting}
                     className="bg-background/80 focus:border-primary focus:ring-primary/50 rounded-md text-sm md:text-base"
@@ -164,7 +163,6 @@ export function ContactSection() {
                   <Input
                     id="email"
                     type="email"
-                    placeholder="e.g., jane.doe@example.com"
                     required
                     disabled={isSubmitting}
                     className="bg-background/80 focus:border-primary focus:ring-primary/50 rounded-md text-sm md:text-base"

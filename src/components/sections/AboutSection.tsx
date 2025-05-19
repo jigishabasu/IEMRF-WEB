@@ -97,30 +97,13 @@ export function AboutSection() {
             <h4 className="text-xl font-semibold text-foreground mb-2 font-heading">
               Values
             </h4>
-            <ul className="list-disc list-inside text-muted-foreground font-body text-left space-y-1">
-              <li>Promote social impact through innovation</li>
-              <li>Incentivize entrepreneurship</li>
-              <li>Drive sustainable operations and outcomes</li>
-              <li>Maintain high degree of ethics and integrity</li>
-            </ul>
+            <p className="text-muted-foreground font-body text-center">
+              Promote social impact through innovation, incentivize
+              entrepreneurship, drive sustainable operations and outcomes, and
+              maintain a high degree of ethics and integrity.
+            </p>
           </div>
         </div>
-      </div>
-      <div className="text-center pt-12 md:pt-16">
-        <Button
-          asChild
-          size="lg"
-          variant="outline"
-          className={cn(
-            "border-primary text-primary hover:bg-primary/10 hover:text-primary transition-all duration-300 px-6 py-2.5 md:px-8 md:py-3 rounded-lg font-semibold group flex items-center hover-scale active:scale-95",
-            "font-body"
-          )}
-        >
-          <a href="#contact">
-            Learn More About Our Initiatives
-            <ArrowRight className="ml-2 h-5 w-5 transition-transform duration-300 group-hover:translate-x-1" />
-          </a>
-        </Button>
       </div>
     </section>
   );
