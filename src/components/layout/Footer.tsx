@@ -1,4 +1,5 @@
 import Link from "next/link";
+import Image from "next/image";
 import { Compass, Linkedin, Twitter, Github } from "lucide-react";
 import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
@@ -10,17 +11,27 @@ const navItems = [
   { label: "Programs", href: "#research" }, // "Programs" now points to the consolidated "Research" section
   // { label: 'AI Hub', href: '#research' },    // AI Hub content is now part of the "Research" section
   { label: "Teams", href: "#teams" },
-  { label: "Partners", href: "#stakeholders" },
-  { label: "Insights", href: "#blogs" },
+  // { label: "Partners", href: "#stakeholders" },
+  // { label: "Insights", href: "#blogs" },
   { label: "Contact", href: "#contact" },
 ];
 
 export function Footer() {
   const currentYear = new Date().getFullYear();
   return (
-    <footer className="py-12 md:py-16 mt-16 md:mt-24 bg-accent text-accent-foreground">
+    <footer className="py-12 md:py-16 mt-16 md:mt-24 bg-[#00143a] text-accent-foreground">
       <div className="container mx-auto max-w-7xl px-4 md:px-6">
         <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-10 md:gap-12 mb-12 md:mb-16 text-center md:text-left">
+          <div className="flex flex-col items-center md:items-start lg:col-span-1">
+            <Image
+              src="/images/logo.png"
+              alt="IEM Research Foundation Logo"
+              width={160}
+              height={50}
+              className="mb-2 mx-auto md:mx-0 "
+              priority
+            />
+          </div>
           <div className="flex flex-col items-center md:items-start lg:col-span-1 space-y-3 md:space-y-4">
             <Link
               href="#home"
@@ -60,21 +71,21 @@ export function Footer() {
             <div className="flex space-x-5 mb-8 md:mb-0">
               <Link
                 href="#"
-                className="text-muted-foreground/80 hover:text-primary transition-colors"
+                className="text-white hover:text-primary transition-colors"
                 aria-label="LinkedIn"
               >
                 <Linkedin className="h-6 w-6 stroke-[1.5]" />
               </Link>
               <Link
                 href="#"
-                className="text-muted-foreground/80 hover:text-primary transition-colors"
+                className="text-white hover:text-primary transition-colors"
                 aria-label="Twitter"
               >
                 <Twitter className="h-6 w-6 stroke-[1.5]" />
               </Link>
               <Link
                 href="#"
-                className="text-muted-foreground/80 hover:text-primary transition-colors"
+                className="text-white hover:text-primary transition-colors"
                 aria-label="GitHub"
               >
                 <Github className="h-6 w-6 stroke-[1.5]" />

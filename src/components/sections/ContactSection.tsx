@@ -81,25 +81,42 @@ export function ContactSection() {
             <div className="flex items-start space-x-4">
               <MapPin className="h-6 w-6 text-primary mt-1 flex-shrink-0" />
               <div>
-                <h4 className="font-semibold text-foreground/90">Address</h4>
-                <p className="text-muted-foreground">
+                <h4 className="font-bold text-lg text-[#00143a] font-heading mb-1">
+                  Main Office
+                </h4>
+                <address className="not-italic text-base text-[#334155] font-medium leading-relaxed">
                   Godrej Genesis Building, 15th Floor,
-                </p>
-                <p className="text-muted-foreground">Unit No.1502, Sector-V</p>
-                <p className="text-muted-foreground">
+                  <br />
+                  Unit No.1502, Sector-V,
+                  <br />
                   Kolkata – 700 091, West Bengal, India.
-                </p>
+                </address>
+              </div>
+            </div>
+            <div className="flex items-start space-x-4">
+              <MapPin className="h-6 w-6 text-primary mt-1 flex-shrink-0" />
+              <div>
+                <h4 className="font-bold text-lg text-[#00143a] font-heading mb-1">
+                  Address of Incorporation
+                </h4>
+                <address className="not-italic text-base text-[#334155] font-medium leading-relaxed">
+                  IEM Research Foundation, SDF Building, G Floor,
+                  <br />
+                  Sect-V, Electronics Complex, Sech Bhawan, Saltlake,
+                  <br />
+                  North 24 Parganas – 700091, West Bengal, India.
+                </address>
               </div>
             </div>
             <div className="flex items-start space-x-4">
               <Mail className="h-6 w-6 text-primary mt-1 flex-shrink-0" />
               <div>
-                <h4 className="font-semibold text-foreground/90">
+                <h4 className="font-bold text-lg text-[#00143a] font-heading mb-1">
                   Email Address
                 </h4>
                 <a
                   href="mailto:contact@iemrf.ai"
-                  className="text-primary hover:underline"
+                  className="text-primary font-semibold hover:underline text-base"
                 >
                   admin@iemresearch.com
                 </a>
@@ -108,12 +125,12 @@ export function ContactSection() {
             <div className="flex items-start space-x-4">
               <Phone className="h-6 w-6 text-primary mt-1 flex-shrink-0" />
               <div>
-                <h4 className="font-semibold text-foreground/90">
+                <h4 className="font-bold text-lg text-[#00143a] font-heading mb-1">
                   Contact Number
                 </h4>
                 <a
                   href="tel:+918010700500"
-                  className="text-primary hover:underline"
+                  className="text-primary font-semibold hover:underline text-base"
                 >
                   +91-801 070 0500
                 </a>
@@ -123,7 +140,7 @@ export function ContactSection() {
         </Card>
 
         {/* Contact Form Card */}
-        <Card className="shadow-xl border border-border/50 bg-card rounded-xl overflow-hidden">
+        <Card className="shadow-xl border border-border/50 bg-card rounded-xl overflow-hidden flex flex-col h-full">
           <CardHeader className="p-6 md:p-8 lg:p-10 bg-muted/20 border-b">
             <CardTitle
               as="h3"
@@ -132,13 +149,12 @@ export function ContactSection() {
               Send Us a Message
             </CardTitle>
             <CardDescription className="text-center text-muted-foreground pt-2 text-sm md:text-base">
-              Fill out the form below and we&apos;ll get back to you as soon as
-              possible.
+              We value your feedback and inquiries.
             </CardDescription>
           </CardHeader>
-          <CardContent className="p-5 md:p-8 lg:p-10">
-            <form onSubmit={handleSubmit} className="space-y-5 md:space-y-6">
-              <div className="grid grid-cols-1 md:grid-cols-2 gap-5 md:gap-6">
+          <CardContent className="p-5 md:p-8 lg:p-10 flex-1 flex flex-col justify-center">
+            <form onSubmit={handleSubmit} className="space-y-5 md:space-y-3">
+              <div className="grid grid-cols-1 md:grid-cols-2 gap-5 md:gap-3">
                 <div className="space-y-1.5 md:space-y-2">
                   <Label
                     htmlFor="name"
@@ -150,7 +166,7 @@ export function ContactSection() {
                     id="name"
                     required
                     disabled={isSubmitting}
-                    className="bg-background/80 focus:border-primary focus:ring-primary/50 rounded-md text-sm md:text-base"
+                    className="bg-background/80 focus:border-primary focus:ring-primary/50 rounded-md text-sm md:text-base shadow-sm"
                   />
                 </div>
                 <div className="space-y-1.5 md:space-y-2">
@@ -165,7 +181,7 @@ export function ContactSection() {
                     type="email"
                     required
                     disabled={isSubmitting}
-                    className="bg-background/80 focus:border-primary focus:ring-primary/50 rounded-md text-sm md:text-base"
+                    className="bg-background/80 focus:border-primary focus:ring-primary/50 rounded-md text-sm md:text-base shadow-sm"
                   />
                 </div>
               </div>
@@ -181,7 +197,7 @@ export function ContactSection() {
                   placeholder="e.g., Project Inquiry, Collaboration Proposal"
                   required
                   disabled={isSubmitting}
-                  className="bg-background/80 focus:border-primary focus:ring-primary/50 rounded-md text-sm md:text-base"
+                  className="bg-background/80 focus:border-primary focus:ring-primary/50 rounded-md text-sm md:text-base shadow-sm"
                 />
               </div>
               <div className="space-y-1.5 md:space-y-2">
@@ -197,7 +213,7 @@ export function ContactSection() {
                   rows={4}
                   required
                   disabled={isSubmitting}
-                  className="bg-background/80 focus:border-primary focus:ring-primary/50 rounded-md text-sm md:text-base"
+                  className="bg-background/80 focus:border-primary focus:ring-primary/50 rounded-md text-sm md:text-base shadow-sm"
                 />
               </div>
               <div className="text-center pt-3 md:pt-4">
