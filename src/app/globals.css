@@ -329,7 +329,7 @@ section {
 }
 
 #services {
-  @apply bg-transparent/20; /* Light Gray background - using /30 for subtlety */
+  @apply bg-transparent; /* Light Gray background - using /30 for subtlety */
 }
 #stakeholders,
 #blogs {

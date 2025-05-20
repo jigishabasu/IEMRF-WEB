@@ -47,13 +47,13 @@ export function ServicesSection() {
     >
       <div className="text-center mb-12 md:mb-16 lg:mb-20">
         <h2 id="services-section-title" className="section-title font-semibold">
-          <span className="text-[#2563eb]">Our</span>{" "}
-          <span className="text-[#2563eb]">Core</span>{" "}
+          <span className="text-[#2563eb]">Our Core</span>{" "}
           <span className="text-[#f59e42]">Services</span>
         </h2>
         <p className="section-subtitle text-base md:text-lg font-medium">
-          <span className="text-[#2563eb]">Dedicated</span>{" "}
-          <span className="text-[#2563eb]">to fostering innovation</span>{" "}
+          <span className="text-[#2563eb]">
+            Dedicated to fostering innovation
+          </span>{" "}
           <span className="text-[#f59e42]">
             and supporting the entrepreneurial journey.
           </span>
