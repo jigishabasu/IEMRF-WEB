@@ -328,7 +328,9 @@ section {
   @apply bg-background; /* White background for these sections */
 }
 
-#services,
+#services {
+  @apply bg-transparent/20; /* Light Gray background - using /30 for subtlety */
+}
 #stakeholders,
 #blogs {
   @apply bg-secondary/30; /* Light Gray background - using /30 for subtlety */

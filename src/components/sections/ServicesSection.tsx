@@ -46,13 +46,17 @@ export function ServicesSection() {
       aria-labelledby="services-section-title" // Updated aria label
     >
       <div className="text-center mb-12 md:mb-16 lg:mb-20">
-        {/* Title should be generic as specific initiatives are now in ResearchAreasSection */}
         <h2 id="services-section-title" className="section-title font-semibold">
-          Our Core Services
+          <span className="text-[#2563eb]">Our</span>{" "}
+          <span className="text-[#2563eb]">Core</span>{" "}
+          <span className="text-[#f59e42]">Services</span>
         </h2>
-        <p className="section-subtitle text-white ">
-          Dedicated to fostering innovation and supporting the entrepreneurial
-          journey.
+        <p className="section-subtitle text-base md:text-lg font-medium">
+          <span className="text-[#2563eb]">Dedicated</span>{" "}
+          <span className="text-[#2563eb]">to fostering innovation</span>{" "}
+          <span className="text-[#f59e42]">
+            and supporting the entrepreneurial journey.
+          </span>
         </p>
       </div>
 
