@@ -197,9 +197,9 @@ export function Header() {
             src="/images/logo.png"
             alt="IEM Research Foundation Logo"
             data-ai-hint="foundation logo"
-            width={240} // Increased width
-            height={70} // Increased height
-            className="h-16 md:h-19 w-auto object-contain" // Increased display size
+            width={280} // Increased width
+            height={85} // Increased height
+            className="h-20 md:h-20 w-auto object-contain" // Increased display size
             priority
           />
         </Link>
@@ -264,8 +264,8 @@ export function Header() {
                     alt="IEM Research Foundation Logo"
                     data-ai-hint="foundation logo"
                     width={140} // Slightly larger for mobile sheet
-                    height={40}
-                    className="h-10 w-auto object-contain"
+                    height={50}
+                    className="h-14 w-auto object-contain"
                   />
                 </Link>
                 <Button

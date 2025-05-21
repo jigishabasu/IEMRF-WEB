@@ -118,7 +118,7 @@ export function ContactSection() {
                   href="mailto:contact@iemrf.ai"
                   className="text-primary font-semibold hover:underline text-base"
                 >
-                  admin@iemresearch.com
+                  contact@iemresearch.com
                 </a>
               </div>
             </div>
