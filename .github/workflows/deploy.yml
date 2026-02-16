@@ -1,4 +1,4 @@
-name: Deploy Next.js App (pnpm)
+name: Deploy Next.js App
 
 on:
   push:
