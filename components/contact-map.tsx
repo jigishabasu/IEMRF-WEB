@@ -1,25 +1,19 @@
 "use client"
 
 import { useState } from "react"
-import { MapPin, Copy, Check } from "lucide-react"
+import { MapPin, Copy, Check, Navigation, Building2 } from "lucide-react"
 import { Button } from "@/components/ui/button"
 import { useToast } from "@/hooks/use-toast"
-
-const LOCATION_DATA = {
-  name: "IEM Research Foundation",
-  address: "Salt Lake City, Sector V, Kolkata, West Bengal 700091, India",
-  coordinates: "22.5726, 88.3639",
-  mapUrl:
-    "https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d3684.1234567890123!2d88.3639!3d22.5726!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x0%3A0x0!2zMjLCsDM0JzIxLjQiTiA4OMKwMjEnNTAuMCJF!5e0!3m2!1sen!2sin!4v1234567890123!5m2!1sen!2sin",
-}
+import { OFFICES } from "@/lib/offices"
 
 export function ContactMap() {
   const [copied, setCopied] = useState(false)
+  const [activeOffice, setActiveOffice] = useState(OFFICES[0])
   const { toast } = useToast()
 
   const handleCopyAddress = async () => {
     try {
-      await navigator.clipboard.writeText(LOCATION_DATA.address)
+      await navigator.clipboard.writeText(activeOffice.address)
       setCopied(true)
       toast({
         title: "Address copied!",
@@ -35,38 +29,78 @@ export function ContactMap() {
   }
 
   const handleDirections = () => {
-    const googleMapsUrl = `https://www.google.com/maps/dir/?api=1&destination=${encodeURIComponent(LOCATION_DATA.address)}`
+    const googleMapsUrl = `https://www.google.com/maps/search/?api=1&query=${encodeURIComponent(activeOffice.mapQuery)}`
     window.open(googleMapsUrl, "_blank")
   }
 
   return (
-    <div className="space-y-4">
-      <div className="flex items-center gap-2 mb-4">
-        <MapPin className="h-5 w-5 text-blue-700" />
-        <h3 className="text-lg font-semibold text-gray-900">Our Location</h3>
+    <div className="space-y-6">
+      <div className="flex items-center gap-2 mb-2">
+        <Building2 className="h-5 w-5 text-blue-700" />
+        <h3 className="text-lg font-semibold text-gray-900">Our Offices</h3>
+      </div>
+
+      {/* Office Selection List */}
+      <div className="grid gap-3 sm:grid-cols-1 md:grid-cols-1">
+        {OFFICES.map((office) => (
+          <button
+            key={office.id}
+            onClick={() => setActiveOffice(office)}
+            className={`text-left p-4 rounded-xl border transition-all ${
+              activeOffice.id === office.id
+                ? "border-blue-500 bg-blue-50/50 shadow-sm ring-1 ring-blue-500"
+                : "border-gray-200 bg-white hover:border-gray-300 hover:bg-gray-50"
+            }`}
+          >
+            <div className="font-semibold text-gray-900 flex items-center justify-between">
+              {office.title}
+              {activeOffice.id === office.id && (
+                <div className="h-2 w-2 rounded-full bg-blue-600 animate-pulse" />
+              )}
+            </div>
+            <div className="text-sm font-medium text-blue-900 mt-1">{office.name}</div>
+            <div className="text-sm text-gray-600 mt-1.5 leading-relaxed bg-transparent">{office.address}</div>
+          </button>
+        ))}
+      </div>
+
+      <div className="flex items-center gap-2 mt-4 pt-2">
+        <MapPin className="h-5 w-5 text-emerald-600" />
+        <h3 className="text-lg font-semibold text-gray-900">Map View</h3>
       </div>
 
       {/* Interactive Map */}
-      <div className="relative overflow-hidden rounded-lg border border-gray-200 bg-gray-100">
+      <div 
+        className="relative overflow-hidden rounded-xl border border-gray-200 bg-gray-100 shadow-sm group cursor-pointer"
+        onClick={handleDirections}
+      >
+        <div className="absolute inset-0 bg-black/5 opacity-0 group-hover:opacity-100 transition-opacity flex items-center justify-center pointer-events-none z-10">
+          <div className="bg-white px-4 py-2 rounded-full shadow-lg font-medium text-blue-700 flex items-center gap-2">
+            <Navigation className="h-4 w-4" /> Open in Google Maps
+          </div>
+        </div>
+        
         <iframe
-          src={LOCATION_DATA.mapUrl}
+          src={`https://maps.google.com/maps?q=${encodeURIComponent(activeOffice.mapQuery)}&output=embed`}
           width="100%"
-          height="300"
+          height="350"
           style={{ border: 0 }}
           allowFullScreen
           loading="lazy"
           referrerPolicy="no-referrer-when-downgrade"
-          title="IEM Research Foundation Location"
-          className="w-full"
+          title={`${activeOffice.title} Location`}
+          className="w-full pointer-events-none"
         />
       </div>
 
-      {/* Address Information */}
-      <div className="rounded-lg border border-gray-200 bg-white p-4">
-        <div className="space-y-3">
-          <div>
-            <h4 className="font-medium text-gray-900">{LOCATION_DATA.name}</h4>
-            <p className="text-sm text-gray-600 mt-1">{LOCATION_DATA.address}</p>
+      {/* Address Information & Actions */}
+      <div className="rounded-lg border border-gray-200 bg-white p-4 shadow-sm">
+        <div className="flex flex-wrap items-center justify-between gap-4">
+          <div className="flex-1 min-w-[200px]">
+            <h4 className="font-medium text-gray-900 flex items-center gap-2">
+              <MapPin className="h-4 w-4 text-blue-600" /> Current Selection
+            </h4>
+            <p className="text-sm text-gray-600 mt-1 font-medium">{activeOffice.title}</p>
           </div>
 
           <div className="flex flex-wrap gap-2">
@@ -81,32 +115,15 @@ export function ContactMap() {
             </Button>
 
             <Button
-              variant="outline"
               size="sm"
               onClick={handleDirections}
-              className="flex items-center gap-2 bg-transparent"
+              className="flex items-center gap-2 bg-blue-600 hover:bg-blue-700 text-white"
             >
-              <MapPin className="h-4 w-4" />
+              <Navigation className="h-4 w-4" />
               Get Directions
             </Button>
           </div>
-
-          <div className="text-xs text-gray-500">
-            <p>Coordinates: {LOCATION_DATA.coordinates}</p>
-            <p className="mt-1">Click "Get Directions" to open in Google Maps</p>
-          </div>
         </div>
-      </div>
-
-      {/* Additional Location Info */}
-      <div className="rounded-lg bg-blue-50 p-4">
-        <h4 className="font-medium text-blue-900 mb-2">Visiting Information</h4>
-        <ul className="text-sm text-blue-800 space-y-1">
-          <li>• Located in the heart of Salt Lake City, Sector V</li>
-          <li>• Easily accessible by metro and public transport</li>
-          <li>• Visitor parking available on campus</li>
-          <li>• Please schedule appointments in advance</li>
-        </ul>
       </div>
     </div>
   )

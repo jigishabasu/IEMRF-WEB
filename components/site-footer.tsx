@@ -27,10 +27,9 @@ export function SiteFooter() {
           </p>
         </div>
 
-        {/* Footer Content Grid */}
-        <div className="flex flex-col md:flex-row gap-12 md:gap-16 mb-8">
+        <div className="grid grid-cols-1 lg:grid-cols-12 gap-12 lg:gap-16 mb-8 text-left">
           {/* Explore section */}
-          <div className="flex-1">
+          <div className="lg:col-span-2">
             <h4 className="text-white font-semibold text-lg mb-6">Explore</h4>
             <ul className="space-y-4 text-sm">
               <li>
@@ -53,11 +52,47 @@ export function SiteFooter() {
                   Mentorship
                 </Link>
               </li>
+              <li>
+                <Link href="/internship" className="text-gray-300 hover:text-white transition-colors duration-200 block">
+                  Internships
+                </Link>
+              </li>
+              <li>
+                <Link href="/solutions" className="text-gray-300 hover:text-white transition-colors duration-200 block">
+                  IEM Solutions
+                </Link>
+              </li>
+              <li>
+                <Link href="/news" className="text-gray-300 hover:text-white transition-colors duration-200 block">
+                  News
+                </Link>
+              </li>
             </ul>
           </div>
 
+          {/* Offices section */}
+          <div className="lg:col-span-7">
+            <h4 className="text-white font-semibold text-lg mb-6 text-center">Our Offices</h4>
+            <div className="space-y-6 text-sm">
+              <a href="https://maps.google.com/?q=IEM+Research+Foundation+120+Webel+SDF+Building+Sector-V+Kolkata" target="_blank" rel="noopener noreferrer" className="block text-gray-300 hover:text-white transition-colors">
+                <strong className="block text-white font-medium mb-1 border-l-2 border-emerald-500 pl-2">Registered Office</strong>
+                <span className="block pl-2.5 max-w-2xl leading-relaxed">IEM Research Foundation (IEMRF), Ground Floor, 120 Webel SDF Building, Sector-V, Kolkata, Salt lake Electronic Complex, Bidhannagar, North 24 Parganas, West Bengal, 700091</span>
+              </a>
+              
+              <a href="https://maps.google.com/?q=Software+Technology+Park+of+India+Sector+V+Kolkata" target="_blank" rel="noopener noreferrer" className="block text-gray-300 hover:text-white transition-colors">
+                <strong className="block text-white font-medium mb-1 border-l-2 border-blue-500 pl-2">IEMRF Experience Centre</strong>
+                <span className="block pl-2.5 max-w-2xl leading-relaxed">Software Technology Park of India (STPI), 5th floor, Plot - 5/1, Block- DP, Sector-V, Salt lake city, Kolkata - 700091, West Bengal, India</span>
+              </a>
+
+              <a href="https://maps.google.com/?q=IIT+Kharagpur+Research+Park+Newtown+Kolkata" target="_blank" rel="noopener noreferrer" className="block text-gray-300 hover:text-white transition-colors">
+                <strong className="block text-white font-medium mb-1 border-l-2 border-purple-500 pl-2">IIT IEMRF DeepTech CoE</strong>
+                <span className="block pl-2.5 max-w-2xl leading-relaxed">IIT Kharagpur Research Park, 2nd floor, room no 301, 302, plot no: IIIB-12, Category Bulk Land, Action Area-III, Newtown, Kolkata - 700160</span>
+              </a>
+            </div>
+          </div>
+
           {/* Contact section */}
-          <div className="flex-1">
+          <div className="lg:col-span-3">
             <h4 className="text-white font-semibold text-lg mb-6">Contact</h4>
             <p className="text-sm leading-6 text-gray-300 mb-6">
               Have an idea or want to collaborate? We'd love to hear from you.

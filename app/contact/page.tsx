@@ -26,11 +26,6 @@ export default function ContactPage() {
                 <p className="mt-2 text-sm text-gray-600">
                   We welcome innovators, mentors, and collaborators. Share a brief overview, and we'll follow up.
                 </p>
-                <div className="mt-4 rounded border bg-white p-4 text-sm text-gray-600">
-                  <div className="font-medium text-gray-900">IEM Research Foundation</div>
-                  <div>Kolkata, India</div>
-                  <div className="mt-2">Hours: Mon–Fri, 10:00–18:00 IST</div>
-                </div>
               </div>
 
               <ContactMap />

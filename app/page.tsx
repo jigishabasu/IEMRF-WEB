@@ -7,10 +7,12 @@ import { programs, partners } from "@/lib/data"
 import ImpactCards from "@/components/impact-cards"
 import ScrollingBanner from "@/components/scrolling-banner"
 import PartnersMarquee from "@/components/partners-marquee"
+import PosterPopup from "@/components/poster-popup"
 
 export default function HomePage() {
   return (
     <main>
+      <PosterPopup />
       <SiteHeader />
       <DynamicHero />
       <ScrollingBanner

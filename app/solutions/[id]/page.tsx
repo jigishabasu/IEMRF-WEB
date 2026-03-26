@@ -19,52 +19,51 @@ import {
   CarouselPrevious,
   type CarouselApi
 } from "@/components/ui/carousel"
+import { Volume2, VolumeX } from "lucide-react"
 
-function VideoSlide({ src, isActive, onEnded }: { src: string; isActive: boolean; onEnded: () => void }) {
+function VideoSlide({ src, isActive, isVisible, isMuted, onEnded }: { src: string; isActive: boolean; isVisible: boolean; isMuted: boolean; onEnded: () => void }) {
   const videoRef = useRef<HTMLVideoElement>(null)
 
   useEffect(() => {
     const video = videoRef.current
     if (!video) return
 
-    video.defaultMuted = true
-    video.muted = true
+    video.muted = isMuted
 
-    if (isActive) {
-      video.currentTime = 0
-      const playPromise = video.play()
-      if (playPromise !== undefined) {
-        playPromise.catch(() => {})
+    if (isActive && isVisible) {
+      if (video.currentTime === 0 || video.paused) {
+        const playPromise = video.play()
+        if (playPromise !== undefined) {
+          playPromise.catch(() => {})
+        }
       }
     } else {
       video.pause()
     }
-  }, [isActive])
+  }, [isActive, isVisible, isMuted])
 
   useEffect(() => {
-    if (!isActive) return
+    if (!isActive || !isVisible) return
     const interval = setInterval(() => {
       if (videoRef.current && videoRef.current.ended) {
         onEnded()
       }
     }, 500)
     return () => clearInterval(interval)
-  }, [isActive, onEnded])
+  }, [isActive, isVisible, onEnded])
 
   return (
     <video
       ref={videoRef}
       src={src}
       className="w-full h-full object-contain"
-      muted
+      muted={isMuted}
       playsInline
-      autoPlay={isActive}
       preload="auto"
       onEnded={onEnded}
     />
   )
 }
-
 
 type Props = {
   params: { id: string }
@@ -75,6 +74,45 @@ export default function SolutionDetailPage({ params }: Props) {
   const [api, setApi] = useState<CarouselApi>()
   const [videoApi, setVideoApi] = useState<CarouselApi>()
   const [currentVideoIndex, setCurrentVideoIndex] = useState(0)
+  
+  const [isVisible, setIsVisible] = useState(true)
+  const [isMuted, setIsMuted] = useState(true)
+  const [audioError, setAudioError] = useState(false)
+  const containerRef = useRef<HTMLDivElement>(null)
+  const audioRef = useRef<HTMLAudioElement>(null)
+
+  // Scroll visibility observer
+  useEffect(() => {
+    const node = containerRef.current
+    if (!node) return
+    
+    const observer = new IntersectionObserver(([entry]) => {
+      setIsVisible(entry.isIntersecting)
+    }, { threshold: 0.3 })
+
+    observer.observe(node)
+    return () => observer.disconnect()
+  }, [])
+
+  // Audio playback syncing
+  useEffect(() => {
+    if (!audioRef.current || isMuted) {
+      if (audioRef.current) audioRef.current.pause()
+      return
+    }
+    
+    if (isVisible) {
+      const playPromise = audioRef.current.play()
+      if (playPromise !== undefined) {
+        playPromise.catch((e) => {
+          setAudioError(true)
+          setIsMuted(true)
+        })
+      }
+    } else {
+      audioRef.current.pause()
+    }
+  }, [isVisible, isMuted])
 
   // Horizontal Gallery AutoPlay
   useEffect(() => {
@@ -134,31 +172,47 @@ export default function SolutionDetailPage({ params }: Props) {
         <div className="mx-auto max-w-7xl px-4 py-16">
           <div className="grid gap-12 lg:grid-cols-12 md:items-center lg:items-stretch">
             {/* Media Box (Vertical Videos or Image) */}
-            <div className="relative w-full overflow-hidden rounded-xl bg-black h-64 md:h-80 lg:h-auto lg:h-full lg:col-span-7 shadow-2xl border border-white/10">
+            <div ref={containerRef} className="relative w-full overflow-hidden rounded-xl bg-black h-64 md:h-80 lg:h-auto lg:h-full lg:col-span-7 shadow-2xl border border-white/10 group">
+              {/* Optional Background Music Track */}
+              <audio ref={audioRef} src="/meetsync-music.mp3" loop />
+              
               {solution.videos && solution.videos.length > 0 ? (
-                <Carousel
-                  setApi={setVideoApi}
-                  orientation="vertical"
-                  opts={{
-                    loop: true,
-                    align: "start"
-                  }}
-                  className="w-full h-full absolute inset-0"
-                >
-                  <CarouselContent className="h-full -mt-0">
-                    {solution.videos.map((video, idx) => (
-                      <CarouselItem key={idx} className="h-full min-h-full basis-[100%] pt-0 flex items-center justify-center bg-black">
-                        <VideoSlide
-                          src={video}
-                          isActive={currentVideoIndex === idx}
-                          onEnded={() => {
-                            videoApi?.scrollNext()
-                          }}
-                        />
-                      </CarouselItem>
-                    ))}
-                  </CarouselContent>
-                </Carousel>
+                <>
+                  <Carousel
+                    setApi={setVideoApi}
+                    orientation="vertical"
+                    opts={{
+                      loop: true,
+                      align: "start"
+                    }}
+                    className="w-full h-full absolute inset-0"
+                  >
+                    <CarouselContent className="h-full -mt-0">
+                      {solution.videos.map((video, idx) => (
+                        <CarouselItem key={idx} className="h-full min-h-full basis-[100%] pt-0 flex items-center justify-center bg-black">
+                          <VideoSlide
+                            src={video}
+                            isActive={currentVideoIndex === idx}
+                            isVisible={isVisible}
+                            isMuted={isMuted}
+                            onEnded={() => {
+                              videoApi?.scrollNext()
+                            }}
+                          />
+                        </CarouselItem>
+                      ))}
+                    </CarouselContent>
+                  </Carousel>
+
+                  {/* Audio Controls Overlay */}
+                  <button 
+                    onClick={() => setIsMuted(!isMuted)} 
+                    className="absolute bottom-4 right-4 bg-black/60 hover:bg-black/80 text-white p-3 rounded-full backdrop-blur-md transition-all z-10 opacity-0 group-hover:opacity-100 focus:opacity-100"
+                    aria-label={isMuted ? "Unmute" : "Mute"}
+                  >
+                    {isMuted ? <VolumeX className="w-5 h-5" /> : <Volume2 className="w-5 h-5" />}
+                  </button>
+                </>
               ) : solution.image ? (
                 <Image
                   src={Array.isArray(solution.image) ? solution.image[0] : solution.image}
