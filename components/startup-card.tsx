@@ -30,9 +30,9 @@ type Props = {
     Vision: string
     goal: string
     productOverview: string
-    products?: string[]
+    products?: (string | {title: string, subtitle?: string, description: string})[]
     deliverables?: string[]
-    mentor: string | string[]
+    mentor?: string | string[]
     lead: string | string[]
     techSupport?: string | string[]
     teamMembers: string[]
@@ -204,10 +204,10 @@ export function StartupCard({ startup }: Props) {
         {resolvedMentor ? (
           <div className="absolute top-3 left-3 z-20 bg-white/90 backdrop-blur px-2 py-1 rounded-md shadow-sm flex items-center gap-2">
             <Avatar className="h-6 w-6">
-              <AvatarImage src={resolvedMentor.image} alt={resolvedMentor.name} />
-              <AvatarFallback>{resolvedMentor.name.split(" ").map((p) => p[0]).slice(0,2).join("")}</AvatarFallback>
+              <AvatarImage src={resolvedMentor?.image} alt={resolvedMentor?.name || "Mentor"} />
+              <AvatarFallback>{(resolvedMentor?.name || "M").split(" ").map((p) => p[0]).slice(0,2).join("")}</AvatarFallback>
             </Avatar>
-            <span className="text-xs text-gray-800">{resolvedMentor.name}</span>
+            <span className="text-xs text-gray-800">{resolvedMentor?.name || "Mentor"}</span>
           </div>
         ) : null}
       </div>
@@ -296,7 +296,7 @@ export function StartupCard({ startup }: Props) {
             <div className="flex items-center gap-2 text-xs">
               <span className="font-semibold text-orange-700">Mentor:</span>
               <span className="text-gray-600 truncate">
-                {Array.isArray(startup.mentor) ? startup.mentor.join(", ") : startup.mentor}
+                {Array.isArray(startup.mentor) ? (startup.mentor as string[]).join(", ") : startup.mentor}
               </span>
             </div>
           )}
@@ -304,7 +304,7 @@ export function StartupCard({ startup }: Props) {
             <div className="flex items-center gap-2 text-xs">
               <span className="font-semibold text-orange-700">Lead:</span>
               <span className="text-gray-600 truncate">
-                {Array.isArray(startup.lead) ? startup.lead.join(", ") : startup.lead}
+                {Array.isArray(startup.lead) ? (startup.lead as string[]).join(", ") : startup.lead}
               </span>
             </div>
           )}
@@ -312,7 +312,7 @@ export function StartupCard({ startup }: Props) {
             <div className="flex items-start gap-2 text-xs">
               <span className="font-semibold text-orange-700 flex-shrink-0">Tech Support & Facilitator:</span>
               <span className="text-gray-600">
-                {Array.isArray(startup.techSupport) ? startup.techSupport.join(", ") : startup.techSupport}
+                {Array.isArray(startup.techSupport) ? (startup.techSupport as string[]).join(", ") : startup.techSupport}
               </span>
             </div>
           )}
@@ -329,7 +329,7 @@ export function StartupCard({ startup }: Props) {
                 className={cn(
                   "h-full rounded-full bg-gradient-to-r from-blue-500 to-blue-600 transition-all duration-1000",
                 )}
-                style={{ width: `${Math.max(0, Math.min(100, startup.progress))}%` }}
+                style={{ width: `${Math.max(0, Math.min(100, startup.progress || 0))}%` }}
                 aria-hidden="true"
               />
             </div>

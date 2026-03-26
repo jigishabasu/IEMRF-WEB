@@ -9,14 +9,14 @@ export interface Startup {
   Vision: string
   goal: string
   productOverview: string
-  products?: string[] // List of products/deliverables
+  products?: (string | {title: string, subtitle?: string, description: string})[] // List of products/deliverables
   deliverables?: string[] // List of deliverables
   mentor: string | string[]
   lead: string | string[]
   techSupport?: string | string[]
   teamMembers: string[]
   tags: string[]
-  //progress?: number // 0-100 for ongoing
+  progress?: number // 0-100 for ongoing
   demoUrl?: string // for established
   videoUrl?: string
   posterUrl?: string
@@ -130,6 +130,7 @@ export const startups: Startup[] = [
     displayMedia: ["/startups/3D-Printing1.png", "/startups/3D-Printing2.png", "/startups/3D-Printing3.png"],
     detailsPath: "/startups/RimJhim_3d Printer.pptx",
     logo: "/startups/3d-printing-logo.png",
+    updatedAt: new Date().toISOString(),
   },
   {
     id: "flavour-garden",

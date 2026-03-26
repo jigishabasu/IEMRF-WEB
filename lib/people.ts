@@ -10,8 +10,8 @@ function normalize(name: string) {
     .trim()
 }
 
-export function findPersonByName(name?: unknown) {
-  if (typeof name !== "string" || !name.trim()) return undefined
+export function findPersonByName(name?: string) {
+  if (!name || !name.trim()) return undefined
   const key = normalize(name)
   const all = [
     ...leadershipTeam.map((p) => ({ id: p.id, name: p.name, image: p.image })),

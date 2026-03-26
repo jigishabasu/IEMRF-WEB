@@ -18,16 +18,21 @@ type Startup = {
   Vision: string
   goal: string
   productOverview: string
-  products?: string[]
+  products?: (string | {title: string, subtitle?: string, description: string})[]
   deliverables?: string[]
-  guide: string | string[]
+  guide?: string | string[]
+  mentor?: string | string[]
   lead: string | string[]
+  techSupport?: string | string[]
   teamMembers: string[]
   tags: string[]
   progress?: number
   demoUrl?: string
   videoUrl?: string
   posterUrl?: string
+  displayMedia?: string[]
+  detailsPath?: string
+  logo?: string | string[]
   updatedAt: string
 }
 
@@ -46,7 +51,7 @@ export default function StartupsContent() {
     const q = query.trim().toLowerCase()
     return data.startups.filter((s) => {
       const passesTab = tab === "all" ? true : s.status === tab
-      const hay = [s.name, s.overview, s.Vision, s.goal, s.productOverview, s.guide, s.lead, ...(s.tags || [])]
+      const hay = [s.name, s.overview, s.Vision, s.goal, s.productOverview, s.guide || "", s.mentor || "", s.lead, ...(s.tags || [])]
         .join(" ")
         .toLowerCase()
       return passesTab && (q.length === 0 || hay.includes(q))
