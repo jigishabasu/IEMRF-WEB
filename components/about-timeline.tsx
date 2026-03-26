@@ -25,7 +25,8 @@ const milestones = [
 
 export function AboutTimeline() { 
   return (
-    <AnimatedSection as ="section" className="mx-auto max-w-6xl px-4">
+    <section className="mx-auto max-w-6xl px-4">
+      <AnimatedSection>
       <div className="mb-4">
         <h2 className="text-pretty text-2xl font-semibold text-foreground">Our Journey</h2>
       </div>
@@ -44,5 +45,6 @@ export function AboutTimeline() {
         ))}
       </ol>
     </AnimatedSection>
+    </section>
   )
 }

@@ -10,7 +10,8 @@ export function AboutMetrics() {
     { label: "Startups", value: 2, accent: "text-gray-900" },
   ]
   return (
-    <AnimatedSection as="section" className="mx-auto max-w-6xl px-4">
+    <section className="mx-auto max-w-6xl px-4">
+      <AnimatedSection>
       <div className="grid grid-cols-1 gap-4 sm:grid-cols-3">
         {items.map((i) => (
           <div key={i.label} className="rounded-lg border bg-background p-6 text-center shadow-sm">
@@ -23,5 +24,6 @@ export function AboutMetrics() {
         ))}
       </div>
     </AnimatedSection>
+    </section>
   )
 }

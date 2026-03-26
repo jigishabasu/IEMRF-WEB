@@ -13,28 +13,37 @@ import {
   DialogTrigger,
 } from "@/components/ui/dialog"
 import { useState, useEffect, useRef } from "react"
-import { Play, ExternalLink, Users } from "lucide-react"
+import { Play, ExternalLink, Users, Eye } from "lucide-react"
 import { Avatar, AvatarFallback, AvatarImage } from "@/components/ui/avatar"
 import DownloadButton from "@/components/download-button"
 import { getProjectDownloadUrl } from "@/lib/downloads"
 import { findPersonByName } from "@/lib/people"
+import Link from "next/link"
 
 type Props = {
   startup: {
     id: string
     name: string
     status: "ongoing" | "established"
-    ideaVision: string
+    tagline?: string
+    overview: string
+    Vision: string
     goal: string
     productOverview: string
-    guide: string
-    lead: string
+    products?: (string | {title: string, subtitle?: string, description: string})[]
+    deliverables?: string[]
+    mentor?: string | string[]
+    lead: string | string[]
+    techSupport?: string | string[]
     teamMembers: string[]
     tags: string[]
     progress?: number
     demoUrl?: string
     videoUrl?: string
     posterUrl?: string
+    displayMedia?: string[]
+    detailsPath?: string
+    logo?: string | string[]
     updatedAt: string
   }
 }
@@ -43,12 +52,14 @@ export function StartupCard({ startup }: Props) {
   const isOngoing = startup.status === "ongoing"
   const statusColor = isOngoing ? "bg-blue-600 text-white" : "bg-emerald-600 text-white"
   const borderColor = isOngoing ? "border-blue-600" : "border-emerald-600"
-  const resolvedGuide = findPersonByName(startup.guide)
-  const resolvedLead = findPersonByName(startup.lead)
+  const resolvedMentor = findPersonByName(Array.isArray(startup.mentor) ? startup.mentor[0] : startup.mentor)
+  const resolvedLead = findPersonByName(Array.isArray(startup.lead) ? startup.lead[0] : startup.lead)
 
   const [imageIndex, setImageIndex] = useState(0)
   const [isHovered, setIsHovered] = useState(false)
   const [displayIndex, setDisplayIndex] = useState(0)
+  const [logoIndex, setLogoIndex] = useState(0)
+  const [logoAnimated, setLogoAnimated] = useState(false)
 
   const dynamicImages = [
     `/startups/${startup.id}.jpg`,
@@ -57,6 +68,7 @@ export function StartupCard({ startup }: Props) {
   ]
 
   const displayMedia = startup.displayMedia || []
+  const logos = Array.isArray(startup.logo) ? startup.logo : startup.logo ? [startup.logo] : []
 
   const videoRef = useRef<HTMLVideoElement | null>(null)
 
@@ -91,30 +103,45 @@ export function StartupCard({ startup }: Props) {
     return () => clearInterval(interval)
   }, [displayMedia])
 
+  // Cycle through logos if multiple
+  useEffect(() => {
+    if (logos.length <= 1) return
+    const interval = setInterval(() => {
+      setLogoIndex((i) => (i + 1) % logos.length)
+    }, 2000) // Change logo every 2 seconds
+    return () => clearInterval(interval)
+  }, [logos.length])
+
+  // Animate logo on load
+  useEffect(() => {
+    setLogoAnimated(true)
+  }, [])
+
   return (
-    <Card
-      className={cn(
-        "h-full transition-all duration-300 hover:shadow-xl hover:-translate-y-1 group overflow-hidden",
-        "border-2",
-        borderColor,
-      )}
-      onMouseEnter={() => setIsHovered(true)}
-      onMouseLeave={() => {
-        setIsHovered(false)
-        setImageIndex(0)
-      }}
-    >
+    <Link href={`/startups/${startup.id}`}>
+      <Card
+        className={cn(
+          "h-full transition-all duration-300 hover:shadow-xl hover:-translate-y-1 group overflow-hidden cursor-pointer",
+          "border-2",
+          borderColor,
+        )}
+        onMouseEnter={() => setIsHovered(true)}
+        onMouseLeave={() => {
+          setIsHovered(false)
+          setImageIndex(0)
+        }}
+      >
       <div className="relative h-48 overflow-hidden">
-        <div className="absolute inset-0 bg-gradient-to-br from-blue-500/20 via-transparent to-emerald-500/20 opacity-0 group-hover:opacity-100 transition-opacity duration-500 z-10" />
+        <div className="absolute inset-0 bg-gradient-to-br from-blue-500/20 via-transparent to-emerald-500/20 opacity-0 group-hover:opacity-100 transition-opacity duration-500 z-10 pointer-events-none" />
 
         {displayMedia && displayMedia.length > 0 ? (
-          displayMedia.map((src, idx) => (
+          displayMedia.map((src: string, idx) => (
             <img
               key={src}
               src={src}
               alt={`${startup.name} motion ${idx + 1}`}
               className={cn(
-                "absolute inset-0 h-full w-full object-cover transition-opacity duration-700",
+                "absolute inset-0 h-full w-full object-scale-down transition-opacity duration-700",
                 idx === displayIndex ? "opacity-100 z-10" : "opacity-0 z-0",
               )}
             />
@@ -123,7 +150,7 @@ export function StartupCard({ startup }: Props) {
           <video
             ref={videoRef}
             poster={startup.posterUrl || dynamicImages[0]}
-            className="absolute inset-0 h-full w-full object-cover transition-opacity duration-500"
+            className="absolute inset-0 h-full w-full object-scale-down transition-opacity duration-500"
             muted
             playsInline
             loop
@@ -140,8 +167,8 @@ export function StartupCard({ startup }: Props) {
               src={img || "/placeholder.svg"}
               alt={`${startup.name} ${idx === 0 ? "main" : idx === 1 ? "demo" : "team"} image`}
               className={cn(
-                "absolute inset-0 h-full w-full object-cover transition-all duration-700",
-                "group-hover:scale-110",
+                "absolute inset-0 h-full w-full object-scale-down transition-all duration-700",
+                "group-hover:scale-105",
                 idx === imageIndex ? "opacity-100" : "opacity-0",
               )}
               onError={(e) => {
@@ -174,19 +201,35 @@ export function StartupCard({ startup }: Props) {
             {isOngoing ? "Ongoing" : "Established"}
           </Badge>
         </div>
-        {resolvedGuide ? (
+        {resolvedMentor ? (
           <div className="absolute top-3 left-3 z-20 bg-white/90 backdrop-blur px-2 py-1 rounded-md shadow-sm flex items-center gap-2">
             <Avatar className="h-6 w-6">
-              <AvatarImage src={resolvedGuide.image} alt={resolvedGuide.name} />
-              <AvatarFallback>{resolvedGuide.name.split(" ").map((p) => p[0]).slice(0,2).join("")}</AvatarFallback>
+              <AvatarImage src={resolvedMentor?.image} alt={resolvedMentor?.name || "Mentor"} />
+              <AvatarFallback>{(resolvedMentor?.name || "M").split(" ").map((p) => p[0]).slice(0,2).join("")}</AvatarFallback>
             </Avatar>
-            <span className="text-xs text-gray-800">{resolvedGuide.name}</span>
+            <span className="text-xs text-gray-800">{resolvedMentor?.name || "Mentor"}</span>
           </div>
         ) : null}
       </div>
 
       <CardHeader className="space-y-3 pb-3">
-        <CardTitle className="text-pretty group-hover:text-blue-700 transition-colors">{startup.name}</CardTitle>
+        <div className="flex items-center gap-3">
+          {logos.length > 0 && (
+            <img
+              src={logos[logoIndex]}
+              alt={`${startup.name} logo`}
+              className={cn(
+                "object-contain rounded-lg shadow-md bg-white p-2 flex-shrink-0 transition-opacity duration-500",
+                logoAnimated && startup.id === "chrysalis-smart-souvenir-series" ? 'animate-logo-reveal' : '',
+                "w-20 h-20"
+              )}
+              onError={(e) => {
+                e.currentTarget.style.display = 'none'
+              }}
+            />
+          )}
+          <CardTitle className="text-pretty group-hover:text-blue-700 transition-colors flex-1">{startup.name}</CardTitle>
+        </div>
         <div className="flex flex-wrap gap-2">
           {startup.tags.slice(0, 4).map((tag) => (
             <Badge
@@ -211,41 +254,82 @@ export function StartupCard({ startup }: Props) {
       </CardHeader>
 
       <CardContent className="space-y-4 pt-0">
-        <div className="space-y-3">
-          <p className="text-sm text-muted-foreground line-clamp-2">
-            <span className="font-medium text-foreground">Vision:</span> {startup.ideaVision}
-          </p>
-          <p className="text-sm text-muted-foreground line-clamp-2">
-            <span className="font-medium text-foreground">Goal:</span> {startup.goal}
-          </p>
-          <p className="text-sm text-muted-foreground line-clamp-3">
-            <span className="font-medium text-foreground">Product:</span> {startup.productOverview}
-          </p>
+        {/* Key Information Cards */}
+        <div className="space-y-3 bg-gradient-to-b from-blue-50/50 to-transparent p-4 rounded-lg border border-blue-100/30">
+          {/* Vision */}
+          <div className="flex gap-3">
+            <div className="flex-shrink-0 flex h-7 w-7 items-center justify-center rounded bg-blue-100 text-blue-700 text-xs font-bold">
+              👁
+            </div>
+            <div className="min-w-0 flex-1">
+              <p className="text-xs font-semibold text-blue-700 mb-1">Vision</p>
+              <p className="text-xs text-gray-600 line-clamp-2">{startup.Vision}</p>
+            </div>
+          </div>
+
+          {/* Goal */}
+          <div className="flex gap-3">
+            <div className="flex-shrink-0 flex h-7 w-7 items-center justify-center rounded bg-emerald-100 text-emerald-700 text-xs font-bold">
+              🎯
+            </div>
+            <div className="min-w-0 flex-1">
+              <p className="text-xs font-semibold text-emerald-700 mb-1">Goal</p>
+              <p className="text-xs text-gray-600 line-clamp-2">{startup.goal}</p>
+            </div>
+          </div>
+
+          {/* Product */}
+          <div className="flex gap-3">
+            <div className="flex-shrink-0 flex h-7 w-7 items-center justify-center rounded bg-purple-100 text-purple-700 text-xs font-bold">
+              🔷
+            </div>
+            <div className="min-w-0 flex-1">
+              <p className="text-xs font-semibold text-purple-700 mb-1">Product</p>
+              <p className="text-xs text-gray-600 line-clamp-2">{startup.productOverview}</p>
+            </div>
+          </div>
         </div>
 
-        <div className="grid grid-cols-1 gap-2 text-sm">
-          <div className="flex items-center gap-2">
-            <span className="font-medium text-foreground min-w-0">Guide:</span>
-            <span className="text-muted-foreground truncate">{resolvedGuide?.name || startup.guide}</span>
-          </div>
-          <div className="flex items-center gap-2">
-            <span className="font-medium text-foreground min-w-0">Lead:</span>
-            <span className="text-muted-foreground truncate">{resolvedLead?.name || startup.lead}</span>
-          </div>
+        {/* Team & Guide Info */}
+        <div className="bg-gradient-to-r from-orange-50/50 to-transparent p-3 rounded-lg border border-orange-100/30 space-y-2">
+          {startup.mentor && (
+            <div className="flex items-center gap-2 text-xs">
+              <span className="font-semibold text-orange-700">Mentor:</span>
+              <span className="text-gray-600 truncate">
+                {Array.isArray(startup.mentor) ? (startup.mentor as string[]).join(", ") : startup.mentor}
+              </span>
+            </div>
+          )}
+          {startup.lead && (
+            <div className="flex items-center gap-2 text-xs">
+              <span className="font-semibold text-orange-700">Lead:</span>
+              <span className="text-gray-600 truncate">
+                {Array.isArray(startup.lead) ? (startup.lead as string[]).join(", ") : startup.lead}
+              </span>
+            </div>
+          )}
+          {startup.techSupport && (
+            <div className="flex items-start gap-2 text-xs">
+              <span className="font-semibold text-orange-700 flex-shrink-0">Tech Support & Facilitator:</span>
+              <span className="text-gray-600">
+                {Array.isArray(startup.techSupport) ? (startup.techSupport as string[]).join(", ") : startup.techSupport}
+              </span>
+            </div>
+          )}
         </div>
 
         {isOngoing && typeof startup.progress === "number" && (
-          <div className="space-y-2" aria-label="Progress">
+          <div className="space-y-2 bg-blue-50 p-3 rounded-lg border border-blue-100" aria-label="Progress">
             <div className="flex items-center justify-between text-xs">
-              <span className="text-muted-foreground">Progress</span>
-              <span className="font-medium text-foreground">{startup.progress}%</span>
+              <span className="font-semibold text-blue-700">Progress</span>
+              <span className="font-bold text-blue-600">{startup.progress}%</span>
             </div>
-            <div className="h-2 w-full rounded-full bg-gray-200 overflow-hidden">
+            <div className="h-2 w-full rounded-full bg-blue-200 overflow-hidden">
               <div
                 className={cn(
                   "h-full rounded-full bg-gradient-to-r from-blue-500 to-blue-600 transition-all duration-1000",
                 )}
-                style={{ width: `${Math.max(0, Math.min(100, startup.progress))}%` }}
+                style={{ width: `${Math.max(0, Math.min(100, startup.progress || 0))}%` }}
                 aria-hidden="true"
               />
             </div>
@@ -261,11 +345,12 @@ export function StartupCard({ startup }: Props) {
                   <Button
                     variant="outline"
                     className={cn(
-                      "w-full flex items-center gap-2 transition-all duration-300",
+                      "w-full flex items-center gap-2 transition-all duration-300 text-xs",
                       isOngoing ? "border-blue-600 hover:bg-blue-50" : "border-emerald-600 hover:bg-emerald-50",
                     )}
+                    onClick={(e) => e.preventDefault()}
                   >
-                    <Play className="h-4 w-4" />
+                    <Play className="h-3 w-3" />
                     {isOngoing ? "Watch Preview" : "Watch Demo"}
                   </Button>
                 </DialogTrigger>
@@ -292,14 +377,15 @@ export function StartupCard({ startup }: Props) {
             )}
 
             {!isOngoing && startup.demoUrl && (
-              <Button asChild className="w-full bg-emerald-600 hover:bg-emerald-700 flex items-center gap-2">
+              <Button asChild className="w-full bg-emerald-600 hover:bg-emerald-700 flex items-center gap-2 text-xs">
                 <a
                   href={startup.demoUrl}
                   target="_blank"
                   rel="noopener noreferrer"
                   aria-label={`Open demo for ${startup.name}`}
+                  onClick={(e) => e.stopPropagation()}
                 >
-                  <ExternalLink className="h-4 w-4" />
+                  <ExternalLink className="h-3 w-3" />
                   View Free Demo
                 </a>
               </Button>
@@ -307,8 +393,17 @@ export function StartupCard({ startup }: Props) {
           </div>
         )}
 
-        <div className="grid grid-cols-1 gap-2 pt-2">
-          <DownloadButton href={startup.detailsPath || getProjectDownloadUrl("startup", startup.id)} />
+        {/* Download Button */}
+        <div className="grid grid-cols-1 gap-2">
+          <DownloadButton href={startup.detailsPath || getProjectDownloadUrl("startup", startup.id)} onClick={(e) => e?.stopPropagation()} />
+        </div>
+
+        {/* View Details - Prominent CTA */}
+        <div className="bg-gradient-to-r from-blue-600 to-blue-700 rounded-lg p-3 text-center hover:from-blue-700 hover:to-blue-800 transition-all duration-300 cursor-pointer group">
+          <div className="flex items-center justify-center gap-2 text-white">
+            <Eye className="h-4 w-4 group-hover:scale-110 transition-transform" />
+            <span className="text-sm font-semibold">View Full Details</span>
+          </div>
         </div>
 
         {/* Team members */}
@@ -332,5 +427,6 @@ export function StartupCard({ startup }: Props) {
         </div>
       </CardContent>
     </Card>
+    </Link>
   )
 }

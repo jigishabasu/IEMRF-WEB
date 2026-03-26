@@ -51,10 +51,12 @@ export default function EventDetailPage({ params, searchParams }: { params: { id
         </AnimatedSection>
 
         {isUpcoming && !event.registrationDisabled && (
-                  <AnimatedSection className="mt-12" id="register">
-                    <h2 className="text-lg font-semibold text-gray-900">Register for this event</h2>
-                    <EventRegisterForm />
-                  </AnimatedSection>
+                  <div className="mt-12" id="register">
+                    <AnimatedSection>
+                      <h2 className="text-lg font-semibold text-gray-900">Register for this event</h2>
+                      <EventRegisterForm />
+                    </AnimatedSection>
+                  </div>
                 )}
       </section>
       <SiteFooter />

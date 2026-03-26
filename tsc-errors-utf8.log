@@ -1,0 +1,10 @@
+﻿components/startups-content.tsx(166,32): error TS2741: Property 'mentor' is missing in type 'Startup' but required in type '{ id: string; name: string; status: "ongoing" | "established"; tagline?: string | undefined; overview: string; Vision: string; goal: string; productOverview: string; products?: string[] | undefined; ... 13 more ...; updatedAt: string; }'.
+lib/startups-data.ts(42,7): error TS2322: Type '{ title: string; subtitle: string; description: string; }' is not assignable to type 'string'.
+lib/startups-data.ts(48,7): error TS2322: Type '{ title: string; subtitle: string; description: string; }' is not assignable to type 'string'.
+lib/startups-data.ts(54,7): error TS2322: Type '{ title: string; subtitle: string; description: string; }' is not assignable to type 'string'.
+lib/startups-data.ts(60,7): error TS2322: Type '{ title: string; subtitle: string; description: string; }' is not assignable to type 'string'.
+lib/startups-data.ts(66,7): error TS2322: Type '{ title: string; subtitle: string; description: string; }' is not assignable to type 'string'.
+lib/startups-data.ts(111,3): error TS2741: Property 'updatedAt' is missing in type '{ id: string; name: string; status: "ongoing"; tagline: string; overview: string; Vision: string; goal: string; productOverview: string; products: string[]; deliverables: string[]; mentor: string; lead: string; ... 8 more ...; logo: string; }' but required in type 'Startup'.
+lib/startups-data.ts(144,7): error TS2322: Type '{ title: string; subtitle: string; description: string; }' is not assignable to type 'string'.
+lib/startups-data.ts(149,7): error TS2322: Type '{ title: string; subtitle: string; description: string; }' is not assignable to type 'string'.
+lib/startups-data.ts(154,7): error TS2322: Type '{ title: string; subtitle: string; description: string; }' is not assignable to type 'string'.

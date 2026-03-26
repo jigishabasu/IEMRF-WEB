@@ -3,12 +3,24 @@ export interface Solution {
   name: string
   description: string
   overview: string
-  image: string
+  image: string | string[]
   icon?: string
   category: string
   tags: string[]
   fullDescription?: string
   keyFeatures?: string[]
+  problemSolved?: string[]
+  problemConclusion?: string
+  coreModules?: {
+    name: string
+    features: string[]
+  }[]
+  powerful?: string[]
+  useCases?: string[]
+  impact?: string[]
+  pitch?: string
+  videos?: string[]
+  gallery?: string[]
   guide?: string
   detailsPath?: string
   cta?: string
@@ -79,5 +91,114 @@ export const solutions: Solution[] = [
     ],
     guide: "Sudip Kumar Palit",
     detailsPath: "/startups/Sudip Kumar Palit_arbitrader.pptx",
+  },
+
+  {
+    id: "room-booking-system",
+    name: "IEM MeetSync",
+    description: "Smart, conflict-free conference room booking for organizations—zero overlaps, instant reservations, and real-time availability across all shared spaces.",
+    overview: "IEM MeetSync is an intelligent workspace management platform designed to eliminate scheduling conflicts, streamline meeting coordination, and deliver transparent room availability across departments. Built for internal office environments, it provides instant reservations, automated ticketing, and real-time tracking to make shared space management effortless.",
+    image: ["/MeetSync/homepage-dark.png",
+      "/MeetSync/month-view.png",
+      "/MeetSync/day-view.png",
+      "/MeetSync/week-view.png",
+      "/MeetSync/book-form.png",
+      "/MeetSync/quick-booking.png",
+      "/MeetSync/my-bookings.png",
+      "/MeetSync/admin-dashboard.png",
+      "/MeetSync/admin-analytics.png",
+      "/MeetSync/room-management.png"],
+    icon: "📅",
+    category: "Workspace Management / Enterprise Tools",
+    tags: [
+      "Workspace Automation",
+      "Smart Scheduling",
+      "SaaS Platform",
+      "Admin Dashboard",
+      "Real-Time Systems",
+      "Resource Management",
+      "Enterprise Solution",
+      "Analytics",
+      "Internal Tools"
+    ],
+    fullDescription: "Built specifically for internal office environments, this solution ensures zero overlapping bookings, seamless room allocation, and complete transparency across departments. From instant reservations to automated ticket generation and real-time availability tracking, the platform transforms how teams interact with shared spaces—making the entire process efficient, structured, and hassle-free.",
+    problemSolved: [
+      "Double bookings & scheduling conflicts",
+      "Lack of visibility into room availability",
+      "Manual coordination and miscommunication",
+      "No centralized control for admins"
+    ],
+    problemConclusion: "Our system eliminates these challenges with automation + real-time synchronization",
+    keyFeatures: [
+      "Real-time room availability",
+      "Conflict-free scheduling",
+      "Multi-slot and multi-day bookings",
+      "Instant booking confirmation",
+      "Ticket-based tracking system",
+      "Easy access & validation",
+      "Modify or cancel bookings anytime",
+      "Transparent booking history",
+      "Super Admin & Admin role-based access",
+      "Booking trends & usage patterns tracking",
+      "Department-wise utilization metrics",
+      "Add/edit rooms, define capacity & amenities"
+    ],
+    coreModules: [
+      {
+        name: "User Interface",
+        features: ["Quick booking", "Calendar view", "Personalized dashboard", "Booking history"]
+      },
+      {
+        name: "Admin Panel",
+        features: ["Room management", "Booking control", "User management", "Reports & analytics"]
+      },
+      {
+        name: "Analytics & Reporting",
+        features: ["Visual dashboards (charts & graphs)", "Exportable reports", "Utilization insights"]
+      }
+    ],
+    powerful: [
+      "Real-time synchronization (no overlaps ever)",
+      "User-centric design (simple, intuitive UI)",
+      "Granular access control",
+      "Data-driven decision making",
+      "Scalable across multiple office locations"
+    ],
+    useCases: [
+      "Corporate Offices",
+      "Universities & Institutions",
+      "Co-working Spaces",
+      "Research Labs",
+      "Multi-location Enterprises"
+    ],
+    impact: [
+      "Eliminated booking conflicts completely",
+      "Reduced manual coordination effort",
+      "Improved space utilization",
+      "Enabled data-driven admin decisions"
+    ],
+    pitch: "“Book smarter, manage better — zero conflicts, complete control.”",
+    videos: [
+      "/MeetSync/MeetSync-homepage.mp4",
+      "/MeetSync/MeetSync-reserve-space.mp4",
+      "/MeetSync/meeetSync-calendar-view.mp4",
+      "/MeetSync/MeetSync-my-bookings.mp4",
+      "/MeetSync/MeetSync-admin-dashboard.mp4",
+      "/MeetSync/MeetSync-admin-analytics.mp4",
+    ],
+    gallery: [
+      "/MeetSync/homepage-dark.png",
+      "/MeetSync/month-view.png",
+      "/MeetSync/day-view.png",
+      "/MeetSync/week-view.png",
+      "/MeetSync/book-form.png",
+      "/MeetSync/quick-booking.png",
+      "/MeetSync/my-bookings.png",
+      "/MeetSync/admin-dashboard.png",
+      "/MeetSync/admin-analytics.png",
+      "/MeetSync/room-management.png"
+    ],
+    guide: "IEMRF Tech Team",
+    detailsPath: "/startups/IEM MeetSync_Overview.pdf",
   },
 ]

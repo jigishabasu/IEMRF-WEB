@@ -59,7 +59,11 @@ export function BlogEditor({ post, onSave, onCancel, mode }: BlogEditorProps) {
 
   const handleSubmit = (e: React.FormEvent) => {
     e.preventDefault()
-    onSave(formData)
+    const dataToSave = {
+      ...formData,
+      publishedAt: formData.status === 'published' ? new Date().toISOString() : post?.publishedAt || ''
+    }
+    onSave(dataToSave)
   }
 
   const calculateReadTime = (content: string) => {
