@@ -6,9 +6,8 @@ import './globals.css'
 import { MentorProvider } from "@/components/mentor-provider"
 
 export const metadata: Metadata = {
-  title: 'v0 App',
-  description: 'Created with v0',
-  generator: 'v0.app',
+  title: 'IEM Research Foundation',
+  description: 'IEM Research Foundation Website',
 }
 
 export default function RootLayout({
