@@ -1,0 +1,64 @@
+name: Deploy Next.js App
+
+on:
+  push:
+    branches: [main]
+  workflow_dispatch:
+
+jobs:
+  deploy:
+    runs-on: self-hosted
+
+    steps:
+      - name: Checkout Code
+        uses: actions/checkout@v4
+
+      - name: Ensure pnpm is Installed
+        # Checks if pnpm is in the PATH; if not, installs it globally
+        run: |
+          if ! command -v pnpm &> /dev/null; then
+            echo "pnpm not found. Installing globally via npm..."
+            sudo npm install -g pnpm@latest
+          else
+            echo "pnpm is already installed."
+          fi
+
+      - name: Install Dependencies
+        run: pnpm install --frozen-lockfile
+
+      - name: Build Project
+        run: pnpm run build
+
+      - name: Sync and Configure
+        run: |
+          sudo mkdir -p /var/www/html/iemresearch
+          sudo rsync -avz --delete \
+            --exclude='.git/' \
+            --exclude='.github/' \
+            --exclude='.env*' \
+            . /var/www/html/iemresearch/
+
+          # Setup Nginx Proxy
+          sudo tee /etc/nginx/sites-available/iemresearch <<EOF
+          server {
+              listen 80;
+              server_name _;
+              location / {
+                  proxy_pass http://localhost:3000;
+                  proxy_http_version 1.1;
+                  proxy_set_header Upgrade \$http_upgrade;
+                  proxy_set_header Connection 'upgrade';
+                  proxy_set_header Host \$host;
+                  proxy_cache_bypass \$http_upgrade;
+              }
+          }
+          EOF
+
+          sudo ln -sf /etc/nginx/sites-available/iemresearch /etc/nginx/sites-enabled/
+          sudo rm -f /etc/nginx/sites-enabled/default
+          sudo nginx -t && sudo systemctl reload nginx
+
+          # Start with PM2
+          cd /var/www/html/iemresearch
+          pm2 delete iemresearch-app || true
+          pm2 start pnpm --name "iemresearch-app" -- start
