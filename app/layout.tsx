@@ -8,6 +8,9 @@ import { MentorProvider } from "@/components/mentor-provider"
 export const metadata: Metadata = {
   title: 'IEM Research Foundation',
   description: 'IEM Research Foundation Website',
+  icons: {
+    icon: '/logo.png',
+  },
 }
 
 export default function RootLayout({
