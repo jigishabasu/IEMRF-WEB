@@ -24,12 +24,20 @@ function VideoSlide({ src, isActive, onEnded }: { src: string; isActive: boolean
   const videoRef = useRef<HTMLVideoElement>(null)
 
   useEffect(() => {
-    if (!videoRef.current) return
+    const video = videoRef.current
+    if (!video) return
+
+    video.defaultMuted = true
+    video.muted = true
+
     if (isActive) {
-      videoRef.current.currentTime = 0
-      videoRef.current.play().catch(() => {})
+      video.currentTime = 0
+      const playPromise = video.play()
+      if (playPromise !== undefined) {
+        playPromise.catch(() => {})
+      }
     } else {
-      videoRef.current.pause()
+      video.pause()
     }
   }, [isActive])
 
@@ -50,6 +58,8 @@ function VideoSlide({ src, isActive, onEnded }: { src: string; isActive: boolean
       className="w-full h-full object-contain"
       muted
       playsInline
+      autoPlay={isActive}
+      preload="auto"
       onEnded={onEnded}
     />
   )
