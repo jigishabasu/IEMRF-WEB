@@ -10,7 +10,21 @@ type Props = {
 }
 
 export function DownloadButton({ href, label = "Download Details", onClick }: Props) {
-  // If an onClick handler is provided, render a button that triggers it.
+  // If an href is provided, we render an anchor tag to utilize the native browser download capability.
+  // We still attach the onClick handler so consumers can stop propagation or execute side effects.
+  if (href) {
+    return (
+      <Button asChild variant="outline" className="w-full flex items-center gap-2 hover:shadow-sm">
+        <a href={href} download onClick={onClick}>
+          <Download className="h-4 w-4" />
+          {label}
+        </a>
+      </Button>
+    )
+  }
+
+  // If only an onClick is provided without an href, it means the parent component wants to govern
+  // the file creation/download completely using JavaScript (e.g. generating a PDF blobs).
   if (onClick) {
     return (
       <Button onClick={onClick} variant="outline" className="w-full flex items-center gap-2 hover:shadow-sm">
@@ -20,13 +34,11 @@ export function DownloadButton({ href, label = "Download Details", onClick }: Pr
     )
   }
 
-  // Fallback: render an anchor that downloads the href when clicked.
+  // Safe fallback if neither is supplied
   return (
-    <Button asChild variant="outline" className="w-full flex items-center gap-2 hover:shadow-sm">
-      <a href={href} download>
-        <Download className="h-4 w-4" />
-        {label}
-      </a>
+    <Button disabled variant="outline" className="w-full flex items-center gap-2">
+      <Download className="h-4 w-4" />
+      {label}
     </Button>
   )
 }

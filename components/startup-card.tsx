@@ -154,7 +154,7 @@ export function StartupCard({ startup }: Props) {
             muted
             playsInline
             loop
-            preload="metadata"
+            preload="auto"
           >
             <source src={startup.videoUrl} type="video/mp4" />
             {/* fallback image */}
@@ -340,40 +340,46 @@ export function StartupCard({ startup }: Props) {
         {(startup.videoUrl || startup.demoUrl) && (
           <div className="flex flex-col gap-2 pt-2">
             {startup.videoUrl && (
-              <Dialog>
-                <DialogTrigger asChild>
-                  <Button
-                    variant="outline"
-                    className={cn(
-                      "w-full flex items-center gap-2 transition-all duration-300 text-xs",
-                      isOngoing ? "border-blue-600 hover:bg-blue-50" : "border-emerald-600 hover:bg-emerald-50",
-                    )}
-                    onClick={(e) => e.preventDefault()}
-                  >
-                    <Play className="h-3 w-3" />
-                    {isOngoing ? "Watch Preview" : "Watch Demo"}
-                  </Button>
-                </DialogTrigger>
-                <DialogContent className="sm:max-w-4xl">
-                  <DialogHeader>
-                    <DialogTitle>{startup.name}</DialogTitle>
-                    <DialogDescription>
-                      {isOngoing ? "Preview" : "Product demo"} video for {startup.name}
-                    </DialogDescription>
-                  </DialogHeader>
-                  <div className="mt-4">
-                    <video
-                      controls
-                      preload="metadata"
-                      poster={startup.posterUrl || `/startups/${startup.id}-poster.jpg`}
-                      className="w-full aspect-video rounded-lg"
+              <div onClick={(e) => {
+                e.preventDefault()
+                e.stopPropagation()
+              }}>
+                <Dialog>
+                  <DialogTrigger asChild>
+                    <Button
+                      variant="outline"
+                      className={cn(
+                        "w-full flex items-center gap-2 transition-all duration-300 text-xs",
+                        isOngoing ? "border-blue-600 hover:bg-blue-50" : "border-emerald-600 hover:bg-emerald-50",
+                      )}
                     >
-                      <source src={startup.videoUrl} type="video/mp4" />
-                      Your browser does not support the video tag.
-                    </video>
-                  </div>
-                </DialogContent>
-              </Dialog>
+                      <Play className="h-3 w-3" />
+                      {isOngoing ? "Watch Preview" : "Watch Demo"}
+                    </Button>
+                  </DialogTrigger>
+                  <DialogContent className="sm:max-w-4xl">
+                    <DialogHeader>
+                      <DialogTitle>{startup.name}</DialogTitle>
+                      <DialogDescription>
+                        {isOngoing ? "Preview" : "Product demo"} video for {startup.name}
+                      </DialogDescription>
+                    </DialogHeader>
+                    <div className="mt-4">
+                      <video
+                        controls
+                        autoPlay
+                        playsInline
+                        preload="auto"
+                        poster={startup.posterUrl || `/startups/${startup.id}-poster.jpg`}
+                        className="w-full aspect-video rounded-lg shadow-lg"
+                      >
+                        <source src={startup.videoUrl} type="video/mp4" />
+                        Your browser does not support the video tag.
+                      </video>
+                    </div>
+                  </DialogContent>
+                </Dialog>
+              </div>
             )}
 
             {!isOngoing && startup.demoUrl && (

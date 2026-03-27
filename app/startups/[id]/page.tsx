@@ -626,9 +626,11 @@ export default function StartupDetailPage() {
                       <div className="mt-4">
                         <video
                           controls
-                          preload="metadata"
+                          autoPlay
+                          playsInline
+                          preload="auto"
                           poster={startup.posterUrl}
-                          className="w-full h-auto rounded-lg"
+                          className="w-full h-auto rounded-lg shadow-lg"
                         >
                           <source src={startup.videoUrl} type="video/mp4" />
                           Your browser does not support the video tag.
@@ -675,7 +677,11 @@ export default function StartupDetailPage() {
                   <div className="h-full flex items-center justify-center bg-gray-900">
                     <video
                       controls
-                      preload="metadata"
+                      autoPlay
+                      loop
+                      muted
+                      playsInline
+                      preload="auto"
                       poster={startup.posterUrl}
                       className="w-full h-full object-cover"
                     >
