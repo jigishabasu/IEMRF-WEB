@@ -8,7 +8,7 @@ import ImpactCards from "@/components/impact-cards"
 import ScrollingBanner from "@/components/scrolling-banner"
 import PartnersMarquee from "@/components/partners-marquee"
 import PosterPopup from "@/components/poster-popup"
-
+import { HomeInternshipAnalytics, HomeSolutions, HomeStartups, HomeInnovations } from "@/components/home-sections"
 export default function HomePage() {
   return (
     <main>
@@ -52,6 +52,8 @@ export default function HomePage() {
           </div>
         </AnimatedSection>
 
+        <HomeInternshipAnalytics />
+
         <AnimatedSection className="mt-16">
           <div className="text-center">
             <h2 className="text-pretty text-3xl font-bold text-gray-900 mb-2">Featured Programs</h2>
@@ -74,6 +76,12 @@ export default function HomePage() {
             </div>
           </div>
         </AnimatedSection>
+        
+        <HomeSolutions />
+        
+        <HomeStartups />
+        
+        <HomeInnovations />
 
         <AnimatedSection className="mt-16">
           <div className="text-center">
