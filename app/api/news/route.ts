@@ -3,6 +3,21 @@ import { NextResponse } from "next/server"
 export async function GET() {
   const news = [
     {
+      id: "poster-2026",
+      title: "Featured Opportunity - View Poster & Details",
+      date: "2026-03-31",
+      status: "closed",
+      summary: "Exclusive opportunity now closed. View the poster for complete details and timeline. Deadline: 31st March 2026.",
+      poster: "/poster-popup.jpg",
+      content: `This featured opportunity has now closed. The deadline was set for 31st March 2026. 
+
+Thank you to all applicants who showed interest in this program. Selected candidates have been notified directly via email. 
+
+The initiative focused on fostering innovation, entrepreneurship, and research commercialization with a comprehensive support ecosystem including mentorship, funding opportunities, and networking events.
+
+For information about upcoming opportunities, please visit our website or contact the IEMRF team directly.`,
+    },
+    {
       id: "ignitehub",
       title: "IgniteHub Launch — Highlights",
       date: "2025-12-05",

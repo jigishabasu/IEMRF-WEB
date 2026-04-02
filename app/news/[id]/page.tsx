@@ -42,6 +42,12 @@ export default function NewsDetailPage({ params }: { params: { id: string } }) {
               alt={item.title}
               className="w-full object-cover max-h-64"
             />
+          ) : item.id === "poster-2026" ? (
+            <img
+              src="/poster-popup.jpg"
+              alt={item.title}
+              className="w-full object-contain max-h-96"
+            />
           ) : (
             <img src="/images/hero-technology.jpg" alt={item.title} className="w-full object-cover max-h-64" />
           )}
