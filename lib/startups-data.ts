@@ -71,7 +71,7 @@ export const startups: Startup[] = [
       },
     ],
     deliverables: ["5 Working Prototypes", "Design Documentation", "Hardware Specifications", "Assembly Guides", "Student Learning Modules"],
-    mentor: ["Ankita Sen", "Dr. Moutushi Biswas Singh"],
+    mentor: ["Ankita Sen", "Dr. Moutushi Biswas Singh", "Dr. Amartya Mukherjee"],
     lead: "Ankita Sen",
     techSupport: "IEMRF Tech Team",
     teamMembers: ["**"],

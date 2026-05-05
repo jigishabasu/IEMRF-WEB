@@ -318,7 +318,7 @@ export default function BlogPostPage({ params }: BlogPostPageProps) {
                     src={post.authorImage}
                     alt={post.author}
                     fill
-                    className="object-cover"
+                    className="object-cover" 
                   />
                 </div>
                 <div>
