@@ -260,7 +260,7 @@ export const leadershipTeam: LeadershipProfile[] = [
   },
 
     {
-    id: "dr-r-basu",
+    id: "dr-rana-basu",
     name: "Prof (Dr.) Rana Basu",
     role: "Associated Faculty - IEMRF (Innovation &amp; Entrepreneurship)",
     // designation: "Director of Academic Programs & Industry Relations",
