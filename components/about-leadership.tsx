@@ -68,7 +68,7 @@ function LeadershipCard({ profile, highlighted }: { profile: LeadershipProfile; 
           )}
         </div> */}
 
-        <p className="text-sm text-gray-700 leading-relaxed">
+        <p className="text-sm text-gray-700 leading-relaxed text-justify">
           {expanded ? profile.bio : `${profile.bio.substring(0, 120)}...`}
         </p>
 
@@ -88,69 +88,6 @@ function LeadershipCard({ profile, highlighted }: { profile: LeadershipProfile; 
             </>
           )}
         </Button>
-
-        {expanded && (
-          <div className="space-y-4 border-t pt-4">
-            <Tabs defaultValue="education" className="w-full">
-              <TabsList className="grid w-full grid-cols-3 text-xs">
-                {/* <TabsTrigger value="education">Education</TabsTrigger> */}
-                <TabsTrigger value="research">Research</TabsTrigger>
-                {/* <TabsTrigger value="achievements">Awards</TabsTrigger> */}
-              </TabsList>
-
-              {/* Education Section */}
-              {/* <TabsContent value="education" className="space-y-2">
-                <ul className="space-y-1 text-xs">
-                  {profile.education.map((edu, index) => (
-                    <li key={index} className="flex items-start gap-2">
-                      <div className="mt-1.5 h-1.5 w-1.5 rounded-full bg-blue-600 flex-shrink-0" />
-                      {edu}
-                    </li>
-                  ))}
-                </ul>
-              </TabsContent> */}
-
-              {/* Research Section */}
-              <TabsContent value="research" className="space-y-2">
-                <div className="space-y-3">
-                  {/* <div>
-                    <h5 className="text-xs font-semibold text-gray-900 mb-1">Research Interests</h5>
-                    <div className="flex flex-wrap gap-1">
-                      {profile.researchInterests.map((interest) => (
-                        <Badge key={interest} variant="outline" className="text-xs">
-                          {interest}
-                        </Badge>
-                      ))}
-                    </div>
-                  </div>
-                  <div>
-                    <h5 className="text-xs font-semibold text-gray-900 mb-1">Current Projects</h5>
-                    <ul className="space-y-1 text-xs">
-                      {profile.currentProjects.slice(0, 2).map((project, index) => (
-                        <li key={index} className="flex items-start gap-2">
-                          <div className="mt-1.5 h-1.5 w-1.5 rounded-full bg-emerald-600 flex-shrink-0" />
-                          {project}
-                        </li>
-                      ))}
-                    </ul>
-                  </div> */}
-                </div>
-              </TabsContent>
-
-              {/* Achievements Section */}
-              {/* <TabsContent value="achievements" className="space-y-2">
-                <ul className="space-y-1 text-xs">
-                  {profile.achievements.slice(0, 3).map((achievement, index) => (
-                    <li key={index} className="flex items-start gap-2">
-                      <div className="mt-1.5 h-1.5 w-1.5 rounded-full bg-yellow-600 flex-shrink-0" />
-                      {achievement}
-                    </li>
-                  ))}
-                </ul>
-              </TabsContent> */}
-            </Tabs>
-          </div>
-        )}
 
         <div className="flex justify-center gap-2 pt-2 border-t">
           {profile.linkedin && (

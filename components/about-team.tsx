@@ -47,7 +47,7 @@ function TeamCard({ profile, highlighted }: { profile: TeamProfile; highlighted?
       </CardHeader>
 
       <CardContent className="space-y-4">
-        <p className="text-sm text-gray-700 leading-relaxed">
+        <p className="text-sm text-gray-700 leading-relaxed text-justify">
           {expanded ? profile.bio : `${profile.bio.substring(0, 120)}...`}
         </p>
 
