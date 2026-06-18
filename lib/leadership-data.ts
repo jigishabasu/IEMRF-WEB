@@ -262,7 +262,7 @@ export const leadershipTeam: LeadershipProfile[] = [
     {
     id: "dr-rana-basu",
     name: "Prof (Dr.) Rana Basu",
-    role: "Associated Faculty - IEMRF (Innovation &amp; Entrepreneurship)",
+    role: "Associated Faculty - IEMRF (Innovation & Entrepreneurship)",
     // designation: "Director of Academic Programs & Industry Relations",
     bio: "Prof. (Dr.) R. Basu is an Associate Professor in the Department of Management with academic and research expertise spanning Operations and Supply Chain Management, Entrepreneurship, and Innovation Management. He holds a Ph.D. from IIT Kharagpur, and his academic experience spans leading institutions where he has been actively engaged in teaching, research, curriculum development, and departmental academic administration. He also possesses experience in technology incubation and entrepreneurship development initiatives. His current research focuses on sustainable business models for startups and MSMEs, emphasizing the integration of operations excellence, innovation strategies, and entrepreneurial ecosystems to foster long-term value creation and sustainable enterprise development.",
     // expertise: [

@@ -196,7 +196,7 @@ export function AboutLeadership() {
       </div>
 
       <div className="grid grid-cols-1 gap-6 sm:grid-cols-2 md:grid-cols-3">
-        {leadershipTeam.slice(0, 6).map((profile) => (
+        {leadershipTeam.map((profile) => (
           <LeadershipCard key={profile.id} profile={profile} highlighted={hash === profile.id} />
         ))}
       </div>
