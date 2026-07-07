@@ -9,11 +9,28 @@ export type EventItem = {
   category: "Workshop" | "Talk" | "Hackathon" | "Demo Day" | "Meetup" | "Internship Program"
   speaker?: string
   registrationDisabled?: boolean
+  applyUrl?: string
+  websiteUrl?: string
 }
 
 const now = new Date()
 
 export const upcomingEvents: EventItem[] = [
+  {
+    id: "bengal-e-summit-2026",
+    title: "Bengal E-Summit 2026",
+    date: "2026-07-25T00:00:00.000Z",
+    location: "IEM Gurukul Building",
+    image: "/IMG-20260624-WA0005.jpg",
+    summary: "Bengal E-Summit 2026 brings together aspiring founders, innovators, and business leaders for a two-day celebration of entrepreneurship, networking, and competition.",
+    description: "Step into the future of innovation, entrepreneurship, and limitless possibilities at Bengal E-Summit 2026 — the flagship entrepreneurial fest of IEM-UEM Kolkata. The summit features a curated lineup of competitions and events including Investopia, Pitch Perfect, This is Bizness!!, MindMasters, Start-Up Expo, Chat JPG, Ideathon, and Ventureverse.\n\nDate: 25th & 26th July, 2026\nVenue: IEM Gurukul Building\nOfficial Website: https://bengalesummit.in/\nRegistration Form: https://docs.google.com/forms/d/e/1FAIpQLSfzErd4JlmJtATVF4BpXoa5lc5AtwB5KSVeN_v27EL3HNgUWQ/viewform",
+    category: "Hackathon",
+    applyUrl: "https://docs.google.com/forms/d/e/1FAIpQLSfzErd4JlmJtATVF4BpXoa5lc5AtwB5KSVeN_v27EL3HNgUWQ/viewform",
+    websiteUrl: "https://bengalesummit.in/",
+  },
+]
+
+export const pastEvents: EventItem[] = [
   {
     id: "e-ua-1",
     title: "SUPER-50 Winter Internship 2025 – 2nd Edition",
@@ -22,15 +39,9 @@ export const upcomingEvents: EventItem[] = [
     summary: "The kickoff event of the SUPER-50 Winter Internship 2025 brings together top student innovators, esteemed academic leaders, and industry mentors for an immersive internship launch experience.",
     description:"Hosted by the IEM Research Foundation (IEMRF), the SUPER-50 Winter Internship 2025 – 2nd Edition marks the beginning of a collaborative learning-focused journey for selected participants. The event will feature insightful addresses, technical orientations, startup insights, guest speaker sessions, and mentor-guided project discussions. With a blend of thought leadership, innovation showcases, and interactive networking, this inauguration sets the stage for impactful research throughout the internship program.\n\nAgenda Overview:\n• Student Registration & Welcome\n• Opening Speech\n• Internship & Project Technical Orientation Sessions\n• Guest Speaker Talk & SOP Presentation\n• Super-50 Project Presentation by Mentors\n• Networking Lunch & Group Interactive Internship Session",
     image: "/Startup_event.png",
-
     category: "Internship Program",
     registrationDisabled: true,
-  }
-  
-
-]
-
-export const pastEvents: EventItem[] = [
+  },
   {
     id: "e-pa-1",
     title: "Agile Project Management: Empowering Excellence Through Knowledge",

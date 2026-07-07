@@ -18,7 +18,7 @@ export function EventCard({ event, isUpcoming = false }: { event: EventItem; isU
   const dateStr = date.toLocaleDateString(undefined, { year: "numeric", month: "short", day: "numeric" })
   const resolvedMentor = findPersonByName((event as any).mentor)
   return (
-    <Card className="overflow-hidden hover:shadow-lg transition-shadow duration-300">
+    <Card className={`overflow-hidden hover:shadow-lg transition-shadow duration-300 ${isUpcoming ? 'ring-1 ring-amber-200/40' : ''}`}>
       <CardContent className="p-0">
         <img src={event.image || "/placeholder.jpg"} alt={event.title} className="h-48 w-full object-cover" />
         {resolvedMentor ? (
@@ -32,7 +32,7 @@ export function EventCard({ event, isUpcoming = false }: { event: EventItem; isU
         ) : null}
         <div className="p-5">
           <div className="flex items-center justify-between">
-            <span className="text-xs font-semibold text-blue-700">{event.category}</span>
+            <span className={`text-xs font-semibold ${isUpcoming ? 'text-amber-600 sparkle' : 'text-blue-700'}`}>{event.category}</span>
             <span className="text-xs text-gray-600">{dateStr}</span>
           </div>
           <h3 className="mt-2 text-lg font-semibold text-gray-900">{event.title}</h3>
@@ -42,8 +42,16 @@ export function EventCard({ event, isUpcoming = false }: { event: EventItem; isU
               Learn more →
             </Link>
             {isUpcoming && (
-              // If registrationDisabled flag is set on the event, render disabled button
-              (event.registrationDisabled) ? (
+              event.applyUrl ? (
+                <a
+                  href={event.applyUrl}
+                  target="_blank"
+                  rel="noreferrer"
+                  className="inline-flex h-8 items-center rounded-md bg-emerald-600 px-3 text-xs font-medium text-white transition hover:bg-emerald-700"
+                >
+                  Apply now
+                </a>
+              ) : (event.registrationDisabled) ? (
                 <Button className="h-8 px-3 text-xs bg-emerald-400 text-white" disabled>
                   Register
                 </Button>
