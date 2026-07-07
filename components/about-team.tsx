@@ -3,7 +3,8 @@
 import { useState, useEffect, useRef } from "react"
 import { cn } from "@/lib/utils"
 import Image from "next/image"
-import { ExternalLink, ChevronDown, ChevronUp } from "lucide-react"
+import Link from "next/link"
+import { ExternalLink, ChevronDown, ChevronUp, ArrowUpRight, Sparkles, Star } from "lucide-react"
 import { Button } from "@/components/ui/button"
 import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card"
 import AnimatedSection from "@/components/animated-section"
@@ -11,6 +12,7 @@ import { teamMembers, type TeamProfile } from "@/lib/team-data"
 
 function TeamCard({ profile, highlighted }: { profile: TeamProfile; highlighted?: boolean }) {
   const [expanded, setExpanded] = useState(false)
+  const [showAllProjects, setShowAllProjects] = useState(false)
   const [pulse, setPulse] = useState(false)
   const ref = useRef<HTMLDivElement | null>(null)
 
@@ -67,6 +69,72 @@ function TeamCard({ profile, highlighted }: { profile: TeamProfile; highlighted?
             </>
           )}
         </Button>
+
+        {profile.projects && profile.projects.length > 0 && (
+          <div className="rounded-2xl border border-blue-100 bg-gradient-to-br from-slate-50 via-white to-blue-50/70 p-3 shadow-sm">
+            <div className="mb-2 flex items-center gap-2">
+              <div className="rounded-full bg-blue-600/10 p-1.5 text-blue-600">
+                <Sparkles className="h-3.5 w-3.5" />
+              </div>
+              <p className="text-[11px] font-semibold uppercase tracking-[0.25em] text-blue-700">Projects</p>
+            </div>
+            <ul className="space-y-2">
+              {(showAllProjects ? profile.projects : profile.projects.slice(0, 4)).map((project, index) => {
+                const isFeatured = index === 0 && profile.id === "j-basu"
+                return (
+                  <li key={`${profile.id}-${project.title}`} className="relative overflow-visible">
+                  <div className={cn(
+                    "w-full",
+                    isFeatured ? "rounded-xl border border-amber-200 bg-amber-50/80 shadow-sm" : ""
+                  )}>
+                    <Link
+                      href={project.href}
+                      className={cn(
+                        "peer block w-full rounded-xl border border-transparent bg-white/90 px-4 py-3 text-sm text-gray-700 transition hover:border-blue-200 hover:bg-blue-50/80 hover:text-blue-700",
+                        isFeatured && "bg-transparent text-amber-900 hover:border-amber-300 hover:bg-amber-100/90 hover:text-amber-950"
+                      )}
+                    >
+                      <div className="flex flex-col gap-2 sm:flex-row sm:items-start sm:justify-between">
+                        <span className="flex-1 min-w-0 flex items-start gap-2 break-words leading-6">
+                          {isFeatured ? (
+                            <span className="rounded-full bg-amber-400/20 p-1 text-amber-600">
+                              <Star className="h-3.5 w-3.5 fill-current" />
+                            </span>
+                          ) : (
+                            <span className="mt-1 h-2 w-2 rounded-full bg-gradient-to-r from-blue-500 to-cyan-400 flex-shrink-0" />
+                          )}
+                          <span className="font-medium leading-6 break-words">{project.title}</span>
+                        </span>
+                        <span className={cn(
+                          "flex-shrink-0 flex items-center gap-1 text-[11px] font-medium uppercase tracking-wide text-blue-600 mt-1 sm:mt-0",
+                          isFeatured && "text-amber-700"
+                        )}>
+                          {project.category || "Project"}
+                          <ArrowUpRight className="h-3.5 w-3.5 transition-transform peer-hover:translate-x-0.5 peer-hover:-translate-y-0.5" />
+                        </span>
+                      </div>
+                    </Link>
+                    {isFeatured && project.description && (
+                      <div className="pointer-events-none absolute left-0 right-0 top-full z-20 mt-2 rounded-2xl border border-amber-300 bg-amber-950/95 px-3 py-2 text-xs text-amber-100 shadow-xl opacity-0 transition duration-200 peer-hover:opacity-100">
+                        {project.description}
+                      </div>
+                    )}
+                  </div>
+                </li>
+                )
+              })}
+            </ul>
+            {profile.projects.length > 4 && (
+              <button
+                type="button"
+                onClick={() => setShowAllProjects(!showAllProjects)}
+                className="mt-3 inline-flex items-center gap-2 text-sm font-semibold text-blue-700 hover:text-blue-800"
+              >
+                {showAllProjects ? "Show less" : `See more (${profile.projects.length - 4} more)`}
+              </button>
+            )}
+          </div>
+        )}
 
         <div className="flex justify-center gap-2 pt-2 border-t">
           {profile.linkedin && (
